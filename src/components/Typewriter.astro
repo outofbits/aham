@@ -1,0 +1,102 @@
+---
+interface Props {
+  prefix?: string;
+  words: string[];
+  suffix?: string;
+}
+
+const { prefix = "", words, suffix = "" } = Astro.props;
+const initialWord = words[0] ?? "";
+---
+
+<span class="typewriter-container" data-words={JSON.stringify(words)}>
+  {prefix && <span class="tw-prefix">{prefix} </span>}
+  <span class="tw-dynamic">
+    <span class="tw-text">{initialWord}</span>
+    <span class="tw-cursor" aria-hidden="true"></span>
+  </span>
+  {suffix && <span class="tw-suffix"> {suffix}</span>}
+</span>
+
+<script>
+  function initTypewriter() {
+    const containers = document.querySelectorAll<HTMLElement>(".typewriter-container");
+
+    containers.forEach((el) => {
+      if (el.dataset.initialized) return;
+      el.dataset.initialized = "true";
+
+      const words: string[] = JSON.parse(el.dataset.words || "[]");
+      const textEl = el.querySelector<HTMLElement>(".tw-text");
+      if (!textEl || words.length <= 1) return;
+
+      let wordIndex = 0;
+      let charIndex = words[0].length;
+      let isDeleting = false;
+
+      function type() {
+        const currentWord = words[wordIndex];
+
+        if (isDeleting) {
+          charIndex--;
+          textEl!.textContent = currentWord.substring(0, charIndex);
+        } else {
+          charIndex++;
+          textEl!.textContent = currentWord.substring(0, charIndex);
+        }
+
+        let speed = isDeleting ? 45 : 90;
+
+        if (!isDeleting && charIndex === currentWord.length) {
+          speed = 2200;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          speed = 400;
+        }
+
+        setTimeout(type, speed);
+      }
+
+      setTimeout(type, 1800);
+    });
+  }
+
+  initTypewriter();
+  document.addEventListener("astro:page-load", initTypewriter);
+</script>
+
+<style>
+  .typewriter-container {
+    display: inline;
+  }
+
+  .tw-dynamic {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--color-accent);
+    position: relative;
+  }
+
+  .tw-cursor {
+    display: inline-block;
+    width: 2.5px;
+    height: 1em;
+    background-color: #cb9353;
+    margin-left: 2px;
+    vertical-align: -0.1em;
+    animation: blink 0.9s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tw-cursor {
+      display: none;
+    }
+  }
+</style>

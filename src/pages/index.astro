@@ -13,6 +13,7 @@ import ContactForm from "../components/ContactForm.astro";
 import CrisisNote from "../components/CrisisNote.astro";
 import StickyMobileCTA from "../components/StickyMobileCTA.astro";
 import HeroIllustration from "../components/HeroIllustration.astro";
+import Typewriter from "../components/Typewriter.astro";
 
 // Fetch collections
 const services = await getCollection("services");
@@ -60,7 +61,11 @@ const jsonLd = {
         </div>
 
         <h1 class="hero-heading">
-          You don't have to carry the weight alone.
+          <Typewriter
+            prefix="Find steady ground when"
+            words={["anxiety", "burnout", "stress", "exhaustion"]}
+            suffix="feels too heavy."
+          />
         </h1>
 
         <p class="hero-subheading">

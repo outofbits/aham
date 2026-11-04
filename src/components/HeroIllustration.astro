@@ -8,8 +8,7 @@
  * - Surrounds it with warm ambient aura rings and gentle organic breathing keyframes.
  * - Adds clean editorial badges for trust ("Free 15-min call", "Licensed Clinical Care", "Safe & Confidential").
  */
-import { Image } from "astro:assets";
-import logoImg from "../assets/aaham-logo-main.svg";
+import AahamButterfly from "./AahamButterfly.astro";
 ---
 
 <div class="hero-emblem-stage" aria-hidden="true">
@@ -23,15 +22,8 @@ import logoImg from "../assets/aaham-logo-main.svg";
 
   <!-- Central Emblem Medallion -->
   <div class="emblem-card">
-    <div class="emblem-inner">
-      <Image
-        src={logoImg}
-        alt="Aaham Emblem"
-        class="aaham-hero-emblem"
-        width={380}
-        height={310}
-        loading="eager"
-      />
+    <div class="emblem-inner" id="hero-butterfly-origin">
+      <AahamButterfly size={260} />
     </div>
 
     <!-- Handcrafted Trust Micro-Badges floating organically -->
