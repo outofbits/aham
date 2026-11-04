@@ -45,6 +45,28 @@ import { site } from "../data/site";
           <ContactForm />
         </div>
       </div>
+
+      <!-- What to Expect Consultation Walkthrough -->
+      <div class="consultation-expectations">
+        <h2>What to Expect from Your Free 15-Minute Consultation</h2>
+        <div class="expectation-cards">
+          <div class="expect-card">
+            <span class="expect-icon" aria-hidden="true">🌱</span>
+            <h3>No Pressure or Diagnosis</h3>
+            <p>This is a low-key conversation to get acquainted, not a formal psychiatric evaluation or sales pitch. You share only what you feel comfortable sharing.</p>
+          </div>
+          <div class="expect-card">
+            <span class="expect-icon" aria-hidden="true">🤝</span>
+            <h3>Collaborative Fit Check</h3>
+            <p>We'll talk about what challenges you're facing, discuss goals, and see whether our therapeutic style and scheduling align with your needs.</p>
+          </div>
+          <div class="expect-card">
+            <span class="expect-icon" aria-hidden="true">🧭</span>
+            <h3>Clear Next Steps</h3>
+            <p>If we're a great fit, we'll book your initial 50-minute session. If not, Dr. Morgan will happily connect you with vetted colleagues or community resources.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -104,5 +126,59 @@ import { site } from "../data/site";
       grid-template-columns: 1fr 1.35fr;
       align-items: start;
     }
+  }
+
+  /* ── Consultation Expectations ─────────────────────── */
+  .consultation-expectations {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 2px dashed var(--color-border);
+  }
+
+  .consultation-expectations h2 {
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    text-align: center;
+    margin-bottom: var(--space-5);
+  }
+
+  .expectation-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .expectation-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .expect-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .expect-icon {
+    font-size: 2rem;
+    margin-bottom: var(--space-2);
+    display: inline-block;
+  }
+
+  .expect-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-text);
+  }
+
+  .expect-card p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
   }
 </style>
