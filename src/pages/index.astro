@@ -1,6 +1,6 @@
 ---
 /**
- * Single-Page Landing for Serenity Path Counseling.
+ * Single-Page Landing for Aaham Therapy Practice.
  * Playful, approachable, BetterHelp-inspired design with human caricature illustrations,
  * organic curves, warm colors, and friendly micro-interactions.
  */
@@ -201,7 +201,7 @@ const jsonLd = {
         <div>
           <h3>Insurance &amp; Financial Clarity</h3>
           <p>
-            Serenity Path Counseling is an out-of-network provider. We provide ready-to-file monthly superbills for reimbursement with your PPO insurance. We also maintain a 24-hour cancellation window so you are never surprised.
+            {site.name} is an out-of-network provider. We provide ready-to-file monthly superbills for reimbursement with your PPO insurance. We also maintain a 24-hour cancellation window so you are never surprised.
           </p>
         </div>
       </div>
@@ -305,7 +305,7 @@ const jsonLd = {
           </p>
 
           <div class="practice-direct-card">
-            <h3>Serenity Path Counseling</h3>
+            <h3>{site.name}</h3>
             <p>
               <strong>Direct Email:</strong> <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
               <strong>Phone:</strong> <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
