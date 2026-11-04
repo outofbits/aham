@@ -1,11 +1,147 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
 ---
 
-<BaseLayout title="Privacy Policy" description="How we handle your data.">
-  <div class="container">
-    <h1>Privacy Policy</h1>
-    <p>[PLACEHOLDER: Privacy policy content — built in Phase 3]</p>
-  </div>
+<BaseLayout
+  title={`Privacy & Safety Commitment | ${site.name}`}
+  description={`How ${site.name} safeguards your personal information, communications, and confidentiality.`}
+>
+  <article class="section privacy-page">
+    <div class="container max-measure">
+      <header class="privacy-header">
+        <span class="section-tag">Privacy &amp; Safety</span>
+        <h1 class="page-title">Your privacy is sacred to our practice.</h1>
+        <p class="page-lead">
+          Last updated: November 2026. This policy outlines how {site.name} collects, protects, and handles your information when visiting this website or requesting a consultation.
+        </p>
+      </header>
+
+      <div class="privacy-body">
+        <section class="privacy-section">
+          <h2>1. Outpatient Confidentiality &amp; Medical Privacy</h2>
+          <p>
+            As a licensed clinical psychology practice, our client relationships are governed by strict legal, ethical, and statutory confidentiality requirements. Once care begins, your health records and session communications are strictly protected under clinical privacy standards.
+          </p>
+          <p>
+            Please note: Initial website contact inquiries and contact forms are not encrypted health record portals. We ask that you do not include sensitive medical history, psychiatric records, or diagnostic details in website forms.
+          </p>
+        </section>
+
+        <section class="privacy-section">
+          <h2>2. No Advertising Pixels or Behavioral Tracking</h2>
+          <p>
+            We believe mental healthcare websites have no business tracking you across the internet. {site.name} intentionally does <strong>not</strong> use:
+          </p>
+          <ul>
+            <li>Facebook / Meta Pixel or advertising tracking tags</li>
+            <li>Google Ads retargeting or cross-site tracking cookies</li>
+            <li>Third-party data broker analytics</li>
+          </ul>
+          <p>
+            We use only lightweight, privacy-respecting website mechanics to ensure fast loading and responsive layout.
+          </p>
+        </section>
+
+        <section class="privacy-section">
+          <h2>3. Consultation Inquiries</h2>
+          <p>
+            When you complete our consultation request form or email us directly, we collect your name, email address, phone number (if provided), and preferred contact method. This information is used solely to schedule your initial phone conversation. We will never sell, rent, or share your contact information with third parties.
+          </p>
+        </section>
+
+        <section class="privacy-section">
+          <h2>4. Data Retention and Rights</h2>
+          <p>
+            If you reach out for an initial consultation and choose not to pursue ongoing sessions, your website inquiry details are permanently deleted from our communication logs. You may request the deletion of your consultation contact information at any time by emailing <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+          </p>
+        </section>
+
+        <section class="privacy-section">
+          <h2>5. Contacting the Practice</h2>
+          <p>
+            If you have questions regarding this privacy policy or your information, please contact:
+          </p>
+          <div class="contact-box">
+            <strong>{site.name}</strong><br />
+            Attn: {site.practitioner.name}, {site.practitioner.credentials}<br />
+            Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+            Address: {site.location.address}, {site.location.city}
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
 </BaseLayout>
 
+<style>
+  .privacy-page {
+    padding-block: var(--space-6);
+  }
+
+  .privacy-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .page-lead {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .privacy-body {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .privacy-section {
+    margin-bottom: var(--space-5);
+  }
+
+  .privacy-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .privacy-section h2 {
+    font-size: 1.35rem;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .privacy-section p {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-3);
+  }
+
+  .privacy-section ul {
+    margin-bottom: var(--space-3);
+    padding-left: var(--space-4);
+  }
+
+  .privacy-section li {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-1);
+  }
+
+  .contact-box {
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+</style>

@@ -1,30 +1,59 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
 ---
 
-<BaseLayout title="Page Not Found" description="This page does not exist.">
-  <div class="container not-found">
-    <h1>404 — Page not found</h1>
-    <p>Sorry, we can't find that page. It may have been moved or removed.</p>
-    <p>
-      <a href="/">Go home</a> or <a href="/contact">get in touch</a>.
-    </p>
-  </div>
+<BaseLayout title={`Page Not Found | ${site.name}`} description="The requested page could not be found.">
+  <section class="section not-found-section">
+    <div class="container max-measure text-center">
+      <div class="not-found-badge">404</div>
+      <h1 class="page-title">We couldn't find that page.</h1>
+      <p class="page-lead">
+        The link you followed may have changed, or the page may have been moved. Take a gentle breath and let us guide you back to where you need to be.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-primary">Return Home</a>
+        <a href="/contact" class="btn btn-secondary">Contact the Practice</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .not-found {
-    text-align: center;
+  .not-found-section {
     padding-block: var(--space-6);
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
   }
 
-  .not-found h1 {
+  .not-found-badge {
+    display: inline-block;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-full);
     margin-bottom: var(--space-3);
   }
 
-  .not-found p {
-    margin-inline: auto;
+  .page-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
     margin-bottom: var(--space-3);
+  }
+
+  .page-lead {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-5);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
   }
 </style>
-

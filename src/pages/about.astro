@@ -1,11 +1,214 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
 ---
 
-<BaseLayout title="About" description="[PLACEHOLDER: About Dr. Alex Morgan]">
-  <div class="container">
-    <h1>About</h1>
-    <p>[PLACEHOLDER: About page content — built in Phase 3]</p>
-  </div>
+<BaseLayout
+  title={`About ${site.practitioner.name}`}
+  description={`Learn about ${site.practitioner.name}'s warm, collaborative approach to therapy at ${site.name}, focusing on anxiety, burnout, and emotional restoration.`}
+>
+  <article class="section about-page">
+    <div class="container">
+      <!-- Header -->
+      <header class="about-hero">
+        <span class="section-tag">About Your Practitioner</span>
+        <h1 class="page-title">Therapy grounded in deep empathy and real-world collaboration.</h1>
+        <p class="page-lead">
+          Hi, I'm {site.practitioner.name}. I founded {site.name} to create a quiet, judgment-free sanctuary for people feeling overwhelmed by high pressure, chronic anxiety, and relentless daily demands.
+        </p>
+      </header>
+
+      <!-- Main Profile Grid -->
+      <div class="about-details-grid">
+        <div class="about-portrait-card">
+          <div class="portrait-wrapper">
+            <svg viewBox="0 0 280 320" fill="none" class="therapist-portrait-svg" xmlns="http://www.w3.org/2000/svg" aria-label={`Illustrated portrait of ${site.practitioner.name}`}>
+              <path d="M40 80C20 140 10 220 50 270C90 320 200 310 240 260C280 210 270 120 230 60C190 0 60 20 40 80Z" fill="#e8f3ec"/>
+              <path d="M70 270C70 215 110 205 140 205C170 205 210 215 210 270V310H70V270Z" fill="#2c6e49" stroke="#1d2d24" stroke-width="3"/>
+              <path d="M125 205L140 230L155 205" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="140" cy="140" r="42" fill="#fbeee9" stroke="#1d2d24" stroke-width="3"/>
+              <path d="M98 135C98 85 180 85 182 120C170 115 135 110 98 135Z" fill="#1d2d24"/>
+              <circle cx="125" cy="140" r="13" stroke="#1d2d24" stroke-width="3" fill="none"/>
+              <circle cx="155" cy="140" r="13" stroke="#1d2d24" stroke-width="3" fill="none"/>
+              <line x1="138" y1="140" x2="142" y2="140" stroke="#1d2d24" stroke-width="3"/>
+              <path d="M132 163C136 169 144 169 148 163" stroke="#1d2d24" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="109" cy="150" r="6" fill="#f8ad9d" opacity="0.6"/>
+              <circle cx="171" cy="150" r="6" fill="#f8ad9d" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="credentials-badge">
+            <h2>{site.practitioner.name}</h2>
+            <p class="credential-title">{site.practitioner.title}</p>
+            <p class="credential-reg">{site.practitioner.credentials}</p>
+          </div>
+        </div>
+
+        <div class="about-narrative">
+          <h2>My Philosophy &amp; Approach</h2>
+          <p>
+            Many people delay starting therapy because they worry about sitting in a sterile room being analyzed by someone silently taking notes behind a clipboard. That is not my style.
+          </p>
+          <p>
+            My approach is warm, conversational, and deeply collaborative. We work together as partners to understand why your nervous system is stuck on high alert, identify patterns that no longer serve you, and build practical tools you can actually use in everyday life.
+          </p>
+
+          <div class="approach-pillars">
+            <div class="pillar-card">
+              <h3>Collaborative Partnership</h3>
+              <p>You are the expert on your lived experience. My role is to bring evidence-based psychological frameworks to help illuminate the path forward.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>Evidence-Based Modalities</h3>
+              <p>We blend Cognitive Behavioral Therapy (CBT), Acceptance &amp; Commitment Therapy (ACT), and somatic nervous system regulation.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>Sustainable Pace</h3>
+              <p>Growth cannot be rushed. We set realistic, restorative milestones that protect your energy and cultivate long-term emotional resilience.</p>
+            </div>
+          </div>
+
+          <div class="cta-box">
+            <h3>Ready to take the first step?</h3>
+            <p>Start with a low-pressure, free 15-minute phone consultation.</p>
+            <a href="/contact" class="btn btn-primary">Schedule a Free Call</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
 </BaseLayout>
 
+<style>
+  .about-page {
+    padding-block: var(--space-6);
+  }
+
+  .about-hero {
+    text-align: center;
+    max-width: var(--measure);
+    margin-inline: auto;
+    margin-bottom: var(--space-6);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .page-lead {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .about-details-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+  }
+
+  .about-portrait-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+  }
+
+  .portrait-wrapper {
+    max-width: 260px;
+    margin-inline: auto;
+    margin-bottom: var(--space-3);
+  }
+
+  .therapist-portrait-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .credentials-badge h2 {
+    font-size: 1.35rem;
+    margin-bottom: var(--space-1);
+  }
+
+  .credential-title {
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+  }
+
+  .credential-reg {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+    margin-bottom: 0;
+  }
+
+  .about-narrative h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .about-narrative p {
+    font-size: 1.05rem;
+    color: var(--color-text);
+    line-height: 1.7;
+    margin-bottom: var(--space-3);
+  }
+
+  .approach-pillars {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: 1fr;
+    margin-block: var(--space-4);
+  }
+
+  .pillar-card {
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+  }
+
+  .pillar-card h3 {
+    font-size: 1.1rem;
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+  }
+
+  .pillar-card p {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, rgba(203, 147, 83, 0.12), rgba(44, 110, 73, 0.12));
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    margin-top: var(--space-5);
+    text-align: center;
+  }
+
+  .cta-box h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .cta-box p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  @media (min-width: 860px) {
+    .about-details-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: start;
+    }
+    .approach-pillars {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

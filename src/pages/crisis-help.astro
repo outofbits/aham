@@ -3,18 +3,174 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title="Crisis Help" description="If you are in crisis, please reach out for help immediately.">
-  <div class="container">
-    <h1>Crisis Help</h1>
-    <p>
-      This website is not a crisis service. If you or someone you know is in
-      immediate danger, please contact emergency services or a crisis helpline.
-    </p>
-    <ul>
-      <li>{site.crisis.helpline}</li>
-      <li>{site.crisis.emergency}</li>
-    </ul>
-    <p>[PLACEHOLDER: Additional crisis resources — finalised before launch]</p>
-  </div>
+<BaseLayout
+  title="Immediate Crisis & Emergency Support"
+  description="Immediate confidential support for mental health crises, distress, and emergencies. Available 24 hours a day, 7 days a week."
+>
+  <article class="section crisis-page">
+    <div class="container max-measure">
+      <header class="crisis-header">
+        <span class="emergency-tag">Immediate Support</span>
+        <h1 class="page-title">If you are in distress, you are not alone.</h1>
+        <p class="page-lead">
+          {site.name} is a scheduled outpatient practice and cannot provide immediate emergency crisis intervention. If you or someone you care about is experiencing thoughts of suicide, a severe emotional crisis, or immediate danger, free confidential support is available right now.
+        </p>
+      </header>
+
+      <!-- Emergency Lifelines Card Grid -->
+      <div class="crisis-grid">
+        <div class="crisis-card urgent-card">
+          <div class="crisis-card-header">
+            <span class="crisis-icon" aria-hidden="true">📞</span>
+            <h2>National Suicide &amp; Crisis Lifeline</h2>
+          </div>
+          <p class="crisis-action-text">Call or text <strong>988</strong> anytime, 24/7/365.</p>
+          <p class="crisis-details">
+            Free, confidential support for people experiencing distress or suicidal crisis, as well as concerned family members or friends.
+          </p>
+          <a href="tel:988" class="btn btn-primary crisis-btn">Call or Text 988</a>
+        </div>
+
+        <div class="crisis-card">
+          <div class="crisis-card-header">
+            <span class="crisis-icon" aria-hidden="true">💬</span>
+            <h2>Crisis Text Line</h2>
+          </div>
+          <p class="crisis-action-text">Text <strong>HOME</strong> to <strong>741741</strong>.</p>
+          <p class="crisis-details">
+            Free, 24/7 crisis support via text message with a trained volunteer crisis counselor.
+          </p>
+          <a href="sms:741741?&body=HOME" class="btn btn-secondary crisis-btn">Text HOME to 741741</a>
+        </div>
+
+        <div class="crisis-card">
+          <div class="crisis-card-header">
+            <span class="crisis-icon" aria-hidden="true">🚨</span>
+            <h2>Medical &amp; Physical Emergencies</h2>
+          </div>
+          <p class="crisis-action-text">Call <strong>911</strong> or go to your nearest emergency room.</p>
+          <p class="crisis-details">
+            For urgent physical safety threats, medical emergencies, or immediate danger.
+          </p>
+          <a href="tel:911" class="btn btn-secondary crisis-btn">Call 911</a>
+        </div>
+      </div>
+
+      <!-- Outpatient scheduling notice -->
+      <div class="outpatient-notice">
+        <h3>Looking for scheduled outpatient therapy?</h3>
+        <p>
+          If you are safe right now and looking to explore regular weekly or bi-weekly therapy for anxiety, stress, or burnout, we welcome you to book a scheduled consultation.
+        </p>
+        <a href="/contact" class="btn btn-secondary">Return to Scheduled Booking</a>
+      </div>
+    </div>
+  </article>
 </BaseLayout>
 
+<style>
+  .crisis-page {
+    padding-block: var(--space-6);
+  }
+
+  .crisis-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .emergency-tag {
+    display: inline-block;
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .page-lead {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .crisis-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+    margin-bottom: var(--space-6);
+  }
+
+  .crisis-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .urgent-card {
+    border-color: #cb9353;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 4px 16px rgba(203, 147, 83, 0.15);
+  }
+
+  .crisis-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .crisis-icon {
+    font-size: 1.75rem;
+  }
+
+  .crisis-card-header h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0;
+  }
+
+  .crisis-action-text {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .crisis-details {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: var(--space-4);
+  }
+
+  .crisis-btn {
+    display: inline-block;
+  }
+
+  .outpatient-notice {
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    text-align: center;
+  }
+
+  .outpatient-notice h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .outpatient-notice p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+    font-size: 0.95rem;
+  }
+</style>

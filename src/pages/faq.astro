@@ -1,11 +1,101 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FAQItem from "../components/FAQItem.astro";
+import { getCollection, render } from "astro:content";
+import { site } from "../data/site";
+
+const faqList = await getCollection("faq");
+faqList.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
-<BaseLayout title="FAQ" description="[PLACEHOLDER: Frequently asked questions]">
-  <div class="container">
-    <h1>Frequently Asked Questions</h1>
-    <p>[PLACEHOLDER: FAQ page content — built in Phase 3]</p>
-  </div>
+<BaseLayout
+  title={`Frequently Asked Questions | ${site.name}`}
+  description="Clear answers about therapy fees, insurance, telehealth, first-session expectations, and confidentiality policies."
+>
+  <article class="section faq-page">
+    <div class="container max-measure">
+      <header class="faq-hero">
+        <span class="section-tag">Clarity &amp; Transparency</span>
+        <h1 class="page-title">Frequently asked questions.</h1>
+        <p class="page-lead">
+          Starting therapy often brings up practical questions. Here is everything you need to know about how we work, session logistics, and confidentiality.
+        </p>
+      </header>
+
+      <!-- FAQ Accordion List -->
+      <div class="faq-accordion-box">
+        {faqList.map(async (item) => {
+          const { Content } = await render(item);
+          return (
+            <FAQItem question={item.data.question}>
+              <Content />
+            </FAQItem>
+          );
+        })}
+      </div>
+
+      <!-- Still have questions card -->
+      <div class="contact-prompt-card">
+        <h2>Have a question not answered here?</h2>
+        <p>We're happy to answer any questions during your free 15-minute phone consultation.</p>
+        <div class="prompt-actions">
+          <a href="/contact" class="btn btn-primary">Book Free 15-Min Call</a>
+          <a href={`mailto:${site.contact.email}`} class="btn btn-secondary">Email Dr. Morgan</a>
+        </div>
+      </div>
+    </div>
+  </article>
 </BaseLayout>
 
+<style>
+  .faq-page {
+    padding-block: var(--space-6);
+  }
+
+  .faq-hero {
+    text-align: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .page-lead {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .faq-accordion-box {
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-prompt-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .contact-prompt-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .contact-prompt-card p {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .prompt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+  }
+</style>
