@@ -1,6 +1,9 @@
 ---
 /**
- * Footer.astro — site footer with quick anchor links, practice facts, credentials, and crisis help.
+ * Footer.astro — Minimalist, high-stature sanctuary footer.
+ *
+ * Designed with generous vertical breathing room (min-height 70vh)
+ * and an uncluttered, centered editorial layout.
  */
 import { site } from "../data/site";
 import { Image } from "astro:assets";
@@ -10,219 +13,351 @@ const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "";
 ---
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <!-- Column 1: Brand & Contact -->
-    <div class="footer-col">
-      <div class="footer-brand-lockup">
-        <div class="footer-logo-frame" id="footer-logo-dock">
+  <!-- Subtle ambient sanctuary aura -->
+  <div class="footer-ambient-aura" aria-hidden="true"></div>
+
+  <div class="container footer-container">
+    <!-- Top Editorial Callout -->
+    <div class="footer-hero">
+      <span class="footer-caption">Ready When You Are</span>
+      <h2 class="footer-slogan">
+        Sattva Mind &amp; Wellness: <span class="slogan-accent">because you deserve to feel heard.</span>
+      </h2>
+    </div>
+
+    <!-- Centerpiece Brand Lockup (Exact match to Header brand component) -->
+    <div class="footer-brand-wrap">
+      <a href={isHome ? "#top" : "/"} class="brand footer-brand-pill" aria-label={`${site.name} — ${site.tagline}`}>
+        <div class="brand-logo-frame">
           <Image
             src={logoImg}
             alt=""
-            class="footer-logo-img"
+            class="brand-logo-img"
             width={44}
             height={36}
             loading="lazy"
           />
         </div>
-        <div class="footer-brand-text">
-          <p class="footer-brand">{site.name}</p>
-          <span class="footer-tagline">{site.tagline}</span>
+        <div class="brand-text-stacked">
+          <span class="brand-name">{site.name}</span>
+          <span class="brand-divider-line" aria-hidden="true"></span>
+          <span class="brand-tagline">{site.tagline}</span>
         </div>
-      </div>
-      <address class="footer-address">
-        {site.location.address}<br />
-        {site.location.city}, {site.location.postalCode}<br />
-        {site.location.country}
-      </address>
-      <p class="footer-contact">
-        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
-        <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
-      </p>
-      <p class="footer-hours">{site.hours}</p>
+      </a>
     </div>
 
-    <!-- Column 2: Quick Links -->
-    <nav class="footer-col" aria-label="Footer">
-      <p class="footer-heading">Quick Links</p>
-      <ul class="footer-links" role="list">
-        <li><a href={isHome ? "#about" : "/#about"}>About</a></li>
-        <li><a href={isHome ? "#services" : "/#services"}>Services &amp; Fees</a></li>
-        <li><a href={isHome ? "#approach" : "/#approach"}>Our Approach</a></li>
-        <li><a href="/assessment">Self-Reflection Check-In</a></li>
-        <li><a href={isHome ? "#faq" : "/#faq"}>FAQ</a></li>
-        <li><a href={isHome ? "#contact" : "/#contact"}>Contact &amp; Booking</a></li>
-        <li><a href="/privacy">Privacy Overview</a></li>
-        <li><a href="/accessibility">Accessibility Statement</a></li>
-      </ul>
-    </nav>
+    <!-- Minimalist Contact Info -->
+    <div class="footer-contact-section">
+      <p class="contact-header">Contact</p>
+      <div class="contact-links-row">
+        <a href={`mailto:${site.contact.email}`} class="contact-link" aria-label="Send email">[your email]</a>
+        <span class="contact-bullet" aria-hidden="true">•</span>
+        <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} class="contact-link" aria-label="Call practice">[your phone]</a>
+      </div>
+      <address class="footer-address">
+        Vishnu Clinical Lab, near Children's Park, Manalmantha, Ambikapuram,<br />
+        Palakkad, Kerala 678011
+      </address>
+    </div>
 
-    <!-- Column 3: Credentials & Crisis -->
-    <div class="footer-col">
-      <p class="footer-heading">Credentials</p>
-      <p class="footer-credentials">{site.practitioner.credentials}</p>
+    <!-- Essential Utility Links & Crisis Lifeline -->
+    <div class="footer-meta">
+      <nav class="footer-nav" aria-label="Footer links">
+        <a href={isHome ? "#about" : "/#about"}>About</a>
+        <a href={isHome ? "#services" : "/#services"}>Services &amp; Fees</a>
+        <a href={isHome ? "#approach" : "/#approach"}>Approach</a>
+        <a href={isHome ? "#faq" : "/#faq"}>FAQ</a>
+        <a href={isHome ? "#contact" : "/#contact"}>Contact</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/accessibility">Accessibility</a>
+      </nav>
 
-      <p class="footer-crisis">
+      <div class="footer-crisis-box">
         <a href={site.crisis.pageHref} class="crisis-link">
           In crisis? Get help now&nbsp;→
         </a>
+      </div>
+
+      <p class="footer-copyright">
+        &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
       </p>
     </div>
-  </div>
-
-  <div class="container footer-bottom">
-    <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    background-color: var(--color-text);
-    color: var(--color-bg);
-    padding-block: var(--space-5);
-    margin-top: var(--space-6);
-  }
-
-  .footer-inner {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .footer-brand-lockup {
+    position: relative;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    min-height: clamp(540px, 72vh, 850px);
     display: flex;
     align-items: center;
-    gap: 0.85rem;
-    margin-bottom: var(--space-3);
+    justify-content: center;
+    padding-block: clamp(5.5rem, 14vh, 10rem);
+    margin-top: var(--space-6);
+    border-top: 1.5px solid var(--color-border);
+    overflow: hidden;
   }
 
-  .footer-logo-frame {
+  .footer-ambient-aura {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(203, 147, 83, 0.08) 0%, rgba(44, 110, 73, 0.04) 50%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(40px);
+  }
+
+  .footer-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 58rem;
+    margin-inline: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1.75rem, 4vh, 2.75rem);
+  }
+
+  /* ── Editorial Hero / Caption & Slogan ───────────────────── */
+  .footer-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .footer-caption {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #cb9353;
+  }
+
+  .footer-slogan {
+    font-family: var(--font-heading);
+    font-size: clamp(1.85rem, 4.2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    max-width: 30ch;
+    margin-inline: auto;
+    color: var(--color-text);
+  }
+
+  .slogan-accent {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Header Brand Component Reused in Footer ─────────────── */
+  .footer-brand-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .footer-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    padding: 0.65rem 1.35rem;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .footer-brand-pill:hover {
+    transform: translateY(-2px) scale(1.02);
+    border-color: #cb9353;
+    box-shadow: var(--shadow-card);
+  }
+
+  .brand-logo-frame {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: var(--radius-sm);
-    background-color: rgba(254, 254, 254, 0.08);
-    border: 1.5px solid rgba(203, 147, 83, 0.4);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
     padding: 0.25rem;
     flex-shrink: 0;
-    transition: all 0.3s ease;
   }
 
-  .footer-logo-frame.merged {
-    border-color: #cb9353;
-    box-shadow: 0 0 16px rgba(203, 147, 83, 0.45);
-    background-color: rgba(203, 147, 83, 0.15);
-  }
-
-  .footer-logo-img {
+  .brand-logo-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
+    opacity: 1; /* Always visible in footer */
   }
 
-  .footer-brand-text {
+  .brand-text-stacked {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    justify-content: center;
+    gap: 0.25rem;
+    text-align: left;
   }
 
-  .footer-brand {
+  .brand-name {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0;
-    line-height: 1.1;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--color-text);
+    white-space: nowrap;
   }
 
-  .footer-tagline {
+  .brand-divider-line {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background-color: #cb9353;
+    border-radius: 1px;
+    opacity: 0.9;
+  }
+
+  .brand-tagline {
+    font-family: var(--font-body);
     font-size: 0.72rem;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--color-border);
-    opacity: 0.85;
+    line-height: 1;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  /* ── Minimalist Contact Section ──────────────────────────── */
+  .footer-contact-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .contact-header {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-links-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: color 0.2s ease;
+  }
+
+  .contact-link:hover {
+    color: var(--color-accent);
+  }
+
+  .contact-bullet {
+    color: #cb9353;
+    font-size: 0.85rem;
   }
 
   .footer-address {
     font-style: normal;
+    font-size: 0.925rem;
     line-height: 1.6;
-    margin-bottom: var(--space-2);
-    color: var(--color-border);
+    color: var(--color-text-muted);
+    margin-top: 0.4rem;
+    max-width: 46ch;
+    margin-inline: auto;
   }
 
-  .footer-contact {
-    margin-bottom: var(--space-2);
-  }
-
-  .footer-contact a,
-  .footer-links a {
-    color: var(--color-border);
-    text-decoration: none;
-  }
-
-  .footer-contact a:hover,
-  .footer-links a:hover {
-    color: var(--color-surface);
-    text-decoration: underline;
-  }
-
-  .footer-heading {
-    font-weight: 600;
-    margin-bottom: var(--space-2);
-  }
-
-  .footer-links {
-    list-style: none;
-    padding: 0;
+  /* ── Footer Meta & Utility Links ─────────────────────────── */
+  .footer-meta {
+    margin-top: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
-  }
-
-  .footer-links a {
-    min-height: 2.75rem;
-    display: inline-flex;
     align-items: center;
+    gap: var(--space-3);
   }
 
-  .footer-credentials {
-    color: var(--color-border);
-    margin-bottom: var(--space-4);
-    font-size: 0.95rem;
-    line-height: 1.5;
+  .footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-nav a {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
   }
 
   .crisis-link {
     display: inline-flex;
     align-items: center;
-    color: var(--color-bg);
+    font-size: 0.875rem;
     font-weight: 600;
+    color: #cb9353;
     text-decoration: underline;
-    text-underline-offset: 0.15em;
-    min-height: 2.75rem;
+    text-underline-offset: 0.2em;
+    transition: color 0.2s ease;
   }
 
   .crisis-link:hover {
-    color: var(--color-surface);
+    color: var(--color-accent);
   }
 
-  .footer-bottom {
-    margin-top: var(--space-5);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--color-text-muted);
-    text-align: center;
-    font-size: 0.875rem;
-    color: var(--color-border);
+  .footer-copyright {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    opacity: 0.85;
   }
 
-  .footer-hours {
-    color: var(--color-border);
-    font-size: 0.95rem;
-  }
+  @media (max-width: 639px) {
+    .site-footer {
+      padding-block: var(--space-6);
+      min-height: auto;
+    }
 
-  @media (min-width: 768px) {
-    .footer-inner {
-      grid-template-columns: 1.4fr 1fr 1.2fr;
+    .footer-nav {
+      gap: 0.85rem;
     }
   }
 </style>

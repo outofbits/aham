@@ -24,10 +24,11 @@ export const site = {
 
   /** Location */
   location: {
-    address: "12 Placeholder Street",
-    city: "Sample City",
-    postalCode: "000000",
-    country: "Placeholder Country",
+    address: "Vishnu Clinical Lab, near Children's Park, Manalmantha, Ambikapuram",
+    city: "Palakkad",
+    state: "Kerala",
+    postalCode: "678011",
+    country: "India",
   },
 
   /** Specialties */

@@ -13,14 +13,14 @@ test.describe("FAQ Live Search Filter", () => {
 
   test("filters questions in real-time as user types", async ({ page }) => {
     const searchInput = page.getByPlaceholder(/Search topics/i);
-    await searchInput.fill("insurance");
+    await searchInput.fill("payment");
 
     // Live count updates
     const countText = await page.locator("#faq-search-count").textContent();
     expect(countText).toMatch(/Showing \d+ of \d+ questions\./);
 
     // Matching question should be visible and opened
-    const matchingItem = page.locator(".faq-item").filter({ hasText: /insurance/i }).first();
+    const matchingItem = page.locator(".faq-item").filter({ hasText: /payment/i }).first();
     await expect(matchingItem).toBeVisible();
     await expect(matchingItem).toHaveAttribute("open", "");
   });
@@ -30,7 +30,7 @@ test.describe("FAQ Live Search Filter", () => {
     const clearBtn = page.locator("#faq-search-clear");
 
     await expect(clearBtn).toBeHidden();
-    await searchInput.fill("cost");
+    await searchInput.fill("counselling");
     await expect(clearBtn).toBeVisible();
 
     await clearBtn.click();
