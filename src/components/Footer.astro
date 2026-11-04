@@ -1,0 +1,158 @@
+---
+/**
+ * Footer.astro — site footer with quick anchor links, practice facts, credentials, and crisis help.
+ */
+import { site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <!-- Column 1: Brand & Contact -->
+    <div class="footer-col">
+      <p class="footer-brand">{site.name}</p>
+      <address class="footer-address">
+        {site.location.address}<br />
+        {site.location.city}, {site.location.postalCode}<br />
+        {site.location.country}
+      </address>
+      <p class="footer-contact">
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+        <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
+      </p>
+      <p class="footer-hours">{site.hours}</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <nav class="footer-col" aria-label="Footer">
+      <p class="footer-heading">Quick Links</p>
+      <ul class="footer-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services &amp; Fees</a></li>
+        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact &amp; Booking</a></li>
+        <li><a href="#privacy">Privacy Overview</a></li>
+      </ul>
+    </nav>
+
+    <!-- Column 3: Credentials & Crisis -->
+    <div class="footer-col">
+      <p class="footer-heading">Credentials</p>
+      <p class="footer-credentials">{site.practitioner.credentials}</p>
+
+      <p class="footer-crisis">
+        <a href={site.crisis.pageHref} class="crisis-link">
+          In crisis? Get help now&nbsp;→
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    padding-block: var(--space-5);
+    margin-top: var(--space-6);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .footer-brand {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-address {
+    font-style: normal;
+    line-height: 1.6;
+    margin-bottom: var(--space-2);
+    color: var(--color-border);
+  }
+
+  .footer-contact {
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-contact a,
+  .footer-links a {
+    color: var(--color-border);
+    text-decoration: none;
+  }
+
+  .footer-contact a:hover,
+  .footer-links a:hover {
+    color: var(--color-surface);
+    text-decoration: underline;
+  }
+
+  .footer-heading {
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .footer-links a {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .footer-credentials {
+    color: var(--color-border);
+    margin-bottom: var(--space-4);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .crisis-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-bg);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    min-height: 2.75rem;
+  }
+
+  .crisis-link:hover {
+    color: var(--color-surface);
+  }
+
+  .footer-bottom {
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-text-muted);
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-border);
+  }
+
+  .footer-hours {
+    color: var(--color-border);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+    }
+  }
+</style>

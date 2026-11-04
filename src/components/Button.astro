@@ -1,0 +1,21 @@
+---
+/**
+ * Button.astro — reusable call-to-action button.
+ * Built in Phase 2.
+ */
+interface Props {
+  href?: string;
+  variant?: "primary" | "outline";
+  class?: string;
+}
+
+const { href, variant = "primary", class: className = "" } = Astro.props;
+const classes = `btn btn-${variant} ${className}`.trim();
+---
+
+{href ? (
+  <a href={href} class={classes}><slot /></a>
+) : (
+  <button class={classes} type="button"><slot /></button>
+)}
+

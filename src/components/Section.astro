@@ -1,0 +1,23 @@
+---
+/**
+ * Section.astro — a generic section wrapper with consistent spacing.
+ * Built in Phase 2.
+ */
+interface Props {
+  id?: string;
+  class?: string;
+}
+
+const { id, class: className = "" } = Astro.props;
+---
+
+<section id={id} class={`section container ${className}`.trim()}>
+  <slot />
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-5);
+  }
+</style>
+

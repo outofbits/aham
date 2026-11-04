@@ -1,0 +1,66 @@
+---
+/**
+ * FAQItem.astro — native HTML <details> & <summary> accordion for accessibility & zero JS.
+ */
+interface Props {
+  question: string;
+}
+
+const { question } = Astro.props;
+---
+
+<details class="faq-item">
+  <summary class="faq-question">
+    <span>{question}</span>
+    <span class="faq-icon" aria-hidden="true">+</span>
+  </summary>
+  <div class="faq-answer">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-3);
+  }
+
+  .faq-item:first-of-type {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq-question {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--color-text);
+    padding-block: var(--space-2);
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: transform 0.2s ease;
+    line-height: 1;
+    margin-left: var(--space-3);
+    color: var(--color-accent);
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    padding-block: var(--space-2) var(--space-3);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+</style>

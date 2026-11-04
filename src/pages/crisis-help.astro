@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Crisis Help" description="If you are in crisis, please reach out for help immediately.">
+  <div class="container">
+    <h1>Crisis Help</h1>
+    <p>
+      This website is not a crisis service. If you or someone you know is in
+      immediate danger, please contact emergency services or a crisis helpline.
+    </p>
+    <ul>
+      <li>{site.crisis.helpline}</li>
+      <li>{site.crisis.emergency}</li>
+    </ul>
+    <p>[PLACEHOLDER: Additional crisis resources — finalised before launch]</p>
+  </div>
+</BaseLayout>
+

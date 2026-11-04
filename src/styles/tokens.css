@@ -1,0 +1,43 @@
+/*  Design tokens — the single place all visual values live.
+ *  Every colour, size, and space in the codebase comes from here.
+ *  No magic numbers in components.
+ */
+
+:root {
+  /* Color: warm, muted, AA-verified. Adjust with the real brand. */
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-text: #1f2a2e;
+  --color-text-muted: #4a5a60;
+  --color-accent: #3f6b5e;        /* deep sage */
+  --color-accent-hover: #335a4e;
+  --color-border: #e4ded6;
+  --color-focus: #1a5fb4;
+
+  /* Type */
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-heading: "Fraunces Variable", Georgia, serif;
+  --text-base: 1.125rem;          /* 18 px */
+  --leading: 1.65;
+  --measure: 65ch;
+
+  /* Space scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+  --space-6: 6rem;
+
+  /* Shape */
+  --radius: 0.75rem;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
