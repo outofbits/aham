@@ -1,0 +1,376 @@
+---
+/**
+ * InsuranceCalculator.astro — Out-of-network reimbursement estimator
+ * and practical checklist for therapy clients.
+ */
+import { site } from "../data/site";
+const defaultFee = Number(site.sessions.fee) || 100;
+---
+
+<div class="calculator-card" id="insurance-calculator-card">
+  <div class="calculator-header">
+    <span class="calc-badge">Transparency Tool</span>
+    <h3 class="calc-title">Out-of-Network Superbill &amp; Cost Estimator</h3>
+    <p class="calc-lead">
+      Many insurance plans reimburse 50%–80% of out-of-network therapy fees after your deductible is met. Use this calculator to estimate your realistic net investment.
+    </p>
+  </div>
+
+  <div class="calc-grid">
+    <!-- Interactive Inputs -->
+    <div class="calc-inputs">
+      <div class="input-field">
+        <label for="calc-session-fee">Session Rate ($)</label>
+        <div class="currency-input-wrap">
+          <span class="input-prefix" aria-hidden="true">$</span>
+          <input
+            type="number"
+            id="calc-session-fee"
+            min="50"
+            max="500"
+            step="5"
+            value={defaultFee}
+            aria-describedby="fee-help"
+          />
+        </div>
+        <span id="fee-help" class="field-hint">Standard session fee</span>
+      </div>
+
+      <div class="input-field">
+        <div class="slider-header">
+          <label for="calc-coverage-rate">Estimated Insurance Coverage</label>
+          <span id="coverage-percentage-badge" class="percentage-badge">60%</span>
+        </div>
+        <input
+          type="range"
+          id="calc-coverage-rate"
+          min="30"
+          max="80"
+          step="5"
+          value="60"
+          aria-describedby="coverage-help"
+        />
+        <div class="slider-ticks" aria-hidden="true">
+          <span>30%</span>
+          <span>50%</span>
+          <span>60% (Typical)</span>
+          <span>80%</span>
+        </div>
+        <span id="coverage-help" class="field-hint">Check your plan's out-of-network coinsurance rate</span>
+      </div>
+    </div>
+
+    <!-- Live Results Display -->
+    <div class="calc-results" aria-live="polite">
+      <div class="result-block net-cost">
+        <span class="result-label">Estimated Net Cost / Session</span>
+        <div class="result-value-row">
+          <span class="result-currency">$</span>
+          <span id="net-cost-val" class="result-amount">{Math.round(defaultFee * 0.4)}</span>
+        </div>
+        <span class="result-subtext">After expected reimbursement</span>
+      </div>
+
+      <div class="result-breakdown">
+        <div class="breakdown-item">
+          <span>Insurer Reimburses:</span>
+          <strong id="reimbursed-amount-val">${Math.round(defaultFee * 0.6)}</strong>
+        </div>
+        <div class="breakdown-item">
+          <span>Est. Monthly (4 sessions):</span>
+          <strong id="monthly-net-val">${Math.round(defaultFee * 0.4 * 4)}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insurance Verification Checklist -->
+  <details class="insurance-checklist-details">
+    <summary class="checklist-summary">
+      <span>📞 4 Questions to Ask Your Insurance Provider</span>
+      <span class="summary-arrow" aria-hidden="true">▼</span>
+    </summary>
+    <div class="checklist-body">
+      <p class="checklist-intro">
+        Call the member services number on the back of your insurance card and ask:
+      </p>
+      <ol class="checklist-questions">
+        <li>
+          <strong>"Do I have out-of-network benefits for outpatient mental health?"</strong>
+          <span>Confirm whether telehealth (CPT 90837-95) and in-person sessions are covered.</span>
+        </li>
+        <li>
+          <strong>"What is my out-of-network deductible, and has any of it been met this year?"</strong>
+          <span>Until your deductible is met, you pay out-of-pocket directly.</span>
+        </li>
+        <li>
+          <strong>"What percentage of the session cost is reimbursed?"</strong>
+          <span>Usually between 50% and 80% of the allowable clinical rate.</span>
+        </li>
+        <li>
+          <strong>"How do I submit a superbill for reimbursement?"</strong>
+          <span>Most insurers allow you to upload the superbill PDF directly to their member portal or app.</span>
+        </li>
+      </ol>
+    </div>
+  </details>
+</div>
+
+<script src="../scripts/insurance-calculator.ts"></script>
+
+<style>
+  .calculator-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg, 1.25rem);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-6);
+  }
+
+  .calculator-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .calc-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    background-color: var(--color-accent-subtle);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    margin-bottom: var(--space-2);
+  }
+
+  .calc-title {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+  }
+
+  .calc-lead {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  .calc-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+    margin-bottom: var(--space-5);
+  }
+
+  .calc-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .input-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .input-field label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text);
+  }
+
+  .currency-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-prefix {
+    position: absolute;
+    left: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .currency-input-wrap input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2rem;
+    font-size: 1.1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .percentage-badge {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 9999px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+    margin-top: 0.25rem;
+  }
+
+  .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .field-hint {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .calc-results {
+    background: linear-gradient(135deg, rgba(116, 168, 146, 0.08) 0%, rgba(64, 115, 96, 0.04) 100%);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .net-cost {
+    text-align: center;
+  }
+
+  .result-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+  }
+
+  .result-value-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.2rem;
+    margin-block: 0.25rem;
+  }
+
+  .result-currency {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .result-amount {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .result-subtext {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .result-breakdown {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: 0.9rem;
+  }
+
+  .breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-text);
+  }
+
+  .breakdown-item strong {
+    color: var(--color-text);
+  }
+
+  .insurance-checklist-details {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-bg);
+  }
+
+  .checklist-summary {
+    list-style: none;
+    padding: var(--space-3) var(--space-4);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+  }
+
+  .checklist-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary-arrow {
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+    color: var(--color-accent);
+  }
+
+  .insurance-checklist-details[open] .summary-arrow {
+    transform: rotate(180deg);
+  }
+
+  .checklist-body {
+    padding: 0 var(--space-4) var(--space-4);
+    font-size: 0.9rem;
+  }
+
+  .checklist-intro {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .checklist-questions {
+    padding-left: 1.25rem;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .checklist-questions li span {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.1rem;
+  }
+
+  @media (min-width: 640px) {
+    .calc-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+    }
+  }
+</style>

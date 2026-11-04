@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import InsuranceCalculator from "../components/InsuranceCalculator.astro";
 import { getCollection, render } from "astro:content";
 import { site } from "../data/site";
 
@@ -38,6 +39,9 @@ servicesList.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
           <a href="/contact" class="btn btn-primary">Book Free 15-Min Call</a>
         </div>
       </div>
+
+      <!-- Out-of-Network Superbill & Cost Estimator -->
+      <InsuranceCalculator />
 
       <!-- Services Cards -->
       <div class="services-list-grid">
