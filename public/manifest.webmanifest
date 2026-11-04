@@ -1,0 +1,17 @@
+{
+  "name": "Aaham — Mind and Wellness",
+  "short_name": "Aaham",
+  "description": "Mind and wellness practice providing warm, evidence-based therapy for adults dealing with anxiety, stress, and burnout.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2c6e49",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
