@@ -12,6 +12,7 @@ const ROUTES = [
   "/assessment",
   "/crisis-help",
   "/privacy",
+  "/accessibility",
 ];
 
 test.describe("Internal links integrity", () => {

@@ -10,6 +10,7 @@ const ROUTES = [
   { path: "assessment", priority: "0.7", changefreq: "monthly" },
   { path: "crisis-help", priority: "0.6", changefreq: "monthly" },
   { path: "privacy", priority: "0.3", changefreq: "yearly" },
+  { path: "accessibility", priority: "0.3", changefreq: "yearly" },
 ];
 
 export const GET: APIRoute = () => {

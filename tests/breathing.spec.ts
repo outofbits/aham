@@ -41,4 +41,19 @@ test.describe("Calming Box Breathing Exercise", () => {
     await expect(page.locator("#breathing-btn-label")).toHaveText("Begin 4-4-4-4 Breathing");
     await expect(container).not.toHaveAttribute("data-phase");
   });
+
+  test("toggles sound chime on and off", async ({ page }) => {
+    const soundBtn = page.locator("#breathing-sound-btn");
+    await expect(soundBtn).toBeVisible();
+    await expect(soundBtn).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator("#breathing-sound-label")).toHaveText("Sound Off");
+
+    await soundBtn.click();
+    await expect(soundBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#breathing-sound-label")).toHaveText("Sound On");
+
+    await soundBtn.click();
+    await expect(soundBtn).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator("#breathing-sound-label")).toHaveText("Sound Off");
+  });
 });

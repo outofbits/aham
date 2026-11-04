@@ -29,13 +29,12 @@ const canonicalURL = new URL(Astro.url.pathname, site.url);
     <!-- Theme Color: Warm Forest Green -->
     <meta name="theme-color" content="#2c6e49" />
 
-    <!-- Prevent Theme Flash (FOUC) -->
+    <!-- Theme Selection: Always default to signature warm cream sanctuary unless explicitly toggled -->
     <script is:inline>
       (function () {
         try {
           var saved = localStorage.getItem("aaham-theme");
-          var theme =
-            saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var theme = saved === "dark" ? "dark" : "light";
           document.documentElement.setAttribute("data-theme", theme);
         } catch (e) {}
       })();

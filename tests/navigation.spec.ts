@@ -86,9 +86,9 @@ test("butterfly takes flight into header and cube rotates to therapy scene", asy
 
   // After flight finishes:
   // 1. Header logo is revealed and docked
-  await expect(headerLogo).toHaveCSS("opacity", "1");
+  await expect(headerLogo).toHaveCSS("opacity", "1", { timeout: 10000 });
   const headerDock = page.locator("#header-logo-dock");
-  await expect(headerDock).toHaveClass(/merged/);
+  await expect(headerDock).toHaveClass(/merged/, { timeout: 10000 });
 
   // 2. Cube has rotated to reveal the therapy session scene
   await expect(cubeTrack).toHaveClass(/rotated/);

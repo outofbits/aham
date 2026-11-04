@@ -13,6 +13,7 @@ const PAGES = [
   { name: "Assessment", path: "/assessment" },
   { name: "Crisis Help", path: "/crisis-help" },
   { name: "Privacy", path: "/privacy" },
+  { name: "Accessibility", path: "/accessibility" },
 ];
 
 test.describe("WCAG 2.2 AA Accessibility Audits", () => {

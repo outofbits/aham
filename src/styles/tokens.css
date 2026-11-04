@@ -96,28 +96,6 @@
   --shadow-float: 0 16px 36px -6px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-bg: #111a15;
-    --color-bg-alt: #16241e;
-    --color-surface: #1a2a22;
-    --color-surface-translucent: rgba(26, 42, 34, 0.88);
-    --color-text: #e8efe9;
-    --color-text-muted: #a4b9ac;
-    --color-border: #293f33;
-    --color-border-subtle: rgba(41, 63, 51, 0.6);
-    --color-accent: #52a374;
-    --color-accent-hover: #67b889;
-    --color-accent-light: #1e3529;
-    --color-accent-subtle: #243e30;
-    --color-focus: #52a374;
-
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
-    --shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
-    --shadow-float: 0 16px 36px -6px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
-  }
-}
-
 /* ── Subtle Gentle Floating Animations ────────────────────── */
 @keyframes floatGentle {
   0%, 100% {
