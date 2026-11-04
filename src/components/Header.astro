@@ -1,36 +1,43 @@
 ---
 /**
- * Header.astro — Floating Frosted Glass Header.
- *
- * Implements a modern floating pill navbar:
- * - Backdrop blur filter with translucent botanical background
- * - Organic brand mark with leaf/sanctuary motif
- * - Responsive desktop pill navigation with hover states
- * - Accessible mobile overlay menu with keyboard escape & focus handling
+ * Header.astro — BetterHelp-inspired playful, approachable floating navbar.
+ * Features:
+ * - Happy smiling plant / leaf avatar badge
+ * - Warm pill-shaped frosted glass container
+ * - Interactive pill links with cheerful bounce
+ * - High-visibility call-to-action button
  */
 import { site } from "../data/site";
 
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Services & Fees", href: "#services" },
-  { label: "Our Approach", href: "#approach" },
+  { label: "Approach", href: "#approach" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 ---
 
-<header class="header-wrapper">
+<header class="header-outer">
   <div class="container header-container">
-    <div class="floating-nav-bar">
-      <!-- Brand Logo with Botanical Emblem -->
+    <div class="navbar-pill">
+      <!-- Friendly Brand Logo with Happy Character Icon -->
       <a href="#top" class="brand" aria-label={`${site.name} — Back to top`}>
-        <span class="brand-symbol" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        <div class="brand-avatar" aria-hidden="true">
+          <!-- Playful SVG sprout / smiling plant character -->
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="16" fill="#e8f3ec"/>
+            <!-- Friendly leaf sprout -->
+            <path d="M16 22V14" stroke="#2c6e49" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M16 14C16 10 21 8 23 9C24 13 20 16 16 16" fill="#f6bd60" stroke="#2c6e49" stroke-width="1.8"/>
+            <path d="M16 16C16 12 11 10 9 11C8 15 12 18 16 18" fill="#84a59d" stroke="#2c6e49" stroke-width="1.8"/>
+            <!-- Cute smiley face on the pot/base -->
+            <circle cx="13" cy="20" r="1" fill="#2c6e49"/>
+            <circle cx="19" cy="20" r="1" fill="#2c6e49"/>
+            <path d="M14.5 22.5C15 23.2 17 23.2 17.5 22.5" stroke="#2c6e49" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-        </span>
-        <span class="brand-text">{site.name}</span>
+        </div>
+        <span class="brand-name">{site.name}</span>
       </a>
 
       <!-- Desktop Links -->
@@ -38,26 +45,26 @@ const navLinks = [
         <ul class="nav-links" role="list">
           {navLinks.map((link) => (
             <li>
-              <a href={link.href} class="nav-item">{link.label}</a>
+              <a href={link.href} class="nav-link">{link.label}</a>
             </li>
           ))}
         </ul>
 
-        <!-- Mobile-only CTA in drawer -->
-        <div class="mobile-cta-wrapper">
-          <a href={site.cta.href} class="btn btn-primary mobile-cta-btn">
+        <!-- Mobile Drawer CTA -->
+        <div class="mobile-cta-box">
+          <a href={site.cta.href} class="btn btn-primary w-full">
             {site.cta.label}
           </a>
         </div>
       </nav>
 
-      <!-- Desktop Primary CTA Button -->
-      <div class="header-actions">
-        <a href={site.cta.href} class="btn btn-primary header-cta">
-          {site.cta.label}
+      <!-- CTA & Mobile Menu Toggle -->
+      <div class="header-right">
+        <a href={site.cta.href} class="btn btn-primary header-cta-btn">
+          <span>{site.cta.label}</span>
+          <span class="arrow-circle" aria-hidden="true">&rarr;</span>
         </a>
 
-        <!-- Hamburger Toggle -->
         <button
           class="menu-toggle"
           aria-expanded="false"
@@ -74,61 +81,65 @@ const navLinks = [
 <script src="../scripts/mobile-menu.ts"></script>
 
 <style>
-  /* ── Header Outer Wrapper (Sticky & Floating Position) ──── */
-  .header-wrapper {
+  .header-outer {
     position: sticky;
     top: var(--space-3);
     z-index: 1000;
-    pointer-events: none; /* Let clicks pass through empty wrapper margins */
+    pointer-events: none;
   }
 
   .header-container {
-    max-width: 68rem;
+    max-width: 70rem;
     padding-inline: var(--space-3);
   }
 
-  /* ── Floating Frosted Glass Bar ─────────────────────────── */
-  .floating-nav-bar {
-    pointer-events: auto; /* Re-enable pointer events on the bar itself */
+  .navbar-pill {
+    pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     background-color: var(--color-surface-translucent);
     backdrop-filter: var(--backdrop-blur);
     -webkit-backdrop-filter: var(--backdrop-blur);
-    border: 1px solid var(--color-border);
+    border: 2px solid var(--color-border);
     border-radius: var(--radius-full);
-    padding: 0.45rem 0.65rem 0.45rem 1.25rem;
-    box-shadow: var(--shadow-float);
+    padding: 0.45rem 0.65rem 0.45rem 1rem;
+    box-shadow: var(--shadow-card);
     transition: all 0.25s ease;
   }
 
-  /* ── Brand Logo ─────────────────────────────────────────── */
+  /* ── Brand Logo with Friendly Avatar ────────────────────── */
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.75rem;
     text-decoration: none;
     color: var(--color-text);
   }
 
-  .brand-symbol {
+  .brand-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2rem;
-    height: 2rem;
     border-radius: 50%;
-    background-color: var(--color-accent-subtle);
-    color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    border: 1.5px solid var(--color-accent-subtle);
     flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .brand-text {
+  .brand:hover .brand-avatar {
+    transform: rotate(-10deg) scale(1.1);
+  }
+
+  .brand-name {
     font-family: var(--font-heading);
     font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
     white-space: nowrap;
   }
 
@@ -141,54 +152,80 @@ const navLinks = [
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.35rem;
     margin: 0;
     padding: 0;
   }
 
-  .nav-item {
-    font-size: 0.925rem;
-    font-weight: 500;
+  .nav-link {
+    font-size: 0.95rem;
+    font-weight: 600;
     color: var(--color-text-muted);
     text-decoration: none;
-    padding: 0.45rem 0.85rem;
+    padding: 0.5rem 1rem;
     border-radius: var(--radius-full);
-    transition: all 0.15s ease;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: inline-flex;
     align-items: center;
-    min-height: 2.25rem;
+    min-height: 2.5rem;
   }
 
-  .nav-item:hover {
+  .nav-link:hover {
     color: var(--color-accent);
-    background-color: var(--color-accent-subtle);
+    background-color: var(--color-accent-light);
+    transform: translateY(-1px);
   }
 
-  /* ── Header Actions ─────────────────────────────────────── */
-  .header-actions {
+  /* ── Header Right & CTA ─────────────────────────────────── */
+  .header-right {
     display: flex;
     align-items: center;
     gap: var(--space-2);
   }
 
-  .header-cta {
-    padding: 0.6rem 1.15rem;
-    font-size: 0.88rem;
-    min-height: 2.5rem;
+  .header-cta-btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.925rem;
+    min-height: 2.65rem;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
-  .mobile-cta-wrapper {
+  .arrow-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.25);
+    font-size: 0.85rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+
+  .header-cta-btn:hover .arrow-circle {
+    transform: translateX(3px);
+  }
+
+  .mobile-cta-box {
     display: none;
   }
 
-  /* ── Mobile Hamburger Button ────────────────────────────── */
+  .w-full {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ── Mobile Hamburger ───────────────────────────────────── */
   .menu-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     background: transparent;
     border: none;
     border-radius: 50%;
@@ -198,17 +235,17 @@ const navLinks = [
   }
 
   .menu-toggle:hover {
-    background-color: var(--color-accent-subtle);
+    background-color: var(--color-accent-light);
   }
 
   .hamburger,
   .hamburger::before,
   .hamburger::after {
     display: block;
-    width: 1.25rem;
-    height: 2px;
+    width: 1.35rem;
+    height: 2.5px;
     background-color: currentColor;
-    border-radius: 1px;
+    border-radius: 2px;
     transition: transform 0.22s ease, opacity 0.22s ease;
   }
 
@@ -224,11 +261,11 @@ const navLinks = [
   }
 
   .hamburger::before {
-    top: -6px;
+    top: -7px;
   }
 
   .hamburger::after {
-    top: 6px;
+    top: 7px;
   }
 
   .menu-toggle[aria-expanded="true"] .hamburger {
@@ -245,10 +282,10 @@ const navLinks = [
     transform: rotate(-45deg);
   }
 
-  /* ── Mobile Dropdown Drawer (< 860px) ────────────────────── */
-  @media (max-width: 859px) {
-    .header-cta {
-      display: none; /* Rely on mobile menu CTA and sticky bottom bar */
+  /* ── Mobile Drawer (< 960px) ────────────────────────────── */
+  @media (max-width: 959px) {
+    .header-cta-btn {
+      display: none;
     }
 
     .nav-menu[data-open] {
@@ -259,7 +296,7 @@ const navLinks = [
       left: var(--space-3);
       right: var(--space-3);
       background-color: var(--color-surface);
-      border: 1px solid var(--color-border);
+      border: 2px solid var(--color-border);
       border-radius: var(--radius-lg);
       padding: var(--space-4);
       box-shadow: var(--shadow-float);
@@ -271,28 +308,23 @@ const navLinks = [
       gap: var(--space-1);
     }
 
-    .nav-item {
-      padding: var(--space-2) var(--space-3);
+    .nav-link {
+      padding: var(--space-3);
       font-size: 1.05rem;
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       min-height: 2.75rem;
     }
 
-    .mobile-cta-wrapper {
+    .mobile-cta-box {
       display: block;
       margin-top: var(--space-3);
       padding-top: var(--space-3);
       border-top: 1px solid var(--color-border);
     }
-
-    .mobile-cta-btn {
-      width: 100%;
-      text-align: center;
-    }
   }
 
-  /* ── Desktop (≥ 860px) ──────────────────────────────────── */
-  @media (min-width: 860px) {
+  /* ── Desktop (≥ 960px) ──────────────────────────────────── */
+  @media (min-width: 960px) {
     .menu-toggle {
       display: none;
     }

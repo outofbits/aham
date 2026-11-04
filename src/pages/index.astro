@@ -1,15 +1,8 @@
 ---
 /**
  * Single-Page Landing for Serenity Path Counseling.
- *
- * Sequence of Visitor Questions answered in logical, comforting order:
- * 1. Hero: Is this for someone like me?
- * 2. About & Therapist Intro: Can I trust this person?
- * 3. Services & Fees: What is it like and what does it cost?
- * 4. Approach & How it Works: What does working together feel like?
- * 5. FAQ: What if I have questions or hesitate?
- * 6. Contact & Booking: How do I take the first step safely?
- * 7. Crisis Note & Privacy: Safety and legal reassurances.
+ * Playful, approachable, BetterHelp-inspired design with human caricature illustrations,
+ * organic curves, warm colors, and friendly micro-interactions.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
@@ -19,15 +12,15 @@ import FAQItem from "../components/FAQItem.astro";
 import ContactForm from "../components/ContactForm.astro";
 import CrisisNote from "../components/CrisisNote.astro";
 import StickyMobileCTA from "../components/StickyMobileCTA.astro";
+import HeroIllustration from "../components/HeroIllustration.astro";
 
-// Fetch and order collection items
+// Fetch collections
 const services = await getCollection("services");
 services.sort((a, b) => a.data.order - b.data.order);
 
 const faqList = await getCollection("faq");
 faqList.sort((a, b) => a.data.order - b.data.order);
 
-// Structured Data: MedicalBusiness / LocalBusiness Schema
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
@@ -53,78 +46,127 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title="Individual Therapy & Burnout Support" description={site.tagline}>
+<BaseLayout title="You Deserve to Be Heard & Supported" description={site.tagline}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <!-- 1. HERO SECTION -->
+  <!-- 1. HERO SECTION WITH CARICATURE SCENE -->
   <section class="hero-section container" id="top">
-    <div class="hero-content">
-      <span class="hero-badge">[PLACEHOLDER: Welcoming New Clients]</span>
-      <h1 class="hero-heading">
-        Find steady ground when anxiety and burnout feel overwhelming.
-      </h1>
-      <p class="hero-subheading">
-        Warm, grounded, evidence-based individual therapy for adults navigating chronic stress, emotional exhaustion, and life transitions in Sample City and online.
-      </p>
-      <div class="hero-actions">
-        <a href={site.cta.href} class="btn btn-primary btn-large">
-          {site.cta.label}
-        </a>
-        <a href="#services" class="btn btn-outline btn-large">
-          Explore Services &amp; Fees
-        </a>
-      </div>
-      <p class="hero-reassurance">
-        ✓ Free 15-minute phone consultation &bull; In-person &amp; secure online sessions
-      </p>
-    </div>
-  </section>
-
-  <!-- 2. ABOUT & PRACTITIONER TRUST -->
-  <section class="section container" id="about">
-    <div class="about-grid">
-      <div class="about-image-wrapper">
-        <img
-          src="/portrait-placeholder.svg"
-          alt="Dr. Alex Morgan, Licensed Clinical Psychologist"
-          class="about-portrait"
-          width="600"
-          height="700"
-          loading="eager"
-        />
-        <div class="image-caption">
-          <strong>{site.practitioner.name}</strong><br />
-          <span>{site.practitioner.credentials}</span>
+    <div class="hero-grid">
+      <!-- Left: Warm Messaging & Reassurance -->
+      <div class="hero-content">
+        <div class="pill-badge hero-pill">
+          <span class="sparkle" aria-hidden="true">✨</span>
+          <span>Welcoming adults facing anxiety &amp; burnout</span>
         </div>
-      </div>
-      <div class="about-text">
-        <span class="section-tag">About Your Therapist</span>
-        <h2 class="section-title">A quiet, supportive space to catch your breath.</h2>
-        <p>
-          I provide deliberate, compassionate psychological care for people who are used to holding everything together until stress or anxiety begins taking over their sleep, relationships, and well-being.
-        </p>
-        <p>
-          [PLACEHOLDER: My clinical focus integrates Cognitive Behavioral Therapy (CBT), Acceptance and Commitment Therapy (ACT), and somatic mindfulness. Our sessions are collaborative, unhurried, and tailored to where you are right now.]
+
+        <h1 class="hero-heading">
+          You don't have to carry the weight alone.
+        </h1>
+
+        <p class="hero-subheading">
+          Warm, approachable, and evidence-grounded individual therapy. A safe, unhurried space to untangle stressful thoughts, reclaim your energy, and feel like yourself again.
         </p>
 
-        <div class="about-callout">
-          <h3>Scope &amp; Specialty Care</h3>
-          <p>
-            I specialize in adult anxiety, high-functioning depression, and career burnout. I do not provide court-mandated evaluations, forensic assessments, or acute crisis interventions; where appropriate, I actively help connect clients to specialized higher-level care.
-          </p>
+        <div class="hero-actions">
+          <a href={site.cta.href} class="btn btn-primary btn-large">
+            <span>{site.cta.label}</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#approach" class="btn btn-outline btn-large">
+            See how it works
+          </a>
         </div>
+
+        <div class="trust-pills">
+          <div class="trust-item">
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <span>Free 15-min consultation call</span>
+          </div>
+          <div class="trust-item">
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <span>In-person &amp; secure telehealth</span>
+          </div>
+          <div class="trust-item">
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <span>Licensed clinical care</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Playful Caricature Illustration -->
+      <div class="hero-visual">
+        <HeroIllustration />
       </div>
     </div>
   </section>
 
-  <!-- 3. SERVICES & TRANSPARENT FEES -->
-  <section class="section section-tint" id="services">
+  <!-- 2. ABOUT DR. ALEX MORGAN WITH FRIENDLY CARICATURE FRAME -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-card">
+        <div class="about-grid">
+          <div class="about-illustration-box">
+            <!-- Custom Illustrated Therapist Profile -->
+            <div class="avatar-blob">
+              <svg viewBox="0 0 280 320" fill="none" class="therapist-portrait-svg" xmlns="http://www.w3.org/2000/svg">
+                <!-- Organic backdrop shape -->
+                <path d="M40 80C20 140 10 220 50 270C90 320 200 310 240 260C280 210 270 120 230 60C190 0 60 20 40 80Z" fill="#e8f3ec"/>
+                <!-- Torso in cheerful sage sweater -->
+                <path d="M70 270C70 215 110 205 140 205C170 205 210 215 210 270V310H70V270Z" fill="#2c6e49" stroke="#1d2d24" stroke-width="3"/>
+                <!-- White inner collar -->
+                <path d="M125 205L140 230L155 205" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Head -->
+                <circle cx="140" cy="140" r="42" fill="#fbeee9" stroke="#1d2d24" stroke-width="3"/>
+                <!-- Friendly dark hair -->
+                <path d="M98 135C98 85 180 85 182 120C170 115 135 110 98 135Z" fill="#1d2d24"/>
+                <!-- Round spectacles -->
+                <circle cx="125" cy="140" r="13" stroke="#1d2d24" stroke-width="3" fill="none"/>
+                <circle cx="155" cy="140" r="13" stroke="#1d2d24" stroke-width="3" fill="none"/>
+                <line x1="138" y1="140" x2="142" y2="140" stroke="#1d2d24" stroke-width="3"/>
+                <!-- Cheerful smile -->
+                <path d="M132 163C136 169 144 169 148 163" stroke="#1d2d24" stroke-width="3" stroke-linecap="round"/>
+                <!-- Warm pink cheeks -->
+                <circle cx="109" cy="150" r="6" fill="#f8ad9d" opacity="0.6"/>
+                <circle cx="171" cy="150" r="6" fill="#f8ad9d" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="therapist-badge">
+              <strong>{site.practitioner.name}</strong>
+              <span>{site.practitioner.title}</span>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <span class="section-tag">Meet Your Therapist</span>
+            <h2 class="section-title">Therapy without the sterile clinical stiffness.</h2>
+            <p>
+              Hi, I'm Dr. Alex Morgan. People who come to my practice often describe feeling like an overworked computer with forty tabs open at once. You're holding it together on the outside, but feeling frayed, anxious, and depleted underneath.
+            </p>
+            <p>
+              My goal isn't to sit with a silent clipboard nodding politely. We work as a warm, collaborative team using Cognitive Behavioral Therapy (CBT), Acceptance &amp; Commitment Therapy (ACT), and body-centered mindfulness tools to help you build calm, sustainable boundaries.
+            </p>
+
+            <div class="credentials-callout">
+              <span class="badge-icon" aria-hidden="true">🌿</span>
+              <div>
+                <strong>Licensure &amp; Clinical Scope</strong>
+                <p>{site.practitioner.credentials}. Focused on adult anxiety, panic, and career burnout. (No court evaluations or emergency crisis services).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES & TRANSPARENT PRICING -->
+  <section class="section services-section" id="services">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Transparent Care</span>
-        <h2 class="section-title">Services &amp; Pricing</h2>
+        <span class="section-tag">Clear &amp; Simple</span>
+        <h2 class="section-title">Ways we can work together</h2>
         <p class="section-lead">
-          Clear, upfront pricing with no hidden charges. Every therapeutic journey starts with a mutual conversation.
+          Transparent fees with zero hidden charges. Every therapy path begins with a free 15-minute consultation.
         </p>
       </div>
 
@@ -140,64 +182,90 @@ const jsonLd = {
         ))}
       </div>
 
-      <div class="fees-notice">
-        <p>
-          <strong>Free Initial Consultation:</strong> A 15-minute phone or video consultation to discuss what you are looking for and ensure we are a good therapeutic fit.
-        </p>
-        <p class="text-muted">
-          <em>Insurance &amp; Payment:</em> We are an out-of-network provider and can provide monthly superbills for insurance reimbursement. Notice of cancellation required 24 hours prior.
-        </p>
+      <div class="transparent-fees-card">
+        <div class="fees-icon" aria-hidden="true">💡</div>
+        <div>
+          <h3>Insurance &amp; Financial Clarity</h3>
+          <p>
+            Serenity Path Counseling is an out-of-network provider. We provide ready-to-file monthly superbills for reimbursement with your PPO insurance. We also maintain a 24-hour cancellation window so you are never surprised.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. APPROACH / HOW FIRST CONTACT WORKS -->
-  <section class="section container" id="approach">
-    <div class="section-header">
-      <span class="section-tag">What to Expect</span>
-      <h2 class="section-title">How we begin working together</h2>
-      <p class="section-lead">
-        Taking the first step should not add to your stress. Here is the exact process from initial message to ongoing therapy:
-      </p>
-    </div>
+  <!-- 4. APPROACH / 3-STEP PROCESS -->
+  <section class="section approach-section" id="approach">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Zero Mystery</span>
+        <h2 class="section-title">How taking the first step works</h2>
+        <p class="section-lead">
+          Reaching out when you're overwhelmed is hard enough. Here is exactly what happens from your first note to ongoing care:
+        </p>
+      </div>
 
-    <div class="steps-grid">
-      <div class="step-card">
-        <span class="step-number" aria-hidden="true">1</span>
-        <h3>1. Reach Out</h3>
-        <p>
-          Send a brief message via the secure form below. No medical or deeply sensitive details needed — just a quick note on what brings you in.
-        </p>
-      </div>
-      <div class="step-card">
-        <span class="step-number" aria-hidden="true">2</span>
-        <h3>2. Free 15-Min Call</h3>
-        <p>
-          We'll talk briefly about your goals, answer any questions regarding fees or scheduling, and determine whether my practice matches your needs.
-        </p>
-      </div>
-      <div class="step-card">
-        <span class="step-number" aria-hidden="true">3</span>
-        <h3>3. First Session</h3>
-        <p>
-          In our initial 50-minute session (in-person or video), we explore your history, current symptoms, and map out a calm, tailored plan forward.
-        </p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-badge">Step 1</div>
+          <div class="step-illus" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="20" fill="#fef6e4"/>
+              <path d="M18 24H46V44H18V24Z" fill="#ffffff" stroke="#1d2d24" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M18 26L32 36L46 26" stroke="#e07a5f" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>1. Send a quick note</h3>
+          <p>
+            Fill out the simple consultation form below. No sensitive medical history required — just what brings you in and your preferred time to chat.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">Step 2</div>
+          <div class="step-illus" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="20" fill="#e8f3ec"/>
+              <circle cx="32" cy="32" r="16" fill="#f6bd60" stroke="#1d2d24" stroke-width="2.5"/>
+              <path d="M26 32L30 36L38 28" stroke="#1d2d24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>2. Free 15-minute call</h3>
+          <p>
+            We'll talk briefly over the phone to understand your goals, answer questions about fees, and confirm that our working styles feel like a comfortable match.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">Step 3</div>
+          <div class="step-illus" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="20" fill="#edf4f2"/>
+              <path d="M20 44C20 34 26 28 32 28C38 28 44 34 44 44H20Z" fill="#84a59d" stroke="#1d2d24" stroke-width="2.5"/>
+              <circle cx="32" cy="22" r="8" fill="#fbeee9" stroke="#1d2d24" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3>3. Begin your sessions</h3>
+          <p>
+            We start our weekly or bi-weekly 50-minute sessions (in-person or video) at a sustainable, unhurried pace designed to bring steady relief.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. FAQ SECTION -->
-  <section class="section section-tint" id="faq">
+  <!-- 5. FAQ -->
+  <section class="section faq-section" id="faq">
     <div class="container max-measure">
       <div class="section-header">
-        <span class="section-tag">Questions &amp; Answers</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
+        <span class="section-tag">Common Inquiries</span>
+        <h2 class="section-title">Frequently asked questions</h2>
         <p class="section-lead">
-          Common queries about therapy formats, fees, confidentiality, and what to expect.
+          Everything you need to know about starting therapy, confidentiality, and session mechanics.
         </p>
       </div>
 
-      <div class="faq-container">
+      <div class="faq-accordion-box">
         {faqList.map(async (item) => {
           const { Content } = await render(item);
           return (
@@ -210,54 +278,54 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- 6. CONTACT & CONSULTATION BOOKING -->
-  <section class="section container" id="contact">
-    <div class="contact-grid">
-      <div class="contact-info">
-        <span class="section-tag">Take the First Step</span>
-        <h2 class="section-title">Schedule your free 15-minute consultation</h2>
-        <p>
-          Whether you're ready to schedule or simply have questions about whether this approach suits you, you are welcome to send a note.
-        </p>
+  <!-- 6. CONTACT & FREE CONSULTATION -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-layout">
+        <!-- Reassuring Side Copy -->
+        <div class="contact-sidebar">
+          <span class="section-tag">Begin Today</span>
+          <h2 class="section-title">Let's talk about what's going on.</h2>
+          <p class="contact-lead">
+            Booking a consultation doesn't obligate you to start therapy. It's simply a low-pressure conversation to see if this feels right.
+          </p>
 
-        <div class="info-block">
-          <h3>Direct Contact</h3>
-          <p>
-            Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
-            Phone: <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
-          </p>
-          <p>
-            Office Hours: {site.hours}<br />
-            Location: {site.location.address}, {site.location.city}
-          </p>
+          <div class="practice-direct-card">
+            <h3>Serenity Path Counseling</h3>
+            <p>
+              <strong>Direct Email:</strong> <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+              <strong>Phone:</strong> <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
+            </p>
+            <p class="subtle-text">
+              Hours: {site.hours}<br />
+              Location: {site.location.address}, {site.location.city}
+            </p>
+          </div>
+
+          <div id="crisis">
+            <CrisisNote />
+          </div>
         </div>
 
-        <!-- Crisis note block embedded directly by the contact action -->
-        <div id="crisis">
-          <CrisisNote />
+        <!-- Consultation Form Card -->
+        <div class="contact-form-column">
+          <ContactForm />
         </div>
-      </div>
-
-      <div class="contact-form-wrapper">
-        <ContactForm />
       </div>
     </div>
   </section>
 
-  <!-- 7. PRIVACY NOTE SECTION -->
-  <section class="section container privacy-preview" id="privacy">
-    <div class="max-measure">
-      <h3>Privacy, Confidentiality &amp; Site Notice</h3>
+  <!-- 7. PRIVACY NOTE -->
+  <section class="section privacy-bar" id="privacy">
+    <div class="container max-measure text-center">
+      <h3>Privacy &amp; Safety Commitment</h3>
       <p>
-        Your privacy is paramount. Information submitted via the consultation inquiry form is processed solely to respond to your request for service and is never shared, sold, or used for marketing purposes. Please refrain from submitting protected health information or diagnostic records through web forms.
-      </p>
-      <p class="text-muted">
-        This site does not use third-party behavioral trackers or advertising cookies.
+        Your privacy is sacred. Consultation submissions are transmitted securely and used solely to schedule your initial phone call. We do not use third-party tracking scripts, advertising pixels, or cross-site tracking cookies.
       </p>
     </div>
   </section>
 
-  <!-- MOBILE STICKY CTA BAR -->
+  <!-- MOBILE STICKY BOTTOM BAR -->
   <StickyMobileCTA />
 </BaseLayout>
 
@@ -265,11 +333,7 @@ const jsonLd = {
   /* ── General Section Styles ─────────────────────────────── */
   .section {
     padding-block: var(--space-6);
-  }
-
-  .section-tint {
-    background-color: var(--color-surface);
-    border-block: 1px solid var(--color-border);
+    position: relative;
   }
 
   .section-header {
@@ -283,9 +347,12 @@ const jsonLd = {
     display: inline-block;
     text-transform: uppercase;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-full);
     margin-bottom: var(--space-2);
   }
 
@@ -303,38 +370,34 @@ const jsonLd = {
     margin-inline: auto;
   }
 
-  /* ── Hero ───────────────────────────────────────────────── */
-  .hero-section {
-    padding-block: var(--space-6) var(--space-5);
+  .text-center {
     text-align: center;
   }
 
-  .hero-content {
-    max-width: 52rem;
-    margin-inline: auto;
+  /* ── Hero Section ───────────────────────────────────────── */
+  .hero-section {
+    padding-block: var(--space-5) var(--space-6);
   }
 
-  .hero-badge {
-    display: inline-block;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    padding: 0.3rem 0.8rem;
-    border-radius: var(--radius);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--color-accent);
+  .hero-grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .hero-pill {
     margin-bottom: var(--space-3);
   }
 
   .hero-heading {
     margin-bottom: var(--space-3);
+    color: var(--color-text);
   }
 
   .hero-subheading {
     font-size: 1.25rem;
     line-height: 1.6;
     color: var(--color-text-muted);
-    margin-inline: auto;
     margin-bottom: var(--space-4);
   }
 
@@ -342,80 +405,133 @@ const jsonLd = {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    justify-content: center;
     margin-bottom: var(--space-4);
   }
 
   .btn-large {
-    min-height: 3.25rem;
-    padding: var(--space-3) var(--space-4);
-    font-size: 1.125rem;
+    min-height: 3.4rem;
+    padding: 0.95rem 1.8rem;
+    font-size: 1.05rem;
   }
 
-  .hero-reassurance {
-    font-size: 0.95rem;
+  .btn-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-large:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--color-text-muted);
   }
 
-  /* ── About ──────────────────────────────────────────────── */
+  .check-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    font-weight: 800;
+    font-size: 0.75rem;
+  }
+
+  /* ── About Card ─────────────────────────────────────────── */
+  .about-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-card);
+  }
+
   .about-grid {
     display: grid;
     gap: var(--space-5);
     align-items: center;
   }
 
-  .about-image-wrapper {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
+  .about-illustration-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
-  .about-portrait {
+  .avatar-blob {
     width: 100%;
-    height: auto;
-    display: block;
-    aspect-ratio: 6 / 7;
-    object-fit: cover;
+    max-width: 280px;
+    margin-bottom: var(--space-3);
   }
 
-  .image-caption {
-    padding: var(--space-3);
+  .therapist-badge {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .therapist-badge strong {
+    font-size: 1.2rem;
+    color: var(--color-text);
+  }
+
+  .therapist-badge span {
     font-size: 0.9rem;
-    line-height: 1.4;
-    border-top: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-  }
-
-  .about-text h2 {
-    margin-bottom: var(--space-3);
-  }
-
-  .about-text p {
     color: var(--color-text-muted);
+  }
+
+  .about-copy p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
     margin-bottom: var(--space-3);
   }
 
-  .about-callout {
-    background-color: var(--color-surface);
-    border-left: 3px solid var(--color-accent);
-    padding: var(--space-3);
+  .credentials-callout {
+    display: flex;
+    gap: var(--space-3);
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
     border-radius: var(--radius);
+    padding: var(--space-3);
     margin-top: var(--space-4);
   }
 
-  .about-callout h3 {
-    margin-bottom: var(--space-1);
-    font-size: 1.05rem;
+  .badge-icon {
+    font-size: 1.5rem;
   }
 
-  .about-callout p {
+  .credentials-callout strong {
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .credentials-callout p {
+    font-size: 0.9rem;
     margin-bottom: 0;
-    font-size: 0.95rem;
   }
 
-  /* ── Services ───────────────────────────────────────────── */
+  /* ── Services Grid ──────────────────────────────────────── */
+  .services-section {
+    background-color: var(--color-bg-alt);
+    border-block: 2px solid var(--color-border);
+  }
+
   .services-grid {
     display: grid;
     gap: var(--space-4);
@@ -423,17 +539,28 @@ const jsonLd = {
     margin-bottom: var(--space-5);
   }
 
-  .fees-notice {
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
+  .transparent-fees-card {
+    display: flex;
+    gap: var(--space-3);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
     border-radius: var(--radius);
-    padding: var(--space-3) var(--space-4);
-    font-size: 0.95rem;
-    line-height: 1.6;
+    padding: var(--space-4);
+    box-shadow: var(--shadow-sm);
   }
 
-  .fees-notice p:not(:last-child) {
-    margin-bottom: var(--space-2);
+  .fees-icon {
+    font-size: 1.75rem;
+  }
+
+  .transparent-fees-card h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .transparent-fees-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0;
   }
 
   /* ── Approach Steps ─────────────────────────────────────── */
@@ -444,103 +571,115 @@ const jsonLd = {
 
   .step-card {
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 2px solid var(--color-border);
     border-radius: var(--radius);
     padding: var(--space-4);
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .step-number {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    background-color: var(--color-accent);
-    color: var(--color-surface);
-    border-radius: 50%;
-    font-weight: 700;
+  .step-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .step-badge {
+    display: inline-block;
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-full);
     margin-bottom: var(--space-2);
+  }
+
+  .step-illus {
+    margin-bottom: var(--space-3);
   }
 
   .step-card h3 {
     margin-bottom: var(--space-2);
-    font-size: 1.25rem;
   }
 
   .step-card p {
     color: var(--color-text-muted);
     font-size: 0.95rem;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
-  /* ── Contact ────────────────────────────────────────────── */
-  .contact-grid {
+  /* ── FAQ ────────────────────────────────────────────────── */
+  .faq-section {
+    background-color: var(--color-surface);
+    border-block: 2px solid var(--color-border);
+  }
+
+  .faq-accordion-box {
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  /* ── Contact Section ────────────────────────────────────── */
+  .contact-layout {
     display: grid;
     gap: var(--space-5);
   }
 
-  .contact-info h2 {
-    margin-bottom: var(--space-3);
-  }
-
-  .contact-info p {
+  .contact-lead {
+    font-size: 1.15rem;
     color: var(--color-text-muted);
     margin-bottom: var(--space-4);
   }
 
-  .info-block {
+  .practice-direct-card {
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 2px solid var(--color-border);
     border-radius: var(--radius);
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-sm);
     margin-bottom: var(--space-4);
   }
 
-  .info-block h3 {
-    font-size: 1.1rem;
+  .practice-direct-card h3 {
     margin-bottom: var(--space-2);
   }
 
-  .info-block p {
-    margin-bottom: var(--space-2);
+  .practice-direct-card p {
     font-size: 0.95rem;
-  }
-
-  .info-block p:last-child {
-    margin-bottom: 0;
-  }
-
-  /* ── Privacy Note ───────────────────────────────────────── */
-  .privacy-preview {
-    padding-top: 0;
-  }
-
-  .privacy-preview h3 {
-    font-size: 1.25rem;
     margin-bottom: var(--space-2);
   }
 
-  .privacy-preview p {
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-2);
-  }
-
-  .text-muted {
+  .subtle-text {
     color: var(--color-text-muted);
   }
 
-  /* ── Media Queries for Tablets & Desktops ────────────────── */
+  /* ── Privacy ────────────────────────────────────────────── */
+  .privacy-bar {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  .privacy-bar h3 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-1);
+  }
+
+  /* ── Desktop Breakpoints ────────────────────────────────── */
   @media (min-width: 640px) {
     .hero-actions {
       flex-direction: row;
     }
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
     .about-grid {
-      grid-template-columns: 1fr 1.3fr;
+      grid-template-columns: 0.8fr 1.2fr;
     }
     .services-grid {
       grid-template-columns: repeat(3, 1fr);
@@ -548,8 +687,8 @@ const jsonLd = {
     .steps-grid {
       grid-template-columns: repeat(3, 1fr);
     }
-    .contact-grid {
-      grid-template-columns: 1fr 1.2fr;
+    .contact-layout {
+      grid-template-columns: 1fr 1.25fr;
     }
   }
 </style>

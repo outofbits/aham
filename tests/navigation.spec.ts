@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 
 test("home page loads with correct title", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/Individual Therapy.*Serenity Path Counseling/);
+  await expect(page).toHaveTitle(/.*Serenity Path Counseling/);
 });
 
 test("skip link is the first focusable element", async ({ page }) => {

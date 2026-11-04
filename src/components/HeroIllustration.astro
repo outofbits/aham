@@ -1,0 +1,202 @@
+---
+/**
+ * HeroIllustration.astro — Playful character illustration representing healing, calm, and connection.
+ * BetterHelp-style warm human caricatures:
+ * - A therapist with glasses & notepad holding tea
+ * - A client relaxing with a cat, receiving comfort and clarity
+ * - Floating speech bubble with a warm sun & calming gradient thoughts
+ */
+---
+
+<div class="illustration-stage" aria-hidden="true">
+  <!-- Background Organic Blobs with subtle floating animation -->
+  <div class="blob-bg blob-sun"></div>
+  <div class="blob-bg blob-mint"></div>
+  <div class="blob-bg blob-coral"></div>
+
+  <!-- Primary Scene SVG -->
+  <svg
+    class="hero-svg"
+    viewBox="0 0 640 500"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <!-- Floor / Rug Oval -->
+    <ellipse cx="320" cy="440" rx="260" ry="40" fill="#f3ede0" stroke="#e3d9c6" stroke-width="2.5"/>
+
+    <!-- Potted Plant on left -->
+    <g class="floating-plant">
+      <path d="M110 420L115 450H145L150 420H110Z" fill="#e07a5f" stroke="#1d2d24" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M130 420C120 380 90 370 70 380C90 400 120 405 130 420Z" fill="#84a59d" stroke="#1d2d24" stroke-width="2"/>
+      <path d="M130 415C135 370 160 360 175 375C160 395 140 405 130 415Z" fill="#2c6e49" stroke="#1d2d24" stroke-width="2"/>
+      <path d="M130 410C130 350 120 330 115 320C110 340 120 380 130 410Z" fill="#a7c4b5" stroke="#1d2d24" stroke-width="2"/>
+    </g>
+
+    <!-- ── LEFT CHARACTER: Relaxing Client on Cozy Armchair ── -->
+    <g class="character-client">
+      <!-- Comfy Armchair -->
+      <path d="M180 430C165 430 155 380 165 320C170 290 195 285 220 285C240 285 260 295 265 330L275 430H180Z" fill="#fef6e4" stroke="#1d2d24" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="175" y="420" width="10" height="25" rx="3" fill="#1d2d24"/>
+      <rect x="260" y="420" width="10" height="25" rx="3" fill="#1d2d24"/>
+
+      <!-- Legs relaxing -->
+      <path d="M210 360L190 425H160" stroke="#1d2d24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M225 360L230 425H255" stroke="#1d2d24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Body / Cozy Mustard Sweater -->
+      <path d="M190 320C190 285 240 285 245 320L250 380H185L190 320Z" fill="#f6bd60" stroke="#1d2d24" stroke-width="2.5"/>
+
+      <!-- Head & Messy Bun -->
+      <circle cx="218" cy="235" r="28" fill="#fbeee9" stroke="#1d2d24" stroke-width="2.5"/>
+      <path d="M194 228C194 195 245 195 245 228C235 220 215 220 194 228Z" fill="#e07a5f" stroke="#1d2d24" stroke-width="2.5"/>
+      <circle cx="218" cy="192" r="14" fill="#e07a5f" stroke="#1d2d24" stroke-width="2.5"/>
+
+      <!-- Peaceful closed eyes smiley face -->
+      <path d="M208 238C210 242 215 242 217 238" stroke="#1d2d24" stroke-width="2" stroke-linecap="round"/>
+      <path d="M224 238C226 242 231 242 233 238" stroke="#1d2d24" stroke-width="2" stroke-linecap="round"/>
+      <path d="M216 248C220 252 225 252 228 248" stroke="#e07a5f" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Rosy cheeks -->
+      <circle cx="206" cy="244" r="4" fill="#f8ad9d" opacity="0.6"/>
+      <circle cx="236" cy="244" r="4" fill="#f8ad9d" opacity="0.6"/>
+
+      <!-- Sleeping Cat on Lap -->
+      <g class="sleeping-cat">
+        <ellipse cx="218" cy="350" rx="20" ry="14" fill="#e07a5f" stroke="#1d2d24" stroke-width="2"/>
+        <circle cx="202" cy="346" r="8" fill="#e07a5f" stroke="#1d2d24" stroke-width="2"/>
+        <!-- Ears -->
+        <path d="M198 340L195 334L202 338Z" fill="#e07a5f" stroke="#1d2d24" stroke-width="1.5"/>
+        <path d="M205 340L208 334L211 340Z" fill="#e07a5f" stroke="#1d2d24" stroke-width="1.5"/>
+        <path d="M198 348C200 350 203 350 205 348" stroke="#1d2d24" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- ── CENTER DIALOGUE: Floating Thought to Clarity Bridge ── -->
+    <g class="floating-thought">
+      <!-- Tangled thought bubble transforming into clarity -->
+      <rect x="270" y="140" width="125" height="65" rx="20" fill="#ffffff" stroke="#1d2d24" stroke-width="2.5"/>
+      <path d="M310 205L305 220L325 205H310Z" fill="#ffffff" stroke="#1d2d24" stroke-width="2.5"/>
+      <!-- Sunshine & heart in speech bubble -->
+      <circle cx="310" cy="172" r="12" fill="#f6bd60"/>
+      <path d="M335 170C335 165 342 163 346 168C350 163 357 165 357 170C357 178 346 182 346 182C346 182 335 178 335 170Z" fill="#e07a5f"/>
+      <path d="M302 172H318M310 164V180" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- ── RIGHT CHARACTER: Compassionate Therapist (Dr. Alex Morgan) ── -->
+    <g class="character-therapist">
+      <!-- Modern Desk & Teacup -->
+      <path d="M430 380H520V430H430V380Z" fill="#f3ede0" stroke="#1d2d24" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- Teacup with gentle steam -->
+      <rect x="445" y="365" width="18" height="15" rx="4" fill="#ffffff" stroke="#1d2d24" stroke-width="2"/>
+      <path d="M463 370C468 370 468 377 463 377" stroke="#1d2d24" stroke-width="1.8"/>
+      <path d="M450 355C453 358 450 361 454 363" stroke="#84a59d" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Therapist Body (Forest Green Jacket) -->
+      <path d="M395 330C395 285 450 285 460 330L470 430H385L395 330Z" fill="#2c6e49" stroke="#1d2d24" stroke-width="2.5"/>
+
+      <!-- White shirt collar -->
+      <path d="M420 285L430 310L440 285" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Dr. Alex Head -->
+      <circle cx="430" cy="235" r="28" fill="#fbeee9" stroke="#1d2d24" stroke-width="2.5"/>
+
+      <!-- Professional friendly hair style -->
+      <path d="M405 230C405 195 455 195 458 220C450 215 425 210 405 230Z" fill="#1d2d24" stroke="#1d2d24" stroke-width="2.5"/>
+
+      <!-- Cheerful round glasses -->
+      <circle cx="420" cy="235" r="9" stroke="#1d2d24" stroke-width="2.2" fill="none"/>
+      <circle cx="442" cy="235" r="9" stroke="#1d2d24" stroke-width="2.2" fill="none"/>
+      <line x1="429" y1="235" x2="433" y2="235" stroke="#1d2d24" stroke-width="2"/>
+
+      <!-- Warm smile -->
+      <path d="M425 252C428 257 435 257 438 252" stroke="#1d2d24" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Notepad in hands -->
+      <rect x="370" y="350" width="35" height="45" rx="4" transform="rotate(-15 370 350)" fill="#ffffff" stroke="#1d2d24" stroke-width="2"/>
+      <line x1="375" y1="365" x2="395" y2="360" stroke="#84a59d" stroke-width="1.8"/>
+      <line x1="378" y1="375" x2="398" y2="370" stroke="#84a59d" stroke-width="1.8"/>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .illustration-stage {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-svg {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 12px 28px rgba(29, 45, 36, 0.08));
+  }
+
+  /* ── Background Organic Blobs ───────────────────────────── */
+  .blob-bg {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .blob-sun {
+    width: 280px;
+    height: 280px;
+    background-color: rgba(246, 189, 96, 0.35);
+    top: 5%;
+    left: 15%;
+    animation: floatGentle 6s ease-in-out infinite;
+  }
+
+  .blob-mint {
+    width: 320px;
+    height: 320px;
+    background-color: rgba(132, 165, 157, 0.3);
+    bottom: 5%;
+    right: 10%;
+    animation: floatGentleReverse 7s ease-in-out infinite;
+  }
+
+  .blob-coral {
+    width: 180px;
+    height: 180px;
+    background-color: rgba(224, 122, 95, 0.2);
+    top: 40%;
+    right: 25%;
+    animation: pulseWarm 8s ease-in-out infinite;
+  }
+
+  /* ── Subtle Floating Character Micro-Animations ─────────── */
+  .floating-thought {
+    animation: floatGentle 4.5s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .sleeping-cat {
+    animation: pulseWarm 3.5s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .floating-plant {
+    animation: floatGentleReverse 5s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob-sun,
+    .blob-mint,
+    .blob-coral,
+    .floating-thought,
+    .sleeping-cat,
+    .floating-plant {
+      animation: none !important;
+    }
+  }
+</style>

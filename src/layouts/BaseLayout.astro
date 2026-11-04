@@ -1,8 +1,6 @@
 ---
 /**
- * BaseLayout.astro — wraps every page.
- *
- * Provides: Google Fonts preload/preconnect, skip link, <head> with SEO meta, Header, <main>, Footer.
+ * BaseLayout.astro — playful cartoonish styling with Plus Jakarta Sans & Fraunces/Cabinet fonts.
  */
 import { site } from "../data/site";
 import Header from "../components/Header.astro";
@@ -28,14 +26,14 @@ const canonicalURL = new URL(Astro.url.pathname, site.url);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
 
-    <!-- Theme color matching deep botanical forest -->
-    <meta name="theme-color" content="#2e5346" />
+    <!-- Theme Color: Warm Forest Green -->
+    <meta name="theme-color" content="#2c6e49" />
 
-    <!-- Google Font Preconnect & Typography Pairing (Fraunces + Inter) -->
+    <!-- Plus Jakarta Sans: Friendly, High-Personality Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -49,13 +47,13 @@ const canonicalURL = new URL(Astro.url.pathname, site.url);
     <meta property="og:url" content={canonicalURL.href} />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${title} | ${site.name}`} />
     <meta name="twitter:description" content={description} />
   </head>
 
   <body>
-    <!-- Skip link: first focusable element for keyboard accessibility -->
+    <!-- Skip link for keyboard navigation -->
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <Header />
