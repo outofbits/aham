@@ -3,13 +3,30 @@
  * Footer.astro — site footer with quick anchor links, practice facts, credentials, and crisis help.
  */
 import { site } from "../data/site";
+import { Image } from "astro:assets";
+import logoImg from "../assets/aaham-logo-main.svg";
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <!-- Column 1: Brand & Contact -->
     <div class="footer-col">
-      <p class="footer-brand">{site.name}</p>
+      <div class="footer-brand-lockup">
+        <div class="footer-logo-frame" id="footer-logo-dock">
+          <Image
+            src={logoImg}
+            alt=""
+            class="footer-logo-img"
+            width={44}
+            height={36}
+            loading="lazy"
+          />
+        </div>
+        <div class="footer-brand-text">
+          <p class="footer-brand">{site.name}</p>
+          <span class="footer-tagline">{site.tagline}</span>
+        </div>
+      </div>
       <address class="footer-address">
         {site.location.address}<br />
         {site.location.city}, {site.location.postalCode}<br />
@@ -66,11 +83,60 @@ import { site } from "../data/site";
     gap: var(--space-5);
   }
 
+  .footer-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-logo-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(254, 254, 254, 0.08);
+    border: 1.5px solid rgba(203, 147, 83, 0.4);
+    padding: 0.25rem;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .footer-logo-frame.merged {
+    border-color: #cb9353;
+    box-shadow: 0 0 16px rgba(203, 147, 83, 0.45);
+    background-color: rgba(203, 147, 83, 0.15);
+  }
+
+  .footer-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .footer-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
   .footer-brand {
     font-family: var(--font-heading);
     font-size: 1.25rem;
     font-weight: 700;
-    margin-bottom: var(--space-2);
+    margin-bottom: 0;
+    line-height: 1.1;
+  }
+
+  .footer-tagline {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-border);
+    opacity: 0.85;
   }
 
   .footer-address {

@@ -14,6 +14,7 @@ import CrisisNote from "../components/CrisisNote.astro";
 import StickyMobileCTA from "../components/StickyMobileCTA.astro";
 import HeroIllustration from "../components/HeroIllustration.astro";
 import Typewriter from "../components/Typewriter.astro";
+import AahamButterfly from "../components/AahamButterfly.astro";
 
 // Fetch collections
 const services = await getCollection("services");
@@ -62,9 +63,8 @@ const jsonLd = {
 
         <h1 class="hero-heading">
           <Typewriter
-            prefix="Find steady ground when"
-            words={["anxiety", "burnout", "stress", "exhaustion"]}
-            suffix="feels too heavy."
+            prefix="A safe space when facing"
+            words={["anxiety.", "burnout.", "stress.", "overwhelm."]}
           />
         </h1>
 
@@ -104,6 +104,15 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  <!-- Butterfly Stage: Single Piece for Perch Flapping -> S-Flight -> Header Dock -->
+  <div id="butterfly-flight-stage" class="butterfly-flight-stage" aria-hidden="true">
+    <div id="flight-butterfly" class="flight-butterfly">
+      <AahamButterfly size={260} id="hero-butterfly-static" class="flapping in-flight" />
+    </div>
+  </div>
+
+  <script src="../scripts/butterfly-flight.ts"></script>
 
   <!-- 2. ABOUT DR. ALEX MORGAN WITH FRIENDLY CARICATURE FRAME -->
   <section class="section about-section" id="about">
@@ -670,6 +679,32 @@ const jsonLd = {
   .privacy-bar h3 {
     font-size: 1.15rem;
     margin-bottom: var(--space-1);
+  }
+
+  /* ── Butterfly Flight Overlay ───────────────────────────── */
+  .butterfly-flight-stage {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1002;
+    overflow: visible;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .flight-butterfly {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: center center;
+    will-change: transform;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 4px 14px rgba(203, 147, 83, 0.3));
+  }
+
+  .flight-butterfly.ready {
+    opacity: 1;
   }
 
   /* ── Desktop Breakpoints ────────────────────────────────── */

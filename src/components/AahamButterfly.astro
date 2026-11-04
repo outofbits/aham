@@ -2,12 +2,14 @@
 interface Props {
   size?: number;
   class?: string;
+  id?: string;
+  tilt?: number;
 }
 
-const { size = 300, class: className = "" } = Astro.props;
+const { size = 300, class: className = "", id, tilt = 0 } = Astro.props;
 ---
 
-<div class={`butterfly-stage ${className}`} style={`--bf-size: ${size}px;`}>
+<div id={id} class={`butterfly-stage ${className}`} style={`--bf-size: ${size}px; --bf-tilt: ${tilt}deg;`}>
   <div class="butterfly-container">
     <!-- Left Wing -->
     <div class="wing wing-left">
@@ -42,6 +44,16 @@ const { size = 300, class: className = "" } = Astro.props;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          // Hero sanctuary and in-flight butterflies always keep flapping continuously
+          if (
+            entry.target.id === "hero-butterfly-static" ||
+            entry.target.classList.contains("in-flight") ||
+            entry.target.closest("#flight-butterfly")
+          ) {
+            entry.target.classList.add("flapping");
+            return;
+          }
+
           if (entry.isIntersecting) {
             entry.target.classList.add("flapping");
           } else {
@@ -69,6 +81,7 @@ const { size = 300, class: className = "" } = Astro.props;
     align-items: center;
     justify-content: center;
     position: relative;
+    transform: rotate(var(--bf-tilt, 0deg));
   }
 
   .butterfly-container {
@@ -110,42 +123,41 @@ const { size = 300, class: className = "" } = Astro.props;
     z-index: 2;
   }
 
-  /* Both wings flap through full 3D range: 0 -> +1 (forward) -> 0 -> -1 (backward) -> 0 */
+  .butterfly-stage {
+    --flap-speed: 0.95s;
+  }
+
+  /* Smooth non-stop 3D sweep from -1 (backward) directly to +1 (forward) and back */
   .flapping .wing-left {
-    animation: flapLeftFull 2.8s ease-in-out infinite;
+    animation: flapLeftSmooth var(--flap-speed, 0.95s) ease-in-out infinite alternate;
   }
 
   .flapping .wing-right {
-    animation: flapRightFull 2.8s ease-in-out infinite;
+    animation: flapRightSmooth var(--flap-speed, 0.95s) ease-in-out infinite alternate;
   }
 
-  @keyframes flapLeftFull {
-    0%, 100% {
-      transform: rotateY(0deg);
+  .in-flight .wing-left,
+  .in-flight .wing-right,
+  .flapping.in-flight .wing-left,
+  .flapping.in-flight .wing-right {
+    animation-duration: var(--flap-speed, 0.95s);
+  }
+
+  @keyframes flapLeftSmooth {
+    0% {
+      transform: rotateY(-36deg);  /* -1 (backwards) */
     }
-    25% {
-      transform: rotateY(32deg);   /* forwards (+1) */
-    }
-    50% {
-      transform: rotateY(0deg);    /* neutral flat (0) */
-    }
-    75% {
-      transform: rotateY(-32deg);  /* backwards (-1) */
+    100% {
+      transform: rotateY(36deg);   /* +1 (forwards) */
     }
   }
 
-  @keyframes flapRightFull {
-    0%, 100% {
-      transform: rotateY(0deg);
+  @keyframes flapRightSmooth {
+    0% {
+      transform: rotateY(36deg);   /* -1 (backwards in mirrored perspective) */
     }
-    25% {
-      transform: rotateY(-32deg);  /* forwards (+1 in mirrored perspective) */
-    }
-    50% {
-      transform: rotateY(0deg);    /* neutral flat (0) */
-    }
-    75% {
-      transform: rotateY(32deg);   /* backwards (-1) */
+    100% {
+      transform: rotateY(-36deg);  /* +1 (forwards in mirrored perspective) */
     }
   }
 

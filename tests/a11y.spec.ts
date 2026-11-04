@@ -1,14 +1,27 @@
 /**
- * a11y.spec.ts — accessibility tests using axe-core.
- * Phase 1: basic axe scan on the home page.
- * Full coverage added in Phase 5.
+ * a11y.spec.ts — accessibility tests using axe-core across all pages.
  */
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("home page passes axe accessibility scan", async ({ page }) => {
-  await page.goto("/");
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(results.violations).toEqual([]);
-});
+const PAGES = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Contact", path: "/contact" },
+  { name: "FAQ", path: "/faq" },
+  { name: "Crisis Help", path: "/crisis-help" },
+  { name: "Privacy", path: "/privacy" },
+];
 
+test.describe("WCAG 2.2 AA Accessibility Audits", () => {
+  for (const p of PAGES) {
+    test(`${p.name} page passes axe accessibility scan`, async ({ page }) => {
+      await page.goto(p.path);
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(results.violations, `A11y violations found on ${p.path}`).toEqual([]);
+    });
+  }
+});

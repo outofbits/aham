@@ -31,7 +31,7 @@ const initialWord = words[0] ?? "";
 
       let wordIdx = 0;
       let charIdx = words[0].length;
-      let deleting = true; // start by deleting initial word after pause
+      let deleting = true;
 
       function loop() {
         const current = words[wordIdx];
@@ -47,18 +47,17 @@ const initialWord = words[0] ?? "";
         let delay = deleting ? 45 : 90;
 
         if (!deleting && charIdx === current.length) {
-          delay = 2000; // pause on completed word
+          delay = 2200;
           deleting = true;
         } else if (deleting && charIdx === 0) {
           deleting = false;
           wordIdx = (wordIdx + 1) % words.length;
-          delay = 350; // pause before typing next word
+          delay = 350;
         }
 
         setTimeout(loop, delay);
       }
 
-      // First pause on "anxiety" before starting to delete
       setTimeout(loop, 1500);
     }
 
@@ -75,21 +74,28 @@ const initialWord = words[0] ?? "";
     display: inline;
   }
 
+  .tw-prefix {
+    display: inline;
+  }
+
   .tw-dynamic {
-    display: inline-flex;
-    align-items: baseline;
+    display: inline;
     color: var(--color-accent);
-    position: relative;
+    white-space: nowrap;
   }
 
   .tw-cursor {
     display: inline-block;
     width: 2.5px;
-    height: 1em;
+    height: 0.9em;
     background-color: #cb9353;
     margin-left: 2px;
-    vertical-align: -0.1em;
+    vertical-align: -0.05em;
     animation: blink 0.9s infinite;
+  }
+
+  .tw-suffix {
+    display: inline;
   }
 
   @keyframes blink {

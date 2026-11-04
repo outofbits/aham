@@ -1,11 +1,108 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import CrisisNote from "../components/CrisisNote.astro";
+import { site } from "../data/site";
 ---
 
-<BaseLayout title="Contact" description="[PLACEHOLDER: Get in touch]">
-  <div class="container">
-    <h1>Contact</h1>
-    <p>[PLACEHOLDER: Contact form — built in Phase 4]</p>
-  </div>
+<BaseLayout
+  title="Contact & Schedule Consultation"
+  description={`Schedule a free, unhurried 15-minute phone consultation with ${site.practitioner.name} at Aaham.`}
+>
+  <section class="section contact-page-section">
+    <div class="container">
+      <div class="contact-page-header">
+        <span class="section-tag">Get in Touch</span>
+        <h1 class="page-title">Begin with a free 15-minute consultation.</h1>
+        <p class="page-lead">
+          Reaching out is often the hardest step. There is no pressure or obligation to book ongoing sessions—just an open, gentle conversation to see if we're a good fit.
+        </p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Direct Info & Crisis Help -->
+        <div class="contact-sidebar">
+          <div class="practice-direct-card">
+            <h2>{site.name}</h2>
+            <p>
+              <strong>Therapist:</strong> {site.practitioner.name}, {site.practitioner.credentials}<br />
+              <strong>Direct Email:</strong> <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+              <strong>Direct Phone:</strong> <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
+            </p>
+            <p class="subtle-text">
+              <strong>Practice Hours:</strong> {site.hours}<br />
+              <strong>Location:</strong> {site.location.address}, {site.location.city}
+            </p>
+          </div>
+
+          <div id="crisis">
+            <CrisisNote />
+          </div>
+        </div>
+
+        <!-- Consultation Form -->
+        <div class="contact-form-column">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
+<style>
+  .contact-page-section {
+    padding-block: var(--space-6);
+  }
+
+  .contact-page-header {
+    text-align: center;
+    max-width: var(--measure);
+    margin-inline: auto;
+    margin-bottom: var(--space-6);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .page-lead {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .contact-layout {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+  }
+
+  .practice-direct-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-4);
+  }
+
+  .practice-direct-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .subtle-text {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 860px) {
+    .contact-layout {
+      grid-template-columns: 1fr 1.35fr;
+      align-items: start;
+    }
+  }
+</style>

@@ -56,3 +56,40 @@ test("sticky mobile CTA bar is visible on mobile only", async ({ page, isMobile 
     await expect(stickyBar).toBeHidden();
   }
 });
+
+test("butterfly takes flight into header and cube rotates to therapy scene", async ({ page }) => {
+  test.setTimeout(30000);
+  await page.goto("/");
+  // Initial state: original butterfly rests in hero cube
+  const heroBf = page.locator("#hero-butterfly-static");
+  await expect(heroBf).toBeVisible();
+
+  const headerLogo = page.locator("#header-logo-dock .brand-logo-img");
+  // Starts empty before butterfly arrives
+  await expect(headerLogo).toHaveCSS("opacity", "0");
+
+  const cubeTrack = page.locator("#hero-cube-track");
+  await expect(cubeTrack).toBeVisible();
+
+  // At 5.5s (mid-flight: 3.0s delay + 2.5s into 5.6s flight): verify flight stage is active and wings are flapping
+  await page.waitForTimeout(5500);
+  const flightStage = page.locator("#butterfly-flight-stage");
+  await expect(flightStage).toBeVisible();
+  const flightBfStage = page.locator("#flight-butterfly .butterfly-stage");
+  await expect(flightBfStage).toHaveClass(/flapping/);
+  const leftWing = page.locator("#flight-butterfly .wing-left");
+  const animationName = await leftWing.evaluate((el) => window.getComputedStyle(el).animationName);
+  expect(animationName).toContain("flapLeftSmooth");
+
+  // Wait for the flight to complete (4.2s more = 9.7s total > 3.0s delay + 5.6s flight duration = 8.6s)
+  await page.waitForTimeout(4200);
+
+  // After flight finishes:
+  // 1. Header logo is revealed and docked
+  await expect(headerLogo).toHaveCSS("opacity", "1");
+  const headerDock = page.locator("#header-logo-dock");
+  await expect(headerDock).toHaveClass(/merged/);
+
+  // 2. Cube has rotated to reveal the therapy session scene
+  await expect(cubeTrack).toHaveClass(/rotated/);
+});
