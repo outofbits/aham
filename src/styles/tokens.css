@@ -1,37 +1,71 @@
-/*  Design tokens — the single place all visual values live.
- *  Every colour, size, and space in the codebase comes from here.
- *  No magic numbers in components.
+/*  Design tokens — Calm & Grounded Botanical Theme.
+ *  Every colour, size, elevation, and space references these tokens.
  */
 
 :root {
-  /* Color: warm, muted, AA-verified. Adjust with the real brand. */
-  --color-bg: #faf8f5;
+  /* ── Color Palette: Calm Botanical ───────────────────────── */
+  /* Warm linen base background */
+  --color-bg: #f9f7f2;
+  --color-bg-subtle: #f2eee5;
+  
+  /* Crisp clean surface for cards/panels */
   --color-surface: #ffffff;
-  --color-text: #1f2a2e;
-  --color-text-muted: #4a5a60;
-  --color-accent: #3f6b5e;        /* deep sage */
-  --color-accent-hover: #335a4e;
-  --color-border: #e4ded6;
-  --color-focus: #1a5fb4;
+  --color-surface-translucent: rgba(255, 255, 255, 0.82);
+  --color-surface-hover: #fcfbf9;
 
-  /* Type */
-  --font-body: "Inter Variable", system-ui, sans-serif;
-  --font-heading: "Fraunces Variable", Georgia, serif;
-  --text-base: 1.125rem;          /* 18 px */
-  --leading: 1.65;
+  /* Typography Colors (WCAG AA & AAA contrast against linen & white) */
+  --color-text: #1b2624;             /* Deep botanical charcoal */
+  --color-text-muted: #4e5e59;       /* Muted sage-slate for reading comfort */
+  --color-text-light: #73847e;
+
+  /* Accent: Deep forest & eucalyptus */
+  --color-accent: #2e5346;           /* Deep eucalyptus forest green */
+  --color-accent-hover: #234137;     /* Darker tone on hover/active */
+  --color-accent-subtle: #e6ede9;    /* Light sage tint for pills/badges */
+  --color-accent-glow: rgba(46, 83, 70, 0.15);
+
+  /* Borders & Dividers */
+  --color-border: #e2ddd3;
+  --color-border-subtle: rgba(226, 221, 211, 0.7);
+  --color-focus: #1d5b79;
+
+  /* ── Typography Scale ────────────────────────────────────── */
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  
+  --text-xs: 0.8125rem;    /* 13px */
+  --text-sm: 0.9375rem;    /* 15px */
+  --text-base: 1.125rem;   /* 18px */
+  --text-md: 1.25rem;      /* 20px */
+  --text-lg: 1.5rem;       /* 24px */
+  --text-xl: 2rem;         /* 32px */
+  --text-2xl: 2.75rem;     /* 44px */
+  --text-3xl: 3.5rem;      /* 56px */
+
+  --leading-tight: 1.18;
+  --leading-normal: 1.65;
   --measure: 65ch;
 
-  /* Space scale */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 3rem;
-  --space-6: 6rem;
+  /* ── Spacing Scale ───────────────────────────────────────── */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 1rem;      /* 16px */
+  --space-4: 1.5rem;    /* 24px */
+  --space-5: 3rem;      /* 48px */
+  --space-6: 5.5rem;    /* 88px */
+  --space-7: 8rem;      /* 128px */
 
-  /* Shape */
-  --radius: 0.75rem;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  /* ── Shapes & Elevation ─────────────────────────────────── */
+  --radius-sm: 0.5rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 9999px;
+
+  --shadow-subtle: 0 2px 8px rgba(27, 38, 36, 0.04);
+  --shadow-float: 0 12px 32px -4px rgba(27, 38, 36, 0.08), 0 4px 12px rgba(27, 38, 36, 0.03);
+  --shadow-card: 0 4px 16px rgba(27, 38, 36, 0.05);
+
+  --backdrop-blur: blur(14px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -40,4 +74,3 @@
     transition: none !important;
   }
 }
-

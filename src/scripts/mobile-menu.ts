@@ -3,10 +3,9 @@
  *
  * Handles:
  *  - Click on hamburger button to open/close
- *  - Escape key to close and return focus to the button
+ *  - Click on in-page anchor links to close drawer
+ *  - Escape key to close and return focus to toggle button
  *  - Clicking outside the nav to close
- *
- * This script is intentionally tiny. It's the only JS on most pages.
  */
 
 const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
@@ -38,6 +37,15 @@ if (toggle && nav) {
     }
   });
 
+  // Close when an in-page anchor link inside the menu is tapped
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (isOpen()) {
+        closeMenu();
+      }
+    });
+  });
+
   document.addEventListener("keydown", (e: KeyboardEvent) => {
     if (e.key === "Escape" && isOpen()) {
       closeMenu();
@@ -55,4 +63,3 @@ if (toggle && nav) {
     }
   });
 }
-

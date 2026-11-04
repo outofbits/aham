@@ -1,96 +1,215 @@
 ---
 /**
- * Header.astro — site header with in-page anchor navigation and primary CTA.
+ * Header.astro — Floating Frosted Glass Header.
+ *
+ * Implements a modern floating pill navbar:
+ * - Backdrop blur filter with translucent botanical background
+ * - Organic brand mark with leaf/sanctuary motif
+ * - Responsive desktop pill navigation with hover states
+ * - Accessible mobile overlay menu with keyboard escape & focus handling
  */
 import { site } from "../data/site";
 
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Services & Fees", href: "#services" },
-  { label: "Approach", href: "#approach" },
+  { label: "Our Approach", href: "#approach" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 ---
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="#main" class="site-logo" aria-label={`${site.name} — Back to top`}>
-      {site.name}
-    </a>
-
-    <button
-      class="menu-toggle"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-      aria-label="Open menu"
-    >
-      <span class="hamburger" aria-hidden="true"></span>
-    </button>
-
-    <nav id="primary-nav" class="primary-nav" aria-label="Main">
-      <ul class="nav-list" role="list">
-        {navLinks.map((link) => (
-          <li>
-            <a href={link.href} class="nav-link">{link.label}</a>
-          </li>
-        ))}
-      </ul>
-      <a href={site.cta.href} class="btn btn-primary header-cta">
-        {site.cta.label}
+<header class="header-wrapper">
+  <div class="container header-container">
+    <div class="floating-nav-bar">
+      <!-- Brand Logo with Botanical Emblem -->
+      <a href="#top" class="brand" aria-label={`${site.name} — Back to top`}>
+        <span class="brand-symbol" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-text">{site.name}</span>
       </a>
-    </nav>
+
+      <!-- Desktop Links -->
+      <nav id="primary-nav" class="nav-menu" aria-label="Main">
+        <ul class="nav-links" role="list">
+          {navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="nav-item">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Mobile-only CTA in drawer -->
+        <div class="mobile-cta-wrapper">
+          <a href={site.cta.href} class="btn btn-primary mobile-cta-btn">
+            {site.cta.label}
+          </a>
+        </div>
+      </nav>
+
+      <!-- Desktop Primary CTA Button -->
+      <div class="header-actions">
+        <a href={site.cta.href} class="btn btn-primary header-cta">
+          {site.cta.label}
+        </a>
+
+        <!-- Hamburger Toggle -->
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
   </div>
 </header>
 
 <script src="../scripts/mobile-menu.ts"></script>
 
 <style>
-  .site-header {
+  /* ── Header Outer Wrapper (Sticky & Floating Position) ──── */
+  .header-wrapper {
     position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
+    top: var(--space-3);
+    z-index: 1000;
+    pointer-events: none; /* Let clicks pass through empty wrapper margins */
   }
 
-  .header-inner {
+  .header-container {
+    max-width: 68rem;
+    padding-inline: var(--space-3);
+  }
+
+  /* ── Floating Frosted Glass Bar ─────────────────────────── */
+  .floating-nav-bar {
+    pointer-events: auto; /* Re-enable pointer events on the bar itself */
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-3);
-    padding-block: var(--space-3);
+    background-color: var(--color-surface-translucent);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: 0.45rem 0.65rem 0.45rem 1.25rem;
+    box-shadow: var(--shadow-float);
+    transition: all 0.25s ease;
   }
 
-  .site-logo {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text);
+  /* ── Brand Logo ─────────────────────────────────────────── */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     text-decoration: none;
+    color: var(--color-text);
   }
 
+  .brand-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  /* ── Desktop Nav Links ──────────────────────────────────── */
+  .nav-menu {
+    display: none;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item {
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-full);
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+  }
+
+  .nav-item:hover {
+    color: var(--color-accent);
+    background-color: var(--color-accent-subtle);
+  }
+
+  /* ── Header Actions ─────────────────────────────────────── */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .header-cta {
+    padding: 0.6rem 1.15rem;
+    font-size: 0.88rem;
+    min-height: 2.5rem;
+    white-space: nowrap;
+  }
+
+  .mobile-cta-wrapper {
+    display: none;
+  }
+
+  /* ── Mobile Hamburger Button ────────────────────────────── */
   .menu-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    background: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: transparent;
     border: none;
+    border-radius: 50%;
     cursor: pointer;
+    color: var(--color-text);
     padding: 0;
+  }
+
+  .menu-toggle:hover {
+    background-color: var(--color-accent-subtle);
   }
 
   .hamburger,
   .hamburger::before,
   .hamburger::after {
     display: block;
-    width: 1.5rem;
+    width: 1.25rem;
     height: 2px;
-    background-color: var(--color-text);
+    background-color: currentColor;
     border-radius: 1px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.22s ease, opacity 0.22s ease;
   }
 
   .hamburger {
@@ -105,11 +224,11 @@ const navLinks = [
   }
 
   .hamburger::before {
-    top: -7px;
+    top: -6px;
   }
 
   .hamburger::after {
-    top: 7px;
+    top: 6px;
   }
 
   .menu-toggle[aria-expanded="true"] .hamburger {
@@ -126,79 +245,61 @@ const navLinks = [
     transform: rotate(-45deg);
   }
 
-  .primary-nav {
-    display: none;
-    flex-direction: column;
-    gap: var(--space-2);
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-3);
-    box-shadow: var(--shadow);
+  /* ── Mobile Dropdown Drawer (< 860px) ────────────────────── */
+  @media (max-width: 859px) {
+    .header-cta {
+      display: none; /* Rely on mobile menu CTA and sticky bottom bar */
+    }
+
+    .nav-menu[data-open] {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: calc(100% + var(--space-2));
+      left: var(--space-3);
+      right: var(--space-3);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-float);
+    }
+
+    .nav-links {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-1);
+    }
+
+    .nav-item {
+      padding: var(--space-2) var(--space-3);
+      font-size: 1.05rem;
+      border-radius: var(--radius);
+      min-height: 2.75rem;
+    }
+
+    .mobile-cta-wrapper {
+      display: block;
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .mobile-cta-btn {
+      width: 100%;
+      text-align: center;
+    }
   }
 
-  .primary-nav[data-open] {
-    display: flex;
-  }
-
-  .nav-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-
-  .nav-list a {
-    display: block;
-    padding: var(--space-2);
-    color: var(--color-text);
-    text-decoration: none;
-    border-radius: var(--radius);
-    min-height: 2.75rem;
-    display: flex;
-    align-items: center;
-  }
-
-  .nav-list a:hover {
-    background-color: var(--color-bg);
-    color: var(--color-accent);
-  }
-
-  .header-cta {
-    width: 100%;
-    text-align: center;
-    margin-top: var(--space-2);
-  }
-
-  @media (min-width: 768px) {
+  /* ── Desktop (≥ 860px) ──────────────────────────────────── */
+  @media (min-width: 860px) {
     .menu-toggle {
       display: none;
     }
 
-    .primary-nav {
+    .nav-menu {
       display: flex;
-      flex-direction: row;
       align-items: center;
-      position: static;
-      background: none;
-      border: none;
-      padding: 0;
-      box-shadow: none;
-      gap: var(--space-3);
-    }
-
-    .nav-list {
-      flex-direction: row;
-      gap: var(--space-1);
-    }
-
-    .header-cta {
-      width: auto;
-      margin-top: 0;
     }
   }
 </style>

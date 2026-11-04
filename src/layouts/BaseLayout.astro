@@ -2,9 +2,7 @@
 /**
  * BaseLayout.astro — wraps every page.
  *
- * Provides: skip link, <head> with SEO meta, Header, <main>, Footer.
- * Every page passes `title` and `description` as props so each page
- * gets a unique <title> and meta description for SEO.
+ * Provides: Google Fonts preload/preconnect, skip link, <head> with SEO meta, Header, <main>, Footer.
  */
 import { site } from "../data/site";
 import Header from "../components/Header.astro";
@@ -30,8 +28,16 @@ const canonicalURL = new URL(Astro.url.pathname, site.url);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
 
-    <!-- Theme color -->
-    <meta name="theme-color" content="#3f6b5e" />
+    <!-- Theme color matching deep botanical forest -->
+    <meta name="theme-color" content="#2e5346" />
+
+    <!-- Google Font Preconnect & Typography Pairing (Fraunces + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -49,7 +55,7 @@ const canonicalURL = new URL(Astro.url.pathname, site.url);
   </head>
 
   <body>
-    <!-- Skip link: first focusable element for keyboard users -->
+    <!-- Skip link: first focusable element for keyboard accessibility -->
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <Header />
@@ -61,4 +67,3 @@ const canonicalURL = new URL(Astro.url.pathname, site.url);
     <Footer />
   </body>
 </html>
-
