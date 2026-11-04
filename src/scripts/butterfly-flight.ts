@@ -41,6 +41,9 @@ function initButterflyFlight() {
     if (headerImg) headerImg.style.opacity = "1";
     if (dock) dock.classList.add("merged");
     bf.classList.add("docking");
+    bf.style.opacity = "0";
+    bf.style.display = "none";
+    if (stage) stage.style.display = "none";
     if (currentAnimId !== null) {
       cancelAnimationFrame(currentAnimId);
       currentAnimId = null;
@@ -224,7 +227,7 @@ function initButterflyFlight() {
       currentAnimId = requestAnimationFrame(step);
     } else {
       // ── Phase 3: Header Docking (8600ms+) ────────────────────────────────
-      // Synchronized 0.35s opacity crossfade handshake
+      // Synchronized 0.35s opacity crossfade handshake into permanent header logo
       if (headerImg) {
         headerImg.style.opacity = "1";
       }
@@ -232,6 +235,17 @@ function initButterflyFlight() {
         dock.classList.add("merged");
       }
       bf.classList.add("docking");
+      bf.style.transition = "opacity 0.35s ease";
+      bf.style.opacity = "0";
+
+      // Completely hide flight element and stage to eliminate duplicate logos on resize/orientation change
+      window.setTimeout(() => {
+        bf.style.display = "none";
+        if (stage) {
+          stage.style.display = "none";
+        }
+      }, 350);
+
       currentAnimId = null;
     }
   }

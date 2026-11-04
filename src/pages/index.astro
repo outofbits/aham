@@ -823,8 +823,10 @@ const jsonLd = {
   }
 
   .flight-butterfly.docking {
-    opacity: 0;
-    transition: opacity 0.35s ease;
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none !important;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
   }
 
   /* ── Desktop Breakpoints ────────────────────────────────── */

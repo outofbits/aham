@@ -92,4 +92,19 @@ test("butterfly takes flight into header and cube rotates to therapy scene", asy
 
   // 2. Cube has rotated to reveal the therapy session scene
   await expect(cubeTrack).toHaveClass(/rotated/);
+
+  // 3. Flight butterfly is cleanly hidden (preventing duplicate logos on viewport resize)
+  const flightButterfly = page.locator("#flight-butterfly");
+  await expect(flightButterfly).toBeHidden();
+
+  // 4. Verify resizing between mobile and desktop leaves no duplicate logos
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.waitForTimeout(200);
+  await expect(flightButterfly).toBeHidden();
+  await expect(headerLogo).toBeVisible();
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(200);
+  await expect(flightButterfly).toBeHidden();
+  await expect(headerLogo).toBeVisible();
 });
