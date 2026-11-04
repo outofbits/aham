@@ -34,5 +34,9 @@ test.describe("Out-of-Network Insurance Calculator", () => {
     await summary.click();
     await expect(checklistDetails).toHaveAttribute("open", "");
     await expect(checklistDetails).toContainText("Do I have out-of-network benefits");
+
+    const printBtn = page.locator("#calc-print-checklist-btn");
+    await expect(printBtn).toBeVisible();
+    await expect(printBtn).toHaveText(/Print Checklist & Estimates/i);
   });
 });

@@ -29,6 +29,10 @@ test.describe("Self-Reflection Assessment Tool", () => {
     // Verify recommendations are rendered
     const actionItems = page.locator("#result-action-list li");
     expect(await actionItems.count()).toBeGreaterThanOrEqual(1);
+
+    const printBtn = page.locator("#assessment-print-btn");
+    await expect(printBtn).toBeVisible();
+    await expect(printBtn).toHaveText(/Print \/ Save Summary/i);
   });
 
   test("resets assessment when retake button is clicked", async ({ page }) => {
