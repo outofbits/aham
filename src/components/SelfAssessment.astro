@@ -1,0 +1,340 @@
+---
+/**
+ * SelfAssessment.astro — Compassionate, non-diagnostic 4-question self-reflection tool.
+ * Helps prospective clients identify burnout & anxiety patterns in a private, gentle way.
+ */
+---
+
+<div class="assessment-card" id="assessment-widget" aria-label="Anxiety and burnout self-reflection tool">
+  <div class="assessment-intro">
+    <span class="assessment-badge">Private &amp; Confidential</span>
+    <h2 class="assessment-title">Is therapy right for you right now?</h2>
+    <p class="assessment-lead">
+      This gentle, non-diagnostic reflection tool helps you check in with your nervous system. No data is stored or transmitted anywhere — your responses stay 100% private in your browser.
+    </p>
+  </div>
+
+  <form id="assessment-form" class="assessment-form" novalidate>
+    <!-- Question 1 -->
+    <fieldset class="question-fieldset">
+      <legend class="question-legend">
+        <span class="q-number">1</span>
+        <span>When you finally have downtime or try to sleep, does your mind keep racing or anticipating worst-case scenarios?</span>
+      </legend>
+      <div class="options-grid">
+        <label class="option-label">
+          <input type="radio" name="q1" value="0" required />
+          <span>Rarely / Never</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="q1" value="1" />
+          <span>Sometimes</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="q1" value="2" />
+          <span>Frequently / Most days</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Question 2 -->
+    <fieldset class="question-fieldset">
+      <legend class="question-legend">
+        <span class="q-number">2</span>
+        <span>Do you feel like you are pushing through exhaustion on "autopilot" until you physically or emotionally crash?</span>
+      </legend>
+      <div class="options-grid">
+        <label class="option-label">
+          <input type="radio" name="q2" value="0" required />
+          <span>Rarely / Never</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="q2" value="1" />
+          <span>Sometimes</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="q2" value="2" />
+          <span>Frequently / Most days</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Question 3 -->
+    <fieldset class="question-fieldset">
+      <legend class="question-legend">
+        <span class="q-number">3</span>
+        <span>Have you noticed reduced patience, irritability, or brain fog when dealing with normal daily responsibilities?</span>
+      </legend>
+      <div class="options-grid">
+        <label class="option-label">
+          <input type="radio" name="q3" value="0" required />
+          <span>Rarely / Never</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="q3" value="1" />
+          <span>Sometimes</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="q3" value="2" />
+          <span>Frequently / Most days</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Question 4 -->
+    <fieldset class="question-fieldset">
+      <legend class="question-legend">
+        <span class="q-number">4</span>
+        <span>Do you feel like you have to carry everything on your own because asking for support feels overwhelming or vulnerable?</span>
+      </legend>
+      <div class="options-grid">
+        <label class="option-label">
+          <input type="radio" name="q4" value="0" required />
+          <span>Rarely / Never</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="q4" value="1" />
+          <span>Sometimes</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="q4" value="2" />
+          <span>Frequently / Most days</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-large">
+        View Gentle Reflection &rarr;
+      </button>
+    </div>
+  </form>
+
+  <!-- Reflection Outcome Box -->
+  <div id="assessment-result" class="assessment-result" aria-live="polite" style="display: none;">
+    <div class="result-card">
+      <span class="result-badge" id="result-tier-badge">Nervous System Check-In</span>
+      <h3 id="result-headline" class="result-headline">Summary</h3>
+      <p id="result-description" class="result-description"></p>
+
+      <div class="result-recommendations">
+        <h4>Supportive Next Steps:</h4>
+        <ul id="result-action-list" class="action-list"></ul>
+      </div>
+
+      <div class="result-actions">
+        <a href="/contact" class="btn btn-primary">Book Free 15-Min Consultation</a>
+        <a href="/crisis-help" class="btn btn-secondary">Try Grounding Tool</a>
+        <button type="button" id="assessment-reset-btn" class="btn btn-subtle">↺ Retake Check-In</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../scripts/self-assessment.ts"></script>
+
+<style>
+  .assessment-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg, 1.25rem);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-card);
+  }
+
+  .assessment-intro {
+    text-align: center;
+    max-width: 38rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-5);
+  }
+
+  .assessment-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    background-color: var(--color-accent-subtle);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    margin-bottom: var(--space-2);
+  }
+
+  .assessment-title {
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .assessment-lead {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .assessment-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .question-fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    background-color: var(--color-bg);
+  }
+
+  .question-legend {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.5;
+    margin-bottom: var(--space-3);
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+  }
+
+  .q-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .options-grid {
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: 1fr;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+    transition: all 0.15s ease;
+  }
+
+  .option-label:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-light);
+  }
+
+  .option-label:has(input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-subtle);
+    font-weight: 600;
+  }
+
+  .option-label input[type="radio"] {
+    accent-color: var(--color-accent);
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .form-actions {
+    text-align: center;
+    margin-top: var(--space-3);
+  }
+
+  .assessment-result {
+    margin-top: var(--space-5);
+  }
+
+  .result-card {
+    background: linear-gradient(135deg, rgba(116, 168, 146, 0.12) 0%, rgba(64, 115, 96, 0.05) 100%);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    text-align: left;
+  }
+
+  .result-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    margin-bottom: var(--space-2);
+  }
+
+  .result-headline {
+    font-size: 1.45rem;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .result-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+  }
+
+  .result-recommendations h4 {
+    font-size: 1.05rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-text);
+  }
+
+  .action-list {
+    padding-left: 1.25rem;
+    margin-bottom: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .btn-subtle {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+  }
+
+  .btn-subtle:hover {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
+  @media (min-width: 640px) {
+    .options-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

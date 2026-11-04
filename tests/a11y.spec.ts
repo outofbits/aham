@@ -10,6 +10,7 @@ const PAGES = [
   { name: "Services", path: "/services" },
   { name: "Contact", path: "/contact" },
   { name: "FAQ", path: "/faq" },
+  { name: "Assessment", path: "/assessment" },
   { name: "Crisis Help", path: "/crisis-help" },
   { name: "Privacy", path: "/privacy" },
 ];

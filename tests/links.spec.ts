@@ -9,6 +9,7 @@ const ROUTES = [
   "/services",
   "/contact",
   "/faq",
+  "/assessment",
   "/crisis-help",
   "/privacy",
 ];
