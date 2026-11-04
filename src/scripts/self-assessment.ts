@@ -107,6 +107,13 @@ export function initSelfAssessment(): void {
       form.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
+
+  const printBtn = document.getElementById("assessment-print-btn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+  }
 }
 
 if (typeof document !== "undefined") {

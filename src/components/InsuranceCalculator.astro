@@ -112,6 +112,11 @@ const defaultFee = Number(site.sessions.fee) || 100;
           <span>Most insurers allow you to upload the superbill PDF directly to their member portal or app.</span>
         </li>
       </ol>
+      <div class="checklist-actions">
+        <button type="button" id="calc-print-checklist-btn" class="btn btn-secondary btn-sm">
+          🖨️ Print Checklist &amp; Estimates
+        </button>
+      </div>
     </div>
   </details>
 </div>
@@ -367,10 +372,31 @@ const defaultFee = Number(site.sessions.fee) || 100;
     margin-top: 0.1rem;
   }
 
+  .checklist-actions {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
   @media (min-width: 640px) {
     .calc-grid {
       grid-template-columns: 1.1fr 0.9fr;
       align-items: center;
+    }
+  }
+
+  @media print {
+    .insurance-checklist-details {
+      display: block !important;
+      border: 1px solid #ccc !important;
+    }
+    .insurance-checklist-details .checklist-body {
+      display: block !important;
+    }
+    .checklist-actions,
+    .slider-ticks,
+    .calc-inputs input[type="range"] {
+      display: none !important;
     }
   }
 </style>

@@ -32,6 +32,16 @@ export function initInsuranceCalculator(): void {
 
   feeInput.addEventListener("input", recalculate);
   coverageInput.addEventListener("input", recalculate);
+
+  const printBtn = document.getElementById("calc-print-checklist-btn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => {
+      // Ensure details are open when printing
+      const details = printBtn.closest("details");
+      if (details) details.open = true;
+      window.print();
+    });
+  }
 }
 
 if (typeof document !== "undefined") {
