@@ -274,7 +274,49 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- 5. FAQ -->
+  <!-- 5. STORIES OF RESTORATION (ETHICAL ANONYMIZED COMPOSITES) -->
+  <section class="section stories-section" id="stories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Relatable Pathways</span>
+        <h2 class="section-title">What relief looks like in practice</h2>
+        <p class="section-lead">
+          In accordance with psychological clinical ethics, we protect client confidentiality and do not solicit testimonials. These composite profiles reflect common transformation patterns seen in our practice.
+        </p>
+      </div>
+
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-badge">Anxiety &amp; Overthinking</div>
+          <h3>"From constant worst-case spirals to inner quiet."</h3>
+          <p class="story-quote">
+            "I used to replay every interaction in my head before bed, convinced I had made a mistake. Learning how my nervous system interprets false alarms gave me permission to finally rest."
+          </p>
+          <span class="story-archetype">— Composite Client Profile · Tech Lead</span>
+        </div>
+
+        <div class="story-card">
+          <div class="story-badge">Career Burnout</div>
+          <h3>"Setting firm boundaries without crushing guilt."</h3>
+          <p class="story-quote">
+            "I felt like if I stopped pushing for even one weekend, everything would collapse. Therapy helped me build realistic boundaries that protected my health while preserving my career."
+          </p>
+          <span class="story-archetype">— Composite Client Profile · Healthcare Clinician</span>
+        </div>
+
+        <div class="story-card">
+          <div class="story-badge">Life Transitions</div>
+          <h3>"Feeling grounded and like myself again."</h3>
+          <p class="story-quote">
+            "Having an unhurried, collaborative space helped me untangle who I actually am from the relentless expectations I was carrying. It was the first time I felt truly heard."
+          </p>
+          <span class="story-archetype">— Composite Client Profile · Creative Director</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
   <section class="section faq-section" id="faq">
     <div class="container max-measure">
       <div class="section-header">
@@ -653,6 +695,74 @@ const jsonLd = {
     color: var(--color-text-muted);
     font-size: 0.95rem;
     line-height: 1.6;
+  }
+
+  /* ── Stories of Restoration ────────────────────────────── */
+  .stories-section {
+    background-color: var(--color-bg-alt);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .stories-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+  }
+
+  .story-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .story-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .story-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-2);
+  }
+
+  .story-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-text);
+  }
+
+  .story-quote {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: var(--space-3);
+    flex-grow: 1;
+  }
+
+  .story-archetype {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 800px) {
+    .stories-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   /* ── FAQ ────────────────────────────────────────────────── */
