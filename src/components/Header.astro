@@ -56,8 +56,17 @@ const navLinks = [
           }
         </ul>
 
-        <!-- Mobile Drawer CTA -->
+        <!-- Mobile Drawer CTA & Theme Toggle -->
         <div class="mobile-cta-box">
+          <button
+            type="button"
+            class="theme-toggle-btn mobile-theme-btn"
+            aria-label="Switch to restorative night sanctuary mode"
+            aria-pressed="false"
+          >
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+            <span class="theme-label">Night Sanctuary</span>
+          </button>
           <a href={site.cta.href} class="btn btn-primary w-full">
             {site.cta.label}
           </a>
@@ -66,6 +75,15 @@ const navLinks = [
 
       <!-- CTA & Mobile Menu Toggle -->
       <div class="header-right">
+        <button
+          type="button"
+          class="theme-toggle-btn desktop-theme-btn"
+          aria-label="Switch to restorative night sanctuary mode"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+
         <a href={site.cta.href} class="btn btn-primary header-cta-btn">
           <span>{site.cta.label}</span>
           <span class="arrow-circle" aria-hidden="true">&rarr;</span>
@@ -85,6 +103,7 @@ const navLinks = [
 </header>
 
 <script src="../scripts/mobile-menu.ts"></script>
+<script src="../scripts/theme-toggle.ts"></script>
 
 <style>
   .header-outer {
@@ -257,6 +276,45 @@ const navLinks = [
     display: flex;
     align-items: center;
     gap: var(--space-2);
+  }
+
+  .theme-toggle-btn {
+    background: transparent;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    color: var(--color-text);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .desktop-theme-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    font-size: 1.15rem;
+  }
+
+  .desktop-theme-btn:hover {
+    background-color: var(--color-accent-light);
+    border-color: var(--color-accent);
+    transform: rotate(15deg);
+  }
+
+  .mobile-theme-btn {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    margin-bottom: var(--space-2);
+    background-color: var(--color-surface);
+  }
+
+  .mobile-theme-btn:hover {
+    background-color: var(--color-accent-light);
   }
 
   .header-cta-btn {
