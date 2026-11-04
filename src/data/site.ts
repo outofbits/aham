@@ -8,11 +8,11 @@
 
 export const site = {
   /** Practice name */
-  name: "Serenity Path Counseling",
+  name: "Aaham",
 
   /** Site tagline / meta description fallback */
   tagline:
-    "Compassionate support for adults dealing with anxiety, stress and burnout.",
+    "Mind and wellness",
 
   /** Practitioner */
   practitioner: {
