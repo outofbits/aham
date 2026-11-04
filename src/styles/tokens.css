@@ -73,6 +73,25 @@
   --shadow-float: 0 16px 36px -6px rgba(29, 45, 36, 0.12), 0 4px 12px rgba(29, 45, 36, 0.04);
 
   --backdrop-blur: blur(16px);
+
+  /* Theme transition metrics */
+  --theme-transition-duration: 0.5s;
+  --theme-transition-easing: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ── Sanctuary Night Theme Smooth Transition ──────────────── */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color var(--theme-transition-duration) var(--theme-transition-easing),
+    color var(--theme-transition-duration) var(--theme-transition-easing),
+    border-color var(--theme-transition-duration) var(--theme-transition-easing),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-easing),
+    fill var(--theme-transition-duration) var(--theme-transition-easing),
+    stroke var(--theme-transition-duration) var(--theme-transition-easing) !important;
+  transition-delay: 0s !important;
 }
 
 /* ── Sanctuary Night Theme Tokens ─────────────────────────── */

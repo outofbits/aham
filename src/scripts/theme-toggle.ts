@@ -32,6 +32,23 @@ export function initThemeToggle(): void {
     });
   };
 
+  let transitionTimer: number | null = null;
+
+  const triggerThemeTransition = () => {
+    // Respect user's motion preferences
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    document.documentElement.classList.add("theme-transitioning");
+    if (transitionTimer !== null) {
+      window.clearTimeout(transitionTimer);
+    }
+    // 550ms matches the 0.5s CSS transition curve with a comfortable buffer
+    transitionTimer = window.setTimeout(() => {
+      document.documentElement.classList.remove("theme-transitioning");
+      transitionTimer = null;
+    }, 550);
+  };
+
   const setTheme = (theme: "light" | "dark") => {
     document.documentElement.setAttribute("data-theme", theme);
     try {
@@ -47,6 +64,7 @@ export function initThemeToggle(): void {
     btn.addEventListener("click", () => {
       const current = getEffectiveTheme();
       const next = current === "dark" ? "light" : "dark";
+      triggerThemeTransition();
       setTheme(next);
     });
   });

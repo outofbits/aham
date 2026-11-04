@@ -29,4 +29,22 @@ test.describe("Sanctuary Night Mode Theme Switcher", () => {
     const updatedTheme = await page.evaluate(() => localStorage.getItem("aaham-theme"));
     expect(updatedTheme).toBe("light");
   });
+
+  test("applies smooth theme-transitioning class during theme toggle", async ({ page }) => {
+    const themeBtn = page.locator(".desktop-theme-btn");
+    await themeBtn.click();
+    
+    // Immediately after click, html should have theme-transitioning class
+    const hasTransitionClass = await page.evaluate(() =>
+      document.documentElement.classList.contains("theme-transitioning")
+    );
+    expect(hasTransitionClass).toBe(true);
+
+    // After the transition period, class should be cleanly removed
+    await page.waitForTimeout(650);
+    const hasTransitionClassAfter = await page.evaluate(() =>
+      document.documentElement.classList.contains("theme-transitioning")
+    );
+    expect(hasTransitionClassAfter).toBe(false);
+  });
 });
