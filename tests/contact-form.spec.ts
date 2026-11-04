@@ -26,6 +26,13 @@ test.describe("Contact Form Tests", () => {
 
     const submitBtn = form.locator("button[type='submit']");
     await expect(submitBtn).toBeVisible();
+
+    // Scheduling preferences
+    const formatSelect = page.locator("#preferred-format");
+    await expect(formatSelect).toBeVisible();
+
+    const timeSelect = page.locator("#preferred-time");
+    await expect(timeSelect).toBeVisible();
   });
 
   test("honeypot anti-spam field is hidden from assistive tech", async ({ page }) => {

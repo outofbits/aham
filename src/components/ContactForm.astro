@@ -84,6 +84,27 @@
       </div>
     </fieldset>
 
+    <!-- Preferred Format & Time -->
+    <div class="form-row-split">
+      <div class="form-group flex-1">
+        <label for="preferred-format">Preferred Format</label>
+        <select id="preferred-format" name="preferred_format" class="form-select">
+          <option value="telehealth" selected>Secure Telehealth</option>
+          <option value="in-person">In-Person Office</option>
+          <option value="either">Either is fine</option>
+        </select>
+      </div>
+
+      <div class="form-group flex-1">
+        <label for="preferred-time">Best Time for 15-Min Call</label>
+        <select id="preferred-time" name="preferred_time" class="form-select">
+          <option value="mornings" selected>Mornings (10am–1pm)</option>
+          <option value="afternoons">Afternoons (1pm–4pm)</option>
+          <option value="late-afternoons">Late Afternoons (4pm–6pm)</option>
+        </select>
+      </div>
+    </div>
+
     <!-- Message -->
     <div class="form-group">
       <label for="message">How can I help you? <span class="required" aria-hidden="true">*</span></label>
@@ -154,6 +175,7 @@
   input[type="text"],
   input[type="email"],
   input[type="tel"],
+  select,
   textarea {
     width: 100%;
     padding: 0.75rem 1rem;
@@ -162,6 +184,24 @@
     font-family: var(--font-body);
     font-size: 1rem;
     color: var(--color-text);
+    background-color: var(--color-surface);
+  }
+
+  .form-row-split {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 600px) {
+    .form-row-split {
+      flex-direction: row;
+      gap: var(--space-3);
+    }
+    .flex-1 {
+      flex: 1;
+    }
+  }
     background-color: var(--color-surface);
   }
 
