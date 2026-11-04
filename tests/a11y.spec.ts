@@ -14,6 +14,7 @@ const PAGES = [
   { name: "Crisis Help", path: "/crisis-help" },
   { name: "Privacy", path: "/privacy" },
   { name: "Accessibility", path: "/accessibility" },
+  { name: "404", path: "/404" },
 ];
 
 test.describe("WCAG 2.2 AA Accessibility Audits", () => {
