@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BreathingExercise from "../components/BreathingExercise.astro";
 import { site } from "../data/site";
 ---
 
@@ -54,6 +55,14 @@ import { site } from "../data/site";
           </p>
           <a href="tel:911" class="btn btn-secondary crisis-btn">Call 911</a>
         </div>
+      </div>
+
+      <!-- Calming Grounding Sanctuary Widget -->
+      <div class="grounding-section">
+        <BreathingExercise
+          title="Feeling overwhelmed? Take a moment to ground"
+          subtitle="Box breathing (4-4-4-4) stimulates the vagus nerve and activates your parasympathetic calming response. Follow along at your own pace."
+        />
       </div>
 
       <!-- Outpatient scheduling notice -->
@@ -154,6 +163,10 @@ import { site } from "../data/site";
 
   .crisis-btn {
     display: inline-block;
+  }
+
+  .grounding-section {
+    margin-bottom: var(--space-6);
   }
 
   .outpatient-notice {

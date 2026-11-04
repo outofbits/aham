@@ -22,6 +22,34 @@ faqList.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
         </p>
       </header>
 
+      <!-- Search / Filter Bar -->
+      <div class="faq-search-wrapper" role="search" aria-label="Filter frequently asked questions">
+        <label for="faq-search-input" class="visually-hidden">Search questions or topics</label>
+        <div class="faq-input-group">
+          <span class="faq-search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="faq-search-input"
+            class="faq-search-input"
+            placeholder="Search topics (e.g., insurance, telehealth, fees, first session)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button
+            type="button"
+            id="faq-search-clear"
+            class="faq-search-clear"
+            aria-label="Clear search input"
+            style="display: none;"
+          >
+            ✕
+          </button>
+        </div>
+        <p id="faq-search-count" class="faq-search-count" aria-live="polite">
+          Showing all {faqList.length} questions.
+        </p>
+      </div>
+
       <!-- FAQ Accordion List -->
       <div class="faq-accordion-box">
         {faqList.map(async (item) => {
@@ -45,11 +73,79 @@ faqList.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
       </div>
     </div>
   </article>
+
+  <script src="../scripts/faq-filter.ts"></script>
 </BaseLayout>
 
 <style>
   .faq-page {
     padding-block: var(--space-6);
+  }
+
+  .faq-search-wrapper {
+    margin-bottom: var(--space-5);
+  }
+
+  .faq-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .faq-search-icon {
+    position: absolute;
+    left: 1rem;
+    font-size: 1.1rem;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .faq-search-input {
+    width: 100%;
+    padding: 0.85rem 2.75rem 0.85rem 2.85rem;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .faq-search-input:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 1px;
+    border-color: var(--color-accent);
+  }
+
+  .faq-search-clear {
+    position: absolute;
+    right: 0.75rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    padding: 0.4rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .faq-search-clear:hover {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .faq-search-count {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-top: var(--space-2);
+    padding-left: var(--space-1);
+    min-height: 1.4em;
   }
 
   .faq-hero {
