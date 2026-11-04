@@ -82,6 +82,12 @@ const jsonLd = {
           </a>
         </div>
 
+        <div class="hero-assessment-prompt">
+          <span class="prompt-icon" aria-hidden="true">🌱</span>
+          <span class="prompt-text">Unsure where to start?</span>
+          <a href="/assessment" class="assessment-link">Take our 2-min nervous system check-in &rarr;</a>
+        </div>
+
         <div class="trust-pills">
           <div class="trust-item">
             <span class="check-icon" aria-hidden="true">✓</span>
@@ -435,6 +441,34 @@ const jsonLd = {
 
   .btn-large:hover .btn-arrow {
     transform: translateX(4px);
+  }
+
+  .hero-assessment-prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.85rem;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-assessment-prompt .prompt-text {
+    color: var(--color-text-muted);
+  }
+
+  .hero-assessment-prompt .assessment-link {
+    color: var(--color-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hero-assessment-prompt .assessment-link:hover {
+    color: var(--color-accent-hover);
   }
 
   .trust-pills {
