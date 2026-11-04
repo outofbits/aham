@@ -1,0 +1,75 @@
+<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#faf6ee"/>
+      <stop offset="100%" stop-color="#f3ede0"/>
+    </linearGradient>
+
+    <!-- Warm Sanctuary Glows -->
+    <radialGradient id="glowGold" cx="30%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#cb9353" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#cb9353" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSage" cx="70%" cy="60%" r="50%">
+      <stop offset="0%" stop-color="#2c6e49" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#2c6e49" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="360" cy="240" r="300" fill="url(#glowGold)"/>
+  <circle cx="840" cy="380" r="320" fill="url(#glowSage)"/>
+
+  <!-- Outer Decorative Sanctuary Border -->
+  <rect x="36" y="36" width="1128" height="558" rx="24" fill="none" stroke="#e3d9c6" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <rect x="48" y="48" width="1104" height="534" rx="18" fill="none" stroke="#cb9353" stroke-width="1.5" stroke-opacity="0.4"/>
+
+  <!-- Left: Aaham Butterfly Sanctuary Medallion -->
+  <g transform="translate(100, 155)">
+    <!-- Medallion Circle -->
+    <circle cx="160" cy="160" r="140" fill="#ffffff" stroke="#e3d9c6" stroke-width="3"/>
+    <circle cx="160" cy="160" r="128" fill="#fffdf9" stroke="#cb9353" stroke-width="1.5" stroke-opacity="0.3"/>
+
+    <!-- Gold Butterfly Graphic (scaled to fit) -->
+    <g transform="translate(50, 65) scale(0.23)">
+      <!-- Left Wing -->
+      <path d="M169.777,444.054c-14.715,22.89-76.882,62.124-36.293,152.7,39.687,88.565,65.175,262.568,213.21,128.71,35.11-31.747,53.985-64.059,80.547-110.805,10.6-17.542-2.206-25.269-11.237-11.858-7.325,14.524-17.768,31.808-32.491,53.3-112.87,164.757-201.134,91.586-166.763,1.364,21.88-57.423,110.2,1.814,138.153-47.762,10.43-18.5,4.5-27.474,2-46.565-2.793-21.4,28.479-34.725,8.51-56.733-0.047-.053.118-0.094,0.2-0.125,5.152-1.944,19.635-18.972,3.85-44.56,14.851-14.045,56.5-19.446,14.111-70.859-40.5-41.866-34.748-70.075-35.284-102.986-0.562-34.466-4.992-78.2-55.871-147.651,13.923,8.316,32.142,27.362,49.187,47.7,12.392,10.948,23.59,9.61,18.687-4.785C301.059,111.489,223.961,48.349,130.957,16.016,2.578-28.614-31.419,43.387,30.684,147.213c21.15,35.361,45.212,64.516,42.944,115.615C64.272,334,63.313,352.174,91.434,390.468,120.81,430.471,155.141,435.326,169.777,444.054Z" fill="#cb9353"/>
+      <!-- Right Wing -->
+      <path d="M784.4,442.007c14.715,22.889,76.882,62.124,36.292,152.7-39.686,88.565-65.174,262.568-213.209,128.71-35.11-31.747-53.985-64.06-80.547-110.806-10.6-17.541,2.205-25.268,11.236-11.857,7.326,14.524,17.769,31.808,32.492,53.3,112.87,164.758,201.134,91.586,166.762,1.365-21.88-57.424-110.2,1.814-138.152-47.763-10.431-18.5-4.5-27.473-2-46.564,2.793-21.4-28.479-34.725-8.51-56.733,0.047-.054-0.118-0.094-0.2-0.125-5.152-1.944-19.635-18.972-3.851-44.56-14.851-14.046-56.5-19.446-14.11-70.86,40.5-41.865,34.748-70.074,35.284-102.985,0.561-34.467,4.991-78.2,55.871-147.652-13.924,8.317-32.143,27.362-49.187,47.7-12.392,10.948-23.59,9.609-18.687-4.785C653.12,109.441,730.219,46.3,823.223,13.968,951.6-30.661,985.6,41.339,923.5,145.166c-21.149,35.361-45.212,64.516-42.943,115.615,9.355,71.167,10.315,89.346-17.806,127.639C833.37,428.423,799.039,433.279,784.4,442.007Z" fill="#cb9353"/>
+      <!-- Spine -->
+      <path d="M335.5,205.074c77.955,31.064,52.763,99.348,63.7,156.611,2.605,13.632,12.806,27.87,25.546,36.632,17.1,11.757,38.166,14.049,40.925,8.185,2.352-5,1.07-15.432,2.525-28.206,1.447-49.823-.177-101.747-10.859-151.569l17.993-9.229,17.837,8.771c-11.117,50.188-11.333,100.377-8.562,150.566-0.748,16.912-2.285,31.932,4.42,32.641,24.671,2.607,46.119-11.027,57.716-30.737,7.817-13.287,9.148-29.609,11.593-44.541-5.515-72.494,15.311-113.983,57.9-129.856-21.576,25.257-31.125,63.327-27.111,115.848-5.985,52.032-22.075,74.567-55.768,86.938-7.472,2.745-24.481,6.457-36.937,7.23-5.778.36-11.614,1.88-9.189,10.257,3.981,13.759,4.77,54.79,3.7,85.094-1.884,53.3-12.608,99.227-13.933,112.332C459.83,560.514,453.676,494.6,463.741,422.228c1.676-6.19-1.448-8.618-8.472-7.991-27.118-2.732-46.818-10.919-72.007-36-28.674-23.263-13.356-81.625-26.014-134.312C353.711,229.206,344.136,218.875,335.5,205.074Z" fill="#cb9353"/>
+    </g>
+  </g>
+
+  <!-- Right: Typography & Brand Narrative -->
+  <g transform="translate(480, 180)">
+    <!-- Pill Tag -->
+    <rect x="0" y="0" width="220" height="38" rx="19" fill="#2c6e49" fill-opacity="0.12"/>
+    <circle cx="18" cy="19" r="6" fill="#2c6e49"/>
+    <text x="36" y="24" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#2c6e49" letter-spacing="0.5">Mind &amp; Wellness Sanctuary</text>
+
+    <!-- Main Title -->
+    <text x="0" y="90" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="52" font-weight="800" fill="#1d2d24" letter-spacing="-1.5">Aaham Counseling</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="145" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="500" fill="#526359">Dr. Alex Morgan, Licensed Clinical Psychologist</text>
+
+    <!-- Value Proposition -->
+    <text x="0" y="200" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="400" fill="#718278">A warm, unhurried space to heal from anxiety, burnout, and overwhelm.</text>
+
+    <!-- Trust Badges -->
+    <g transform="translate(0, 245)">
+      <rect x="0" y="0" width="165" height="34" rx="17" fill="#ffffff" stroke="#e3d9c6" stroke-width="1.5"/>
+      <text x="20" y="22" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2d24">🌿 Licensed Care</text>
+
+      <rect x="180" y="0" width="195" height="34" rx="17" fill="#ffffff" stroke="#e3d9c6" stroke-width="1.5"/>
+      <text x="200" y="22" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2d24">✨ Free 15-Min Call</text>
+
+      <rect x="390" y="0" width="180" height="34" rx="17" fill="#ffffff" stroke="#e3d9c6" stroke-width="1.5"/>
+      <text x="410" y="22" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2d24">🔒 Confidential</text>
+    </g>
+  </g>
+</svg>

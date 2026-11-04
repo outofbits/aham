@@ -141,3 +141,42 @@ img, svg {
   white-space: nowrap;
   border: 0;
 }
+
+/* ── Clean Print Stylesheet ─────────────────────────────── */
+@media print {
+  .header-outer,
+  .sticky-mobile-bar,
+  .butterfly-flight-stage,
+  .ambient-glow,
+  .sanctuary-ring,
+  .menu-toggle,
+  .skip-link,
+  .btn {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .section {
+    padding-block: 1rem !important;
+    page-break-inside: avoid;
+  }
+
+  .pricing-banner-card,
+  .service-detail-card,
+  .practice-direct-card,
+  .crisis-card {
+    box-shadow: none !important;
+    border: 1px solid #999999 !important;
+    page-break-inside: avoid;
+  }
+}
