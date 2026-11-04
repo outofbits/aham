@@ -18,53 +18,56 @@ const initialWord = words[0] ?? "";
   {suffix && <span class="tw-suffix"> {suffix}</span>}
 </span>
 
-<script>
-  function initTypewriter() {
-    const containers = document.querySelectorAll<HTMLElement>(".typewriter-container");
+<script is:inline>
+  (function () {
+    function startTypewriter() {
+      const container = document.querySelector(".typewriter-container");
+      if (!container || container.dataset.running === "true") return;
+      container.dataset.running = "true";
 
-    containers.forEach((el) => {
-      if (el.dataset.initialized) return;
-      el.dataset.initialized = "true";
-
-      const words: string[] = JSON.parse(el.dataset.words || "[]");
-      const textEl = el.querySelector<HTMLElement>(".tw-text");
+      const words = JSON.parse(container.getAttribute("data-words") || "[]");
+      const textEl = container.querySelector(".tw-text");
       if (!textEl || words.length <= 1) return;
 
-      let wordIndex = 0;
-      let charIndex = words[0].length;
-      let isDeleting = false;
+      let wordIdx = 0;
+      let charIdx = words[0].length;
+      let deleting = true; // start by deleting initial word after pause
 
-      function type() {
-        const currentWord = words[wordIndex];
+      function loop() {
+        const current = words[wordIdx];
 
-        if (isDeleting) {
-          charIndex--;
-          textEl!.textContent = currentWord.substring(0, charIndex);
+        if (deleting) {
+          charIdx--;
+          textEl.textContent = current.substring(0, charIdx);
         } else {
-          charIndex++;
-          textEl!.textContent = currentWord.substring(0, charIndex);
+          charIdx++;
+          textEl.textContent = current.substring(0, charIdx);
         }
 
-        let speed = isDeleting ? 45 : 90;
+        let delay = deleting ? 45 : 90;
 
-        if (!isDeleting && charIndex === currentWord.length) {
-          speed = 2200;
-          isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-          isDeleting = false;
-          wordIndex = (wordIndex + 1) % words.length;
-          speed = 400;
+        if (!deleting && charIdx === current.length) {
+          delay = 2000; // pause on completed word
+          deleting = true;
+        } else if (deleting && charIdx === 0) {
+          deleting = false;
+          wordIdx = (wordIdx + 1) % words.length;
+          delay = 350; // pause before typing next word
         }
 
-        setTimeout(type, speed);
+        setTimeout(loop, delay);
       }
 
-      setTimeout(type, 1800);
-    });
-  }
+      // First pause on "anxiety" before starting to delete
+      setTimeout(loop, 1500);
+    }
 
-  initTypewriter();
-  document.addEventListener("astro:page-load", initTypewriter);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", startTypewriter);
+    } else {
+      startTypewriter();
+    }
+  })();
 </script>
 
 <style>
@@ -100,4 +103,3 @@ const initialWord = words[0] ?? "";
     }
   }
 </style>
-

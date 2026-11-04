@@ -110,30 +110,42 @@ const { size = 300, class: className = "" } = Astro.props;
     z-index: 2;
   }
 
-  /* Gentle 3D Wing Flap Animation */
+  /* Both wings flap through full 3D range: 0 -> +1 (forward) -> 0 -> -1 (backward) -> 0 */
   .flapping .wing-left {
-    animation: flapLeft 2.4s ease-in-out infinite;
+    animation: flapLeftFull 2.8s ease-in-out infinite;
   }
 
   .flapping .wing-right {
-    animation: flapRight 2.4s ease-in-out infinite;
+    animation: flapRightFull 2.8s ease-in-out infinite;
   }
 
-  @keyframes flapLeft {
+  @keyframes flapLeftFull {
     0%, 100% {
       transform: rotateY(0deg);
     }
+    25% {
+      transform: rotateY(32deg);   /* forwards (+1) */
+    }
     50% {
-      transform: rotateY(-30deg);
+      transform: rotateY(0deg);    /* neutral flat (0) */
+    }
+    75% {
+      transform: rotateY(-32deg);  /* backwards (-1) */
     }
   }
 
-  @keyframes flapRight {
+  @keyframes flapRightFull {
     0%, 100% {
       transform: rotateY(0deg);
     }
+    25% {
+      transform: rotateY(-32deg);  /* forwards (+1 in mirrored perspective) */
+    }
     50% {
-      transform: rotateY(30deg);
+      transform: rotateY(0deg);    /* neutral flat (0) */
+    }
+    75% {
+      transform: rotateY(32deg);   /* backwards (-1) */
     }
   }
 
