@@ -11,7 +11,6 @@
 - **Box Breathing Sanctuary:** Concentric visual orb paired with native zero-bandwidth Web Audio harmonic singing bowl synthesis (432Hz/528Hz/384Hz/320Hz) for eyes-closed breathwork.
 - **Superbill & Reimbursement Calculator:** Interactive tool estimating out-of-pocket costs with a collapsible 4-question insurer verification checklist and 1-click printable patient handout.
 - **Private Nervous System Check-In:** 100% client-side 4-question stress screener with tailored coping feedback and printable reflection summary.
-- **Trauma-Informed Quick Safety Exit:** Discreet floating trigger + triple-`ESC` shortcut that replaces browser history and redirects to Google immediately; suppressed in clean print stylesheets.
 - **Restorative Night Sanctuary Theme:** Zero-FOUC theme toggle with deep pine nighttime palette and `localStorage` persistence.
 - **Accessible & High-Performance:** Built with Astro 7, strict TypeScript, and pure CSS custom properties—zero bulky JavaScript runtime libraries or layout shift.
 - **Mobile First & Responsive:** Tested down to 360px mobile viewports with zero horizontal overflow, touch-optimized navigation, and a sticky mobile call CTA bar.
