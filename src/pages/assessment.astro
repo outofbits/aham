@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
 import SelfAssessment from "../components/SelfAssessment.astro";
 import { site } from "../data/site";
 ---
@@ -10,6 +11,8 @@ import { site } from "../data/site";
 >
   <article class="section assessment-page">
     <div class="container max-measure">
+      <Breadcrumb items={[{ label: "Self-Reflection Check-In" }]} />
+
       <header class="page-header">
         <span class="section-tag">Self-Reflection Sanctuary</span>
         <h1 class="page-title">Take a moment to pause and check in.</h1>

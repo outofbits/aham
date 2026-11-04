@@ -1,0 +1,110 @@
+---
+/**
+ * Breadcrumb.astro — Accessible breadcrumb navigation with Schema.org JSON-LD structured data.
+ * Adheres to WCAG 2.2 AA (landmark navigation, aria-current="page", decorative separators).
+ */
+import { site } from "../data/site";
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const allItems = [{ label: "Home", href: "/" }, ...items];
+
+const schemaData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": allItems.map((item, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "name": item.label,
+    ...(item.href ? { "item": new URL(item.href, site.url).href } : {}),
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-list" role="list">
+    {
+      allItems.map((item, index) => {
+        const isLast = index === allItems.length - 1;
+        return (
+          <li class="breadcrumb-item">
+            {isLast ? (
+              <span class="breadcrumb-current" aria-current="page">
+                {item.label}
+              </span>
+            ) : (
+              <a href={item.href || "/"} class="breadcrumb-link">
+                {item.label}
+              </a>
+            )}
+            {!isLast && (
+              <span class="breadcrumb-sep" aria-hidden="true">
+                /
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schemaData)} />
+
+<style>
+  .breadcrumb-nav {
+    margin-bottom: var(--space-4);
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .breadcrumb-link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .breadcrumb-link:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .breadcrumb-sep {
+    margin-inline: 0.5rem;
+    color: var(--color-border);
+    user-select: none;
+  }
+
+  .breadcrumb-current {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  @media print {
+    .breadcrumb-nav {
+      display: none !important;
+    }
+  }
+</style>

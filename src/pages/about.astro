@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
 import { site } from "../data/site";
 ---
 
@@ -9,6 +10,8 @@ import { site } from "../data/site";
 >
   <article class="section about-page">
     <div class="container">
+      <Breadcrumb items={[{ label: "About" }]} />
+
       <!-- Header -->
       <header class="about-hero">
         <span class="section-tag">About Your Practitioner</span>

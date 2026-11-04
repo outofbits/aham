@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
 import ContactForm from "../components/ContactForm.astro";
 import CrisisNote from "../components/CrisisNote.astro";
 import { site } from "../data/site";
@@ -11,6 +12,8 @@ import { site } from "../data/site";
 >
   <section class="section contact-page-section">
     <div class="container">
+      <Breadcrumb items={[{ label: "Contact & Booking" }]} />
+
       <div class="contact-page-header">
         <span class="section-tag">Get in Touch</span>
         <h1 class="page-title">Begin with an unhurried conversation.</h1>

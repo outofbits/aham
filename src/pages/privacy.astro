@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
 import { site } from "../data/site";
 ---
 
@@ -9,6 +10,8 @@ import { site } from "../data/site";
 >
   <article class="section privacy-page">
     <div class="container max-measure">
+      <Breadcrumb items={[{ label: "Privacy Commitment" }]} />
+
       <header class="privacy-header">
         <span class="section-tag">Privacy &amp; Safety</span>
         <h1 class="page-title">Your privacy is sacred to our practice.</h1>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
 import { site } from "../data/site";
 ---
 
@@ -9,6 +10,8 @@ import { site } from "../data/site";
 >
   <article class="section accessibility-page">
     <div class="container max-measure">
+      <Breadcrumb items={[{ label: "Accessibility Statement" }]} />
+
       <header class="page-header">
         <span class="section-tag">Universal Care</span>
         <h1 class="page-title">Accessibility Statement</h1>

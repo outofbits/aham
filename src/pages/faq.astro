@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
 import FAQItem from "../components/FAQItem.astro";
 import { getCollection, render } from "astro:content";
 import { site } from "../data/site";
@@ -14,6 +15,8 @@ faqList.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 >
   <article class="section faq-page">
     <div class="container max-measure">
+      <Breadcrumb items={[{ label: "FAQ" }]} />
+
       <header class="faq-hero">
         <span class="section-tag">Clarity &amp; Transparency</span>
         <h1 class="page-title">Frequently asked questions.</h1>
