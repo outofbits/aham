@@ -67,6 +67,40 @@ import { site } from "../data/site";
             </div>
           </div>
 
+          <div class="journey-roadmap">
+            <h3>What Your Journey Looks Like</h3>
+            <div class="roadmap-steps">
+              <div class="roadmap-step">
+                <div class="step-num" aria-hidden="true">1</div>
+                <div class="step-content">
+                  <h4>Free 15-Minute Consultation</h4>
+                  <p>A brief, low-pressure phone call to get acquainted, answer any questions about logistics, and ensure we're the right clinical match.</p>
+                </div>
+              </div>
+              <div class="roadmap-step">
+                <div class="step-num" aria-hidden="true">2</div>
+                <div class="step-content">
+                  <h4>First Session &amp; Goal Mapping</h4>
+                  <p>A relaxed 50-minute session to explore what brings you here, map out your stressors, and define what feeling like yourself again looks like.</p>
+                </div>
+              </div>
+              <div class="roadmap-step">
+                <div class="step-num" aria-hidden="true">3</div>
+                <div class="step-content">
+                  <h4>Collaborative Skill Building</h4>
+                  <p>Regular weekly or bi-weekly sessions integrating CBT, ACT, and somatic techniques to build practical tools for everyday relief.</p>
+                </div>
+              </div>
+              <div class="roadmap-step">
+                <div class="step-num" aria-hidden="true">4</div>
+                <div class="step-content">
+                  <h4>Lasting Resilience &amp; Graduation</h4>
+                  <p>As you reclaim your energy and confidence, we gradually space sessions out so you can step forward feeling grounded and self-reliant.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="cta-box">
             <h3>Ready to take the first step?</h3>
             <p>Start with a low-pressure, free 15-minute phone consultation.</p>
@@ -179,6 +213,59 @@ import { site } from "../data/site";
 
   .pillar-card p {
     font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  .journey-roadmap {
+    margin-top: var(--space-5);
+  }
+
+  .journey-roadmap h3 {
+    font-size: 1.35rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .roadmap-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .roadmap-step {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.1rem;
+  }
+
+  .step-content h4 {
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-text);
+  }
+
+  .step-content p {
+    font-size: 0.9rem;
     color: var(--color-text-muted);
     line-height: 1.5;
     margin-bottom: 0;
