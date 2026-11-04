@@ -3,11 +3,12 @@
  * HeroIllustration.astro — Elegant, organic Hero centerpiece derived directly
  * from the authentic Aaham emblem (aaham-logo-main.svg).
  *
- * No cheap/generic cartoon AI tropes:
- * - Highlights the handcrafted gold & cream Aaham emblem as an illuminated sanctuary medallion.
- * - Surrounds it with warm ambient aura rings and gentle organic breathing keyframes.
- * - Adds clean editorial badges for trust ("Free 15-min call", "Licensed Clinical Care", "Safe & Confidential").
+ * Face 1: Sanctuary Perch with live organic butterfly.
+ * Face 2: High-definition Minimalist Psychotherapy Line Art (Untangling Thoughts)
+ *         revealed after the butterfly takes flight to dock in the navbar.
  */
+import { Image } from "astro:assets";
+import heroArt from "../assets/hero-untangle-art.jpg";
 ---
 
 <div class="hero-emblem-stage" aria-hidden="true">
@@ -32,53 +33,14 @@
 
       <!-- Face 2 (Right Side): Minimalist Psychotherapy Line Art (Untangling Thoughts) -->
       <div class="cube-face face-side">
-        <svg
-          class="hero-art-svg"
-          viewBox="0 0 500 500"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-label="Minimalist line art of two human profiles connected by a thread untangling from chaotic thoughts into a calm ball of yarn"
-        >
-          <!-- Subtle warm background glow within the art -->
-          <circle cx="250" cy="250" r="180" fill="rgba(203, 147, 83, 0.06)" />
-
-          <!-- Group of continuous minimalist line strokes -->
-          <g stroke="#1d2d24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <!-- ── Top Profile (Facing Left / Upward) ──────────────── -->
-            <path d="M335 240C338 185 315 130 255 118C205 108 178 135 168 155C160 170 142 178 140 184C137 192 148 196 142 205C136 214 144 222 142 230C138 245 152 260 150 285" />
-            <path d="M210 270C225 290 238 315 240 335" stroke-dasharray="2 0" />
-
-            <!-- ── Tangled Nest of Thoughts (inside upper head) ───── -->
-            <path d="M205 165C215 145 240 140 255 155C270 170 245 190 225 180C205 170 215 145 235 142C260 138 275 160 265 185C255 210 220 205 210 185C200 165 230 150 250 152C275 155 285 180 270 200C250 225 215 215 205 195C195 170 225 155 245 160C265 165 280 185 260 210C240 230 215 210 225 190C235 170 260 175 270 190C280 205 265 225 245 220C225 215 218 195 230 175C245 155 270 165 260 185C250 205 230 205 225 190" />
-            <path d="M230 150C250 160 270 155 265 175C260 195 235 190 220 175C205 160 230 145 250 165C265 180 255 215 230 210C210 205 200 180 220 165C240 150 265 160 275 180C285 205 255 225 235 225C215 225 205 195 225 180C245 165 270 170 260 195C250 215 235 215 225 205" />
-
-            <!-- ── Connecting Thread (Unwinding from chaos to calm) ── -->
-            <path d="M245 222C240 255 238 280 255 300C272 320 295 325 305 340" />
-
-            <!-- ── Lower Profile (Facing Right / Downward) ──────────── -->
-            <path d="M275 275C330 260 380 280 405 320C425 355 425 390 415 425" />
-            <path d="M250 445C285 455 315 450 325 435C335 420 328 412 338 405C345 398 338 390 348 382C355 375 342 360 335 345" />
-
-            <!-- ── Orderly Wound Ball of Yarn (inside lower head) ──── -->
-            <circle cx="345" cy="355" r="45" />
-            
-            <!-- Horizontal curved wraps -->
-            <path d="M302 345C320 330 370 330 388 345" />
-            <path d="M300 355C320 340 370 340 390 355" />
-            <path d="M302 365C320 350 370 350 388 365" />
-            <path d="M310 375C325 362 365 362 380 375" />
-
-            <!-- Diagonal cross wraps -->
-            <path d="M315 325C335 345 355 375 365 395" />
-            <path d="M328 318C345 340 365 370 375 388" />
-            <path d="M342 312C355 330 372 360 382 378" />
-
-            <!-- Curved vertical wraps -->
-            <path d="M335 310C325 335 325 375 335 400" />
-            <path d="M345 310C338 335 338 375 345 400" />
-            <path d="M355 312C350 335 350 375 355 398" />
-          </g>
-        </svg>
+        <Image
+          src={heroArt}
+          alt="Minimalist continuous line art of two human profiles connected by a thread untangling from chaotic thoughts into a calm ball of yarn"
+          class="hero-art-img"
+          width={480}
+          height={480}
+          loading="eager"
+        />
       </div>
     </div>
 
@@ -213,14 +175,20 @@
 
   .face-side {
     transform: rotateY(90deg) translateZ(var(--cube-half));
-    padding: var(--space-3);
+    padding: var(--space-2);
+    background: #faf6ee;
   }
 
-  .hero-art-svg {
-    width: 90%;
-    height: 90%;
+  .hero-art-img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+    border-radius: 2.2rem;
+    mix-blend-mode: multiply;
     display: block;
-    filter: drop-shadow(0 4px 12px rgba(29, 45, 36, 0.05));
+    filter: drop-shadow(0 4px 14px rgba(29, 45, 36, 0.06));
+    user-select: none;
+    pointer-events: none;
   }
 
   .emblem-inner {
