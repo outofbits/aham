@@ -5,6 +5,8 @@
 import { site } from "../data/site";
 import { Image } from "astro:assets";
 import logoImg from "../assets/aaham-logo-main.svg";
+
+const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "";
 ---
 
 <footer class="site-footer">
@@ -43,12 +45,12 @@ import logoImg from "../assets/aaham-logo-main.svg";
     <nav class="footer-col" aria-label="Footer">
       <p class="footer-heading">Quick Links</p>
       <ul class="footer-links" role="list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services &amp; Fees</a></li>
-        <li><a href="#approach">Our Approach</a></li>
+        <li><a href={isHome ? "#about" : "/#about"}>About</a></li>
+        <li><a href={isHome ? "#services" : "/#services"}>Services &amp; Fees</a></li>
+        <li><a href={isHome ? "#approach" : "/#approach"}>Our Approach</a></li>
         <li><a href="/assessment">Self-Reflection Check-In</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact &amp; Booking</a></li>
+        <li><a href={isHome ? "#faq" : "/#faq"}>FAQ</a></li>
+        <li><a href={isHome ? "#contact" : "/#contact"}>Contact &amp; Booking</a></li>
         <li><a href="/privacy">Privacy Overview</a></li>
         <li><a href="/accessibility">Accessibility Statement</a></li>
       </ul>

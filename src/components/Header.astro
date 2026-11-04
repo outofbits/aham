@@ -11,12 +11,14 @@ import { site } from "../data/site";
 import { Image } from "astro:assets";
 import logoImg from "../assets/aaham-logo-main.svg";
 
+const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "";
+
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Services & Fees", href: "#services" },
-  { label: "Approach", href: "#approach" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: isHome ? "#about" : "/#about" },
+  { label: "Services & Fees", href: isHome ? "#services" : "/#services" },
+  { label: "Approach", href: isHome ? "#approach" : "/#approach" },
+  { label: "FAQ", href: isHome ? "#faq" : "/#faq" },
+  { label: "Contact", href: isHome ? "#contact" : "/#contact" },
 ];
 ---
 
@@ -24,7 +26,7 @@ const navLinks = [
   <div class="container header-container">
     <div class="navbar-pill">
       <!-- Brand Logo with Clean Trimmed SVG -->
-      <a href="#top" class="brand">
+      <a href={isHome ? "#top" : "/"} class="brand">
         <div class="brand-logo-frame" id="header-logo-dock">
           <Image
             src={logoImg}
