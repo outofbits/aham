@@ -3,14 +3,11 @@
  *
  * Master Seamless Single-Piece Butterfly Architecture:
  * - Single Continuous Element: Zero element handoff, zero DOM swapping, zero snapping.
- * - Perfectly Unskewed: Uses pure 2D scale and rotation. Never distorted or sheared.
- * - Body Parallel to Path: Instantaneous analytical trajectory tangent aligns the spine
- *   with the flight path throughout the entire horizontal S-curve.
- * - 100% Seamless Transitions:
- *   - Idle perch (0 to 3000ms): Steady, peaceful wing flapping.
- *   - Liftoff (3000ms): Smooth C1 continuity directly from the perch coordinates and angle.
- *   - Cube turn (3450ms): Hero 3D cube rotates left 450ms into the flight.
- *   - Docking (8600ms): Smoothly flares upright into 0deg to dock in the header logo.
+ * - Perfectly Unskewed: Pure 2D affine transforms. Crisp and undistorted.
+ * - Body Parallel to Path: Analytical trajectory tangent keeps spine parallel to flight path.
+ * - Wing-Settling Landing Physics: Wings gently fold to rest (36deg down to 0deg) as it docks.
+ * - Synchronized Crossfade: Exact 0.35s symmetric opacity handshake into permanent header logo.
+ * - Scroll & Interaction Resilient: Dynamically adapts to page scroll and respects user clicks.
  */
 
 function easeInOutCubic(t: number): number {
@@ -38,10 +35,21 @@ function initButterflyFlight() {
 
   const bf = flightButterfly;
 
-  // Respect prefers-reduced-motion
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Immediate completion helper (used for reduced motion or user nav clicks)
+  function completeFlightImmediately() {
     if (cubeTrack) cubeTrack.classList.add("rotated");
     if (headerImg) headerImg.style.opacity = "1";
+    if (dock) dock.classList.add("merged");
+    bf.classList.add("docking");
+    if (currentAnimId !== null) {
+      cancelAnimationFrame(currentAnimId);
+      currentAnimId = null;
+    }
+  }
+
+  // Respect prefers-reduced-motion
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    completeFlightImmediately();
     if (stage) stage.style.display = "none";
     return;
   }
@@ -58,6 +66,7 @@ function initButterflyFlight() {
   const bfStage = bf.querySelector<HTMLElement>(".butterfly-stage");
   if (bfStage) {
     bfStage.classList.add("flapping", "in-flight");
+    bfStage.style.setProperty("--flap-angle", "36deg");
   }
 
   const halfW = (bfStage?.offsetWidth || 260) / 2;
@@ -101,16 +110,13 @@ function initButterflyFlight() {
 
   let startTime: number | null = null;
   let cubeRotated = false;
+  let scrollAtLiftoff = 0;
 
   // Coordinates locked at liftoff
   let flightStartX = initialMetrics?.startX || 0;
   let flightStartY = initialMetrics?.startY || 0;
-  let flightEndX = initialMetrics?.endX || 0;
-  let flightEndY = initialMetrics?.endY || 0;
   let flightInitialScale = initialMetrics?.initialScale || 1;
   let flightTargetScale = initialMetrics?.targetScale || 0.15;
-  let dx = flightEndX - flightStartX;
-  let dy = flightEndY - flightStartY;
 
   function step(timestamp: number) {
     if (!startTime) startTime = timestamp;
@@ -123,12 +129,9 @@ function initButterflyFlight() {
       if (m) {
         flightStartX = m.startX;
         flightStartY = m.startY;
-        flightEndX = m.endX;
-        flightEndY = m.endY;
         flightInitialScale = m.initialScale;
         flightTargetScale = m.targetScale;
-        dx = m.endX - m.startX;
-        dy = m.endY - m.startY;
+        scrollAtLiftoff = window.scrollY;
 
         // Subtle biological breathing while resting on perch (period = 1500ms, returns to 0 at 3000ms)
         const idleBreath = Math.sin((elapsed / IDLE_MS) * Math.PI * 4) * 1.0;
@@ -153,6 +156,17 @@ function initButterflyFlight() {
       cubeRotated = true;
     }
 
+    // Scroll-resilient vector tracking: dynamically track fixed header dock and page scroll
+    const scrollDelta = window.scrollY - scrollAtLiftoff;
+    const currentDockRect = dock ? dock.getBoundingClientRect() : null;
+    if (!currentDockRect) return;
+    const currentEndX = currentDockRect.left + currentDockRect.width / 2;
+    const currentEndY = currentDockRect.top + currentDockRect.height / 2;
+    const currentStartX = flightStartX;
+    const currentStartY = flightStartY - scrollDelta;
+    const dx = currentEndX - currentStartX;
+    const dy = currentEndY - currentStartY;
+
     // Continuous, uneven horizontal S-curve across the entire flight:
     // - Soaring crest over the headline text in the first half (-44px)
     // - Gentle, shallow lower trough in the second half (+20px)
@@ -164,17 +178,17 @@ function initButterflyFlight() {
     const flutterY = Math.sin(rawProgress * Math.PI * 7) * 1.5 * flutterEnvelope;
     const flutterX = Math.cos(rawProgress * Math.PI * 5) * 1.0 * flutterEnvelope;
 
-    const currentX = flightStartX + dx * t + flutterX;
-    const currentY = flightStartY + dy * t + sWaveY + flutterY;
+    const currentX = currentStartX + dx * t + flutterX;
+    const currentY = currentStartY + dy * t + sWaveY + flutterY;
     const currentScale = flightInitialScale + (flightTargetScale - flightInitialScale) * t;
 
     // ── Align Butterfly Body Parallel to the Flight Path ─────────────────
-    // Calculate the instantaneous tangent vector of the trajectory (dX, dY):
+    // Calculate instantaneous tangent vector (dX, dY):
     const dX = dx;
     const dWaveY = -2 * Math.PI * Math.cos(2 * Math.PI * t) * waveAmp + 24 * Math.sin(2 * Math.PI * t);
     const dY = dy + dWaveY;
 
-    // Exact geometric tangent angle (in CSS degrees) pointing head along the trajectory:
+    // Exact geometric tangent angle pointing head along trajectory:
     const pathTangent = Math.atan2(dX, -dY) * (180 / Math.PI);
 
     let totalRotation = pathTangent;
@@ -195,6 +209,14 @@ function initButterflyFlight() {
       totalRotation = pathTangent * (1 - dockBlend) + 0 * dockBlend;
     }
 
+    // 3. Wing-Settling Landing Physics (88% to 100% of flight):
+    // Smoothly fold wings to rest (36deg down to 0deg) as it touches down
+    if (rawProgress >= 0.88 && bfStage) {
+      const settleProgress = (rawProgress - 0.88) / 0.12;
+      const settleAngle = 36 * (1 - easeInOutCubic(settleProgress));
+      bfStage.style.setProperty("--flap-angle", `${settleAngle.toFixed(1)}deg`);
+    }
+
     // Pure 2D transform: scale and rotate without any 3D perspective skewing
     bf.style.transform = `translate3d(${currentX - halfW}px, ${currentY - halfH}px, 0) scale(${currentScale}) rotate(${totalRotation}deg)`;
 
@@ -202,18 +224,25 @@ function initButterflyFlight() {
       currentAnimId = requestAnimationFrame(step);
     } else {
       // ── Phase 3: Header Docking (8600ms+) ────────────────────────────────
+      // Synchronized 0.35s opacity crossfade handshake
       if (headerImg) {
         headerImg.style.opacity = "1";
       }
       if (dock) {
         dock.classList.add("merged");
       }
-      bf.style.opacity = "0";
+      bf.classList.add("docking");
       currentAnimId = null;
     }
   }
 
   currentAnimId = requestAnimationFrame(step);
+
+  // User Interaction Acceleration: if user clicks any nav link or CTA, complete immediately
+  const userActions = document.querySelectorAll<HTMLElement>("nav a, .hero-actions a");
+  userActions.forEach((el) => {
+    el.addEventListener("click", completeFlightImmediately, { once: true });
+  });
 }
 
 if (document.readyState === "loading") {

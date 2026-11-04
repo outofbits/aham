@@ -125,6 +125,7 @@ const { size = 300, class: className = "", id, tilt = 0 } = Astro.props;
 
   .butterfly-stage {
     --flap-speed: 0.95s;
+    --flap-angle: 36deg;
   }
 
   /* Smooth non-stop 3D sweep from -1 (backward) directly to +1 (forward) and back */
@@ -145,19 +146,19 @@ const { size = 300, class: className = "", id, tilt = 0 } = Astro.props;
 
   @keyframes flapLeftSmooth {
     0% {
-      transform: rotateY(-36deg);  /* -1 (backwards) */
+      transform: rotateY(calc(-1 * var(--flap-angle, 36deg)));  /* -1 (backwards) */
     }
     100% {
-      transform: rotateY(36deg);   /* +1 (forwards) */
+      transform: rotateY(var(--flap-angle, 36deg));             /* +1 (forwards) */
     }
   }
 
   @keyframes flapRightSmooth {
     0% {
-      transform: rotateY(36deg);   /* -1 (backwards in mirrored perspective) */
+      transform: rotateY(var(--flap-angle, 36deg));             /* -1 (backwards in mirrored perspective) */
     }
     100% {
-      transform: rotateY(-36deg);  /* +1 (forwards in mirrored perspective) */
+      transform: rotateY(calc(-1 * var(--flap-angle, 36deg)));  /* +1 (forwards in mirrored perspective) */
     }
   }
 
