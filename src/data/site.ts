@@ -58,6 +58,7 @@ export const site = {
   contact: {
     email: "hello@example.com",
     phone: "+00 000 000 0000",
+    whatsappNumber: "910000000000", // International WhatsApp format without symbols
   },
 
   /** Crisis resources */

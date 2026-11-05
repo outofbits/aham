@@ -1,38 +1,55 @@
 /**
- * contact-form.spec.ts — comprehensive tests for consultation contact form.
+ * contact-form.spec.ts — comprehensive tests for 17-field consultation form
+ * and WhatsApp formatting flow.
  */
 import { test, expect } from "@playwright/test";
 
-test.describe("Contact Form Tests", () => {
+test.describe("Consultation Form Tests", () => {
   test("form renders required fields and accessibility landmarks", async ({ page }) => {
     await page.goto("/#contact");
 
     const form = page.locator("#consultation-form");
     await expect(form).toBeVisible();
 
+    // 1. Basic details
     const nameInput = page.locator("#name");
     await expect(nameInput).toBeVisible();
     await expect(nameInput).toHaveAttribute("required", "");
-    await expect(nameInput).toHaveAttribute("aria-required", "true");
+
+    const ageInput = page.locator("#age");
+    await expect(ageInput).toBeVisible();
+
+    const phoneInput = page.locator("#phone");
+    await expect(phoneInput).toBeVisible();
+    await expect(phoneInput).toHaveAttribute("required", "");
 
     const emailInput = page.locator("#email");
     await expect(emailInput).toBeVisible();
     await expect(emailInput).toHaveAttribute("type", "email");
-    await expect(emailInput).toHaveAttribute("required", "");
 
-    const messageInput = page.locator("#message");
-    await expect(messageInput).toBeVisible();
-    await expect(messageInput).toHaveAttribute("required", "");
+    const cityInput = page.locator("#city");
+    await expect(cityInput).toBeVisible();
+
+    // 2. Concern
+    const concernInput = page.locator("#concern");
+    await expect(concernInput).toBeVisible();
+    await expect(concernInput).toHaveAttribute("required", "");
+
+    // 3. Preferences
+    const typeSelect = page.locator("#counsellingType");
+    await expect(typeSelect).toBeVisible();
+
+    const modeSelect = page.locator("#mode");
+    await expect(modeSelect).toBeVisible();
+
+    // 4. Safety & Consent
+    const consentBox = page.locator("#consent");
+    await expect(consentBox).toBeVisible();
+    await expect(consentBox).toHaveAttribute("required", "");
 
     const submitBtn = form.locator("button[type='submit']");
     await expect(submitBtn).toBeVisible();
-
-    // Scheduling preferences
-    const formatSelect = page.locator("#preferred-format");
-    await expect(formatSelect).toBeVisible();
-
-    const timeSelect = page.locator("#preferred-time");
-    await expect(timeSelect).toBeVisible();
+    await expect(submitBtn).toContainText("Continue on WhatsApp");
   });
 
   test("honeypot anti-spam field is hidden from assistive tech", async ({ page }) => {
@@ -45,12 +62,16 @@ test.describe("Contact Form Tests", () => {
     await expect(honeypotInput).toHaveAttribute("tabindex", "-1");
   });
 
-  test("form has privacy notice warning against sensitive medical info", async ({ page }) => {
+  test("selecting self-harm thoughts shows immediate crisis support alert", async ({ page }) => {
     await page.goto("/#contact");
 
-    const privacyNote = page.locator(".privacy-note");
-    await expect(privacyNote).toBeVisible();
-    await expect(privacyNote).toContainText("Please do not include sensitive health");
+    const harmAlert = page.locator("#harm-crisis-alert");
+    await expect(harmAlert).toBeHidden();
+
+    // Select Yes
+    await page.locator('input[name="harmThoughts"][value="Yes"]').check();
+    await expect(harmAlert).toBeVisible();
+    await expect(harmAlert).toContainText("Tele-MANAS");
   });
 
   test("shows validation errors on empty submission", async ({ page }) => {
@@ -60,8 +81,40 @@ test.describe("Contact Form Tests", () => {
     await submitBtn.click();
 
     // Browser or JS field validation displays error
-    const nameInput = page.locator("#name");
-    const isInvalid = await nameInput.evaluate((el: HTMLInputElement) => !el.checkValidity());
-    expect(isInvalid).toBe(true);
+    const nameError = page.locator("#name-error");
+    await expect(nameError).toContainText("Please enter your name");
+  });
+
+  test("prepares formatted WhatsApp link on valid submission", async ({ page, context }) => {
+    await page.goto("/#contact");
+
+    // Fill valid data
+    await page.locator("#name").fill("Devi Krishna");
+    await page.locator("#age").fill("28");
+    await page.locator("#gender").selectOption("Female");
+    await page.locator("#phone").fill("+919876543210");
+    await page.locator("#city").fill("Palakkad");
+    await page.locator("#concern").fill("Feeling overwhelmed by workplace stress and anxiety.");
+    await page.locator("#counsellingType").selectOption("Individual");
+    await page.locator("#mode").selectOption("Online (Secure Video)");
+    await page.locator("#consent").check();
+
+    // Catch new tab or popup if triggered
+    const pagePromise = context.waitForEvent("page", { timeout: 3000 }).catch(() => null);
+
+    const submitBtn = page.locator("#consultation-form button[type='submit']");
+    await submitBtn.click();
+
+    // Verify status container reveals manual button with encoded text
+    const statusDiv = page.locator("#form-status");
+    await expect(statusDiv).toBeVisible();
+    await expect(statusDiv).toContainText("Ready to send via WhatsApp");
+
+    const waBtn = page.locator("#wa-manual-btn");
+    await expect(waBtn).toBeVisible();
+    const href = await waBtn.getAttribute("href");
+    expect(href).toContain("https://wa.me/");
+    expect(href).toContain(encodeURIComponent("Devi Krishna"));
+    expect(href).toContain(encodeURIComponent("Palakkad"));
   });
 });

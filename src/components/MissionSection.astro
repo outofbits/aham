@@ -1,0 +1,277 @@
+---
+/**
+ * MissionSection.astro — Mission, Key Metrics, and Core Values.
+ * Reflects the ethical, evidence-based sanctuary ethos of Sattva Mind & Wellness.
+ */
+---
+
+<section class="section mission-section" id="mission">
+  <div class="container">
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-tag">Our Mission</span>
+      <h2 class="section-title">Support grounded in compassion, ethics, and science</h2>
+      <p class="mission-statement">
+        At Sattva Mind &amp; Wellness, our mission is to provide accessible, ethical and evidence-based counselling and mental health support. We support individuals, couples and adolescents with compassion, professionalism and respect for every person's journey.
+      </p>
+    </div>
+
+    <!-- Key Metrics / Pillars Grid -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon-wrap" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3 class="metric-title">Online &amp; In-Person</h3>
+          <p class="metric-desc">Flexible, client-centred care delivered in our Palakkad clinic or via secure video anywhere.</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon-wrap icon-gold" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3 class="metric-title">Evidence-Based Counselling</h3>
+          <p class="metric-desc">Grounded in CBT, REBT &amp; Motivational Interviewing methodologies for measurable relief.</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon-wrap icon-sage" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3 class="metric-title">Care Across Ages</h3>
+          <p class="metric-desc">Individual counselling, couples communication, and gentle, supportive adolescent guidance.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Values -->
+    <div class="values-block">
+      <div class="values-header">
+        <h3 class="values-heading">Our Core Values</h3>
+        <p class="values-sub">The principles guiding every conversation, intervention, and clinical relationship.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-number" aria-hidden="true">01</div>
+          <h4 class="value-title">Compassion</h4>
+          <p class="value-body">
+            Every client is met with empathy, dignity and without judgment. You are welcomed exactly as you are.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-number" aria-hidden="true">02</div>
+          <h4 class="value-title">Evidence-Based Practice</h4>
+          <p class="value-body">
+            Our counselling methods are grounded in established clinical research, practical psychological science, and ongoing training.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-number" aria-hidden="true">03</div>
+          <h4 class="value-title">Client-Centred Care</h4>
+          <p class="value-body">
+            Support is tailored to each person's unique goals, lived experience, personal needs and comfortable pace.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mission-section {
+    padding-block: var(--space-6);
+    background-color: var(--color-surface);
+    position: relative;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 780px;
+    margin-inline: auto;
+    margin-bottom: var(--space-5);
+  }
+
+  .section-tag {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-2);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.02em;
+  }
+
+  .mission-statement {
+    font-size: 1.15rem;
+    color: var(--color-text);
+    line-height: 1.7;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg, 1.5rem);
+    padding: var(--space-4) var(--space-5);
+    box-shadow: var(--shadow-card);
+    font-weight: 500;
+  }
+
+  /* ── Key Metrics Grid ────────────────────────────────────── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .metric-card {
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .metric-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .icon-gold {
+    background-color: rgba(203, 147, 83, 0.15);
+    color: #cb9353;
+  }
+
+  .icon-sage {
+    background-color: rgba(44, 110, 73, 0.12);
+    color: #2c6e49;
+  }
+
+  .metric-title {
+    font-size: 1.15rem;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+  }
+
+  .metric-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── Core Values ─────────────────────────────────────────── */
+  .values-block {
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg, 1.5rem);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-card);
+  }
+
+  .values-header {
+    text-align: center;
+    max-width: 620px;
+    margin-inline: auto;
+    margin-bottom: var(--space-4);
+  }
+
+  .values-heading {
+    font-size: 1.65rem;
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+  }
+
+  .values-sub {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .value-card {
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .value-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    opacity: 0.85;
+    letter-spacing: -0.03em;
+  }
+
+  .value-title {
+    font-size: 1.15rem;
+    color: var(--color-text);
+  }
+
+  .value-body {
+    font-size: 0.925rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .metrics-grid,
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+    .mission-statement {
+      font-size: 1.05rem;
+      padding: var(--space-3) var(--space-4);
+    }
+  }
+</style>

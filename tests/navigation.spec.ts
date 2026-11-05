@@ -22,10 +22,10 @@ test("header navigation links exist on desktop", async ({ page, isMobile }) => {
   const nav = page.locator('nav[aria-label="Main"]');
   await expect(nav).toBeVisible();
   await expect(nav.getByRole("link", { name: "About" })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Services & Fees" })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Approach" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Mission" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Vision" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Consultation" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "FAQ" })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Contact" })).toBeVisible();
 });
 
 test("header menu items and CTA button text size match footer menu items text size", async ({

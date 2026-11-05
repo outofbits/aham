@@ -1,81 +1,204 @@
+/**
+ * contact-form.ts — Accessible consultation form controller with instant
+ * formatted WhatsApp redirection.
+ */
 import { isValidName, isValidEmail, isValidPhone, isValidMessage } from "../lib/validation";
 
-const form = document.querySelector<HTMLFormElement>("#consultation-form");
-const statusDiv = document.querySelector<HTMLDivElement>("#form-status");
+function initContactForm(): void {
+  const form = document.querySelector<HTMLFormElement>("#consultation-form");
+  const statusDiv = document.querySelector<HTMLDivElement>("#form-status");
+  const harmYesRadio = document.querySelector<HTMLInputElement>('input[name="harmThoughts"][value="Yes"]');
+  const harmNoRadio = document.querySelector<HTMLInputElement>('input[name="harmThoughts"][value="No"]');
+  const harmAlert = document.getElementById("harm-crisis-alert");
+  const ageInput = document.querySelector<HTMLInputElement>("#age");
+  const guardianGroup = document.getElementById("parent-guardian-group");
 
-if (form && statusDiv) {
-  form.addEventListener("submit", async (e) => {
+  if (!form) return;
+
+  // Toggle crisis notice if user selects "Yes" to thoughts of self-harm
+  function updateHarmAlert() {
+    if (harmAlert) {
+      if (harmYesRadio?.checked) {
+        harmAlert.style.display = "block";
+        harmAlert.setAttribute("aria-hidden", "false");
+      } else {
+        harmAlert.style.display = "none";
+        harmAlert.setAttribute("aria-hidden", "true");
+      }
+    }
+  }
+
+  harmYesRadio?.addEventListener("change", updateHarmAlert);
+  harmNoRadio?.addEventListener("change", updateHarmAlert);
+
+  // Toggle guardian emphasis if under 18
+  ageInput?.addEventListener("input", () => {
+    const ageVal = parseInt(ageInput.value, 10);
+    if (guardianGroup) {
+      if (!isNaN(ageVal) && ageVal < 18) {
+        guardianGroup.classList.add("highlight-guardian");
+      } else {
+        guardianGroup.classList.remove("highlight-guardian");
+      }
+    }
+  });
+
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    // Reset errors
     const errors: Record<string, string> = {};
-    const nameInput = form.elements.namedItem("name") as HTMLInputElement;
-    const emailInput = form.elements.namedItem("email") as HTMLInputElement;
-    const phoneInput = form.elements.namedItem("phone") as HTMLInputElement;
-    const messageInput = form.elements.namedItem("message") as HTMLTextAreaElement;
-    const honeyInput = form.elements.namedItem("_gotcha") as HTMLInputElement;
 
-    // Check honeypot
-    if (honeyInput && honeyInput.value !== "") {
-      // Quietly succeed without sending
-      statusDiv.className = "form-status success";
-      statusDiv.textContent = "Thank you! Your request has been received.";
+    // Helper to get element value safely
+    const getVal = (name: string): string => {
+      const el = form.elements.namedItem(name);
+      if (!el) return "";
+      if (el instanceof RadioNodeList) return el.value;
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
+        return el.value.trim();
+      }
+      return "";
+    };
+
+    // Honeypot check
+    const honey = getVal("_gotcha");
+    if (honey !== "") {
+      if (statusDiv) {
+        statusDiv.className = "form-status success";
+        statusDiv.textContent = "Thank you! Your inquiry has been processed.";
+      }
       form.reset();
-      statusDiv.focus();
       return;
     }
 
-    if (!isValidName(nameInput.value)) {
+    const name = getVal("name");
+    const age = getVal("age");
+    const gender = getVal("gender");
+    const phone = getVal("phone");
+    const email = getVal("email");
+    const city = getVal("city");
+
+    const concern = getVal("concern");
+    const duration = getVal("duration");
+    const dailyImpact = getVal("dailyImpact");
+    const priorTherapy = getVal("priorTherapy");
+
+    const counsellingType = getVal("counsellingType");
+    const mode = getVal("mode");
+    const preferredSchedule = getVal("preferredSchedule");
+    const preferredLanguage = getVal("preferredLanguage");
+
+    const harmThoughts = getVal("harmThoughts");
+    const parentGuardian = getVal("parentGuardian");
+    const consentInput = form.querySelector<HTMLInputElement>("#consent");
+    const consentChecked = consentInput?.checked ?? false;
+
+    // Validation
+    if (!isValidName(name)) {
       errors["name"] = "Please enter your name.";
     }
-    if (!isValidEmail(emailInput.value)) {
-      errors["email"] = "Please enter a valid email address.";
+    if (!phone || !isValidPhone(phone)) {
+      errors["phone"] = "Please enter a valid phone number / WhatsApp.";
     }
-    if (phoneInput.value && !isValidPhone(phoneInput.value)) {
-      errors["phone"] = "Please enter a valid phone number or leave blank.";
+    if (email && !isValidEmail(email)) {
+      errors["email"] = "Please enter a valid email address or leave it blank.";
     }
-    if (!isValidMessage(messageInput.value)) {
-      errors["message"] = "Please provide a brief message.";
+    if (!city) {
+      errors["city"] = "Please enter your city / location.";
+    }
+    if (!isValidMessage(concern)) {
+      errors["concern"] = "Please share a brief note about what brings you to counselling.";
+    }
+    if (!consentChecked) {
+      errors["consent"] = "Please confirm consent regarding confidentiality to proceed.";
     }
 
     // Display inline field errors
-    ["name", "email", "phone", "message"].forEach((field) => {
-      const errSpan = document.getElementById(`${field}-error`);
-      if (errSpan) {
-        errSpan.textContent = errors[field] || "";
+    ["name", "phone", "email", "city", "concern", "consent"].forEach((fId) => {
+      const errEl = document.getElementById(`${fId}-error`);
+      if (errEl) {
+        errEl.textContent = errors[fId] || "";
       }
     });
 
     if (Object.keys(errors).length > 0) {
-      // Focus first error field
-      const firstErrorField = Object.keys(errors)[0];
-      const el = form.elements.namedItem(firstErrorField) as HTMLElement;
-      if (el) el.focus();
+      const firstKey = Object.keys(errors)[0];
+      const target = form.elements.namedItem(firstKey) as HTMLElement | null;
+      if (target) {
+        target.focus();
+      } else {
+        const consentEl = document.getElementById("consent");
+        consentEl?.focus();
+      }
       return;
     }
 
-    // Submit via fetch
-    try {
-      const formData = new FormData(form);
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
-      });
+    // Compose formatted WhatsApp Markdown message
+    const lines = [
+      "*New Counselling Inquiry — Sattva Mind & Wellness*",
+      "────────────────────────────",
+      "",
+      "👤 *1. Basic Details*",
+      `• *Name:* ${name}`,
+      age ? `• *Age:* ${age}` : null,
+      `• *Gender:* ${gender || "Not specified"}`,
+      `• *Phone / WhatsApp:* ${phone}`,
+      email ? `• *Email:* ${email}` : "• *Email:* Not provided",
+      `• *City / Location:* ${city}`,
+      "",
+      "💭 *2. Concern*",
+      `• *What brings you in:*`,
+      `  "${concern}"`,
+      `• *How long:* ${duration || "Not specified"}`,
+      `• *Daily Life Impact:* ${dailyImpact || "Not specified"}`,
+      `• *Previous Therapy:* ${priorTherapy || "Not specified"}`,
+      "",
+      "🗓️ *3. Session Preferences*",
+      `• *Type:* ${counsellingType || "Not specified"}`,
+      `• *Mode:* ${mode || "Not specified"}`,
+      preferredSchedule ? `• *Preferred Days/Time:* ${preferredSchedule}` : null,
+      `• *Preferred Language:* ${preferredLanguage || "Not specified"}`,
+      "",
+      "🛡️ *4. Safety & Consent*",
+      `• *Thoughts of Self-Harm / Harm:* ${harmThoughts || "No"}`,
+      parentGuardian ? `• *Parent/Guardian Details:* ${parentGuardian}` : null,
+      "• *Confidentiality Consent:* Confirmed",
+      "────────────────────────────",
+    ].filter((line): line is string => line !== null);
 
-      if (response.ok) {
-        statusDiv.className = "form-status success";
-        statusDiv.textContent = "Thank you! Your message has been sent. Sakthi Sundaram will get back to you within 1-2 business days.";
-        form.reset();
-      } else {
-        statusDiv.className = "form-status error";
-        statusDiv.textContent = "Oops! There was a problem submitting your request. Please try emailing directly.";
-      }
-    } catch {
-      statusDiv.className = "form-status error";
-      statusDiv.textContent = "Network error. Please try again or reach out via email directly.";
+    const fullMessage = lines.join("\n");
+    const whatsappNumber = form.dataset.whatsapp || "910000000000";
+    const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
+    const waUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(fullMessage)}`;
+
+    // Show rich success message with direct click fallback
+    if (statusDiv) {
+      statusDiv.className = "form-status success";
+      statusDiv.innerHTML = `
+        <div class="wa-redirect-card">
+          <div class="wa-card-icon" aria-hidden="true">💬</div>
+          <h3>Ready to send via WhatsApp!</h3>
+          <p>Your details have been neatly formatted. Click the button below if WhatsApp does not open automatically:</p>
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-direct" id="wa-manual-btn">
+            <span>Continue to WhatsApp</span> →
+          </a>
+        </div>
+      `;
+      statusDiv.focus();
     }
 
-    statusDiv.focus();
+    // Trigger WhatsApp redirect / new tab
+    try {
+      window.open(waUrl, "_blank");
+    } catch (err) {
+      // Fallback handled by manual button
+    }
   });
 }
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initContactForm);
+} else {
+  initContactForm();
+}
+
+document.addEventListener("astro:page-load", initContactForm);

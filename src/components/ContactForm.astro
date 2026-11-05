@@ -1,23 +1,31 @@
 ---
 /**
- * ContactForm.astro — accessible contact form with progressive enhancement.
- * Works natively without JS (standard POST) and can be enhanced with client script.
+ * ContactForm.astro — Comprehensive 17-field Counselling Consultation Intake.
+ * Automatically formats all entered information and redirects to WhatsApp.
  */
+import { site } from "../data/site";
 ---
 
-<div class="contact-card">
+<div class="consultation-form-card">
   <div class="form-intro">
+    <div class="whatsapp-badge">
+      <span class="wa-dot" aria-hidden="true"></span>
+      <span>Instant WhatsApp Scheduling</span>
+    </div>
+    <h3 class="form-heading">Consultation Intake</h3>
+    <p class="form-desc">
+      Fill out the fields below to help us understand your needs. Submitting prepares a structured message sent directly to <strong>{site.practitioner.name}</strong> on WhatsApp.
+    </p>
     <p class="privacy-note">
       <span class="lock-icon" aria-hidden="true">🔒</span>
-      <em>Please do not include sensitive health or personal medical details in this initial form.</em>
+      <span>Your responses are confidential and handled directly by the practitioner.</span>
     </p>
   </div>
 
   <form
     id="consultation-form"
-    action="https://formspree.io/f/placeholder"
-    method="POST"
-    class="contact-form"
+    class="consultation-form"
+    data-whatsapp={site.contact.whatsappNumber || "910000000000"}
     novalidate
   >
     <!-- Spam Honeypot -->
@@ -26,246 +34,649 @@
       <input type="text" id="honeypot" name="_gotcha" tabindex="-1" autocomplete="off" />
     </div>
 
-    <!-- Name -->
-    <div class="form-group">
-      <label for="name">Your Name <span class="required" aria-hidden="true">*</span></label>
-      <input
-        type="text"
-        id="name"
-        name="name"
-        required
-        aria-required="true"
-        aria-describedby="name-error"
-        placeholder="e.g. Jane Doe"
-      />
-      <span class="field-error" id="name-error" aria-live="polite"></span>
-    </div>
+    <!-- ── 1. Basic Details ────────────────────────────────────── -->
+    <fieldset class="form-fieldset">
+      <legend class="fieldset-legend">1. Basic Details</legend>
 
-    <!-- Email -->
-    <div class="form-group">
-      <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
-      <input
-        type="email"
-        id="email"
-        name="email"
-        required
-        aria-required="true"
-        aria-describedby="email-error"
-        placeholder="you@example.com"
-      />
-      <span class="field-error" id="email-error" aria-live="polite"></span>
-    </div>
+      <div class="field-grid grid-2">
+        <!-- 1. Name -->
+        <div class="form-group">
+          <label for="name">1. Full Name <span class="required" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            aria-required="true"
+            aria-describedby="name-error"
+            placeholder="e.g. Ananya Sharma"
+          />
+          <span class="field-error" id="name-error" aria-live="polite"></span>
+        </div>
 
-    <!-- Phone -->
-    <div class="form-group">
-      <label for="phone">Phone Number (optional)</label>
-      <input
-        type="tel"
-        id="phone"
-        name="phone"
-        aria-describedby="phone-error"
-        placeholder="+00 000 000 0000"
-      />
-      <span class="field-error" id="phone-error" aria-live="polite"></span>
-    </div>
+        <!-- 2. Age -->
+        <div class="form-group">
+          <label for="age">2. Age</label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            min="5"
+            max="120"
+            placeholder="e.g. 26"
+          />
+        </div>
+      </div>
 
-    <!-- Preferred Contact Method -->
-    <fieldset class="form-group">
-      <legend>Preferred Contact Method</legend>
-      <div class="radio-options">
-        <label class="radio-label">
-          <input type="radio" name="preferred_contact" value="email" checked />
-          <span>Email</span>
-        </label>
-        <label class="radio-label">
-          <input type="radio" name="preferred_contact" value="phone" />
-          <span>Phone</span>
-        </label>
+      <div class="field-grid grid-2">
+        <!-- 3. Gender -->
+        <div class="form-group">
+          <label for="gender">3. Gender</label>
+          <select id="gender" name="gender">
+            <option value="Prefer not to say">Prefer not to say</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Non-binary">Non-binary</option>
+          </select>
+        </div>
+
+        <!-- 4. Phone number / WhatsApp -->
+        <div class="form-group">
+          <label for="phone">4. Phone / WhatsApp <span class="required" aria-hidden="true">*</span></label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            required
+            aria-required="true"
+            aria-describedby="phone-error"
+            placeholder="+91 98765 43210"
+          />
+          <span class="field-error" id="phone-error" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="field-grid grid-2">
+        <!-- 5. Email (Optional) -->
+        <div class="form-group">
+          <label for="email">5. Email (optional)</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            aria-describedby="email-error"
+            placeholder="you@example.com"
+          />
+          <span class="field-error" id="email-error" aria-live="polite"></span>
+        </div>
+
+        <!-- 6. City / Location -->
+        <div class="form-group">
+          <label for="city">6. City / Location <span class="required" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            required
+            aria-required="true"
+            aria-describedby="city-error"
+            placeholder="e.g. Palakkad, Kochi, Bangalore"
+          />
+          <span class="field-error" id="city-error" aria-live="polite"></span>
+        </div>
       </div>
     </fieldset>
 
-    <!-- Preferred Format & Time -->
-    <div class="form-row-split">
-      <div class="form-group flex-1">
-        <label for="preferred-format">Preferred Format</label>
-        <select id="preferred-format" name="preferred_format" class="form-select">
-          <option value="telehealth" selected>Secure Telehealth</option>
-          <option value="in-person">In-Person Office</option>
-          <option value="either">Either is fine</option>
-        </select>
+    <!-- ── 2. Your Concern ────────────────────────────────────── -->
+    <fieldset class="form-fieldset">
+      <legend class="fieldset-legend">2. Your Concern</legend>
+
+      <!-- 7. What brings you to counselling -->
+      <div class="form-group">
+        <label for="concern">
+          7. What brings you to counselling? <span class="required" aria-hidden="true">*</span>
+          <span class="label-hint">(brief, 2–3 lines)</span>
+        </label>
+        <textarea
+          id="concern"
+          name="concern"
+          rows="3"
+          required
+          aria-required="true"
+          aria-describedby="concern-error"
+          placeholder="Feel free to share what has been on your mind or what you'd like support with..."
+        ></textarea>
+        <span class="field-error" id="concern-error" aria-live="polite"></span>
       </div>
 
-      <div class="form-group flex-1">
-        <label for="preferred-time">Best Time for Initial Call</label>
-        <select id="preferred-time" name="preferred_time" class="form-select">
-          <option value="mornings" selected>Mornings (10am–1pm)</option>
-          <option value="afternoons">Afternoons (1pm–4pm)</option>
-          <option value="late-afternoons">Late Afternoons (4pm–6pm)</option>
-        </select>
+      <div class="field-grid grid-2">
+        <!-- 8. How long has this been going on -->
+        <div class="form-group">
+          <label for="duration">8. How long has this been going on?</label>
+          <select id="duration" name="duration">
+            <option value="Less than 1 month">Less than 1 month</option>
+            <option value="1-6 months" selected>1–6 months</option>
+            <option value="6-12 months">6–12 months</option>
+            <option value="More than 1 year">More than 1 year</option>
+          </select>
+        </div>
+
+        <!-- 9. Daily Life Impact -->
+        <div class="form-group">
+          <label for="dailyImpact">9. Daily Life Impact</label>
+          <select id="dailyImpact" name="dailyImpact">
+            <option value="Not at all">Not at all</option>
+            <option value="Mildly">Mildly</option>
+            <option value="Moderately" selected>Moderately</option>
+            <option value="Severely">Severely</option>
+          </select>
+        </div>
       </div>
+
+      <!-- 10. Prior Counselling -->
+      <div class="form-group">
+        <label class="block-label">10. Have you had counselling or therapy before?</label>
+        <div class="radio-pill-group" role="radiogroup" aria-label="Prior therapy experience">
+          <label class="radio-pill">
+            <input type="radio" name="priorTherapy" value="No" checked />
+            <span>No, this is my first time</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="priorTherapy" value="Yes" />
+            <span>Yes, I have attended before</span>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ── 3. Session Preferences ─────────────────────────────── -->
+    <fieldset class="form-fieldset">
+      <legend class="fieldset-legend">3. Session Preferences</legend>
+
+      <div class="field-grid grid-2">
+        <!-- 11. Type of Counselling -->
+        <div class="form-group">
+          <label for="counsellingType">11. Type of Counselling</label>
+          <select id="counsellingType" name="counsellingType">
+            <option value="Individual" selected>Individual</option>
+            <option value="Adolescent">Adolescent / Teen</option>
+            <option value="Couple or Family">Couple or Family</option>
+            <option value="Group">Group</option>
+            <option value="Not sure">Not sure yet</option>
+          </select>
+        </div>
+
+        <!-- 12. Mode -->
+        <div class="form-group">
+          <label for="mode">12. Mode</label>
+          <select id="mode" name="mode">
+            <option value="Online" selected>Online (Secure Video)</option>
+            <option value="Offline (in clinic)">Offline (In Clinic — Palakkad)</option>
+            <option value="No preference">No preference</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-grid grid-2">
+        <!-- 13. Preferred Days and Time -->
+        <div class="form-group">
+          <label for="preferredSchedule">13. Preferred Days &amp; Time</label>
+          <input
+            type="text"
+            id="preferredSchedule"
+            name="preferredSchedule"
+            placeholder="e.g. Weekday evenings, Sat morning"
+          />
+        </div>
+
+        <!-- 14. Preferred Language -->
+        <div class="form-group">
+          <label for="preferredLanguage">14. Preferred Language</label>
+          <select id="preferredLanguage" name="preferredLanguage">
+            <option value="English" selected>English</option>
+            <option value="Malayalam">Malayalam</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ── 4. Safety and Consent ──────────────────────────────── -->
+    <fieldset class="form-fieldset">
+      <legend class="fieldset-legend">4. Safety and Consent</legend>
+
+      <!-- 15. Harm Thoughts Safety Check -->
+      <div class="form-group">
+        <label class="block-label">
+          15. Are you currently having thoughts of harming yourself or others?
+        </label>
+        <div class="radio-pill-group" role="radiogroup" aria-label="Self-harm or harm thoughts safety screening">
+          <label class="radio-pill">
+            <input type="radio" name="harmThoughts" value="No" checked />
+            <span>No</span>
+          </label>
+          <label class="radio-pill pill-alert">
+            <input type="radio" name="harmThoughts" value="Yes" />
+            <span>Yes</span>
+          </label>
+        </div>
+
+        <!-- Crisis Notice Callout if Yes is selected -->
+        <div id="harm-crisis-alert" class="crisis-screening-box" style="display: none;" aria-live="assertive">
+          <strong>⚠️ Immediate Crisis Support</strong>
+          <p>
+            If you are in acute distress or having active thoughts of self-harm, please connect with 24/7 emergency helplines right away:
+          </p>
+          <ul>
+            <li><strong>Tele-MANAS (Govt. of India):</strong> <code>14416</code> or <code>1800-891-4416</code> (Toll-Free, 24/7)</li>
+            <li><strong>KIRAN Mental Health Helpline:</strong> <code>1800-599-0019</code></li>
+            <li><strong>Emergency Services:</strong> <code>112</code></li>
+          </ul>
+          <p class="crisis-footnote">
+            Our practice operates by pre-scheduled appointments and cannot provide instant crisis triage.
+          </p>
+        </div>
+      </div>
+
+      <!-- 16. Under 18: Parent / Guardian Details -->
+      <div class="form-group" id="parent-guardian-group">
+        <label for="parentGuardian">
+          16. If under 18: Parent/Guardian name and contact
+          <span class="label-hint">(optional unless client is a minor)</span>
+        </label>
+        <input
+          type="text"
+          id="parentGuardian"
+          name="parentGuardian"
+          placeholder="e.g. Parent Name & Phone Number"
+        />
+      </div>
+
+      <!-- 17. Confidentiality & Purpose Consent Checkbox -->
+      <div class="form-group consent-group">
+        <label class="checkbox-label" for="consent">
+          <input
+            type="checkbox"
+            id="consent"
+            name="consent"
+            required
+            aria-required="true"
+            aria-describedby="consent-error"
+          />
+          <span class="checkbox-custom" aria-hidden="true"></span>
+          <span class="checkbox-text">
+            17. I agree that my information will be kept confidential and used only for counselling purposes. <span class="required" aria-hidden="true">*</span>
+          </span>
+        </label>
+        <span class="field-error" id="consent-error" aria-live="polite"></span>
+      </div>
+    </fieldset>
+
+    <!-- Submission CTA -->
+    <div class="form-submit-row">
+      <button type="submit" class="btn btn-whatsapp-submit" id="submit-btn">
+        <span class="btn-wa-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.697c.974.534 1.83.822 2.806.822 3.18 0 5.767-2.587 5.768-5.766.001-3.181-2.586-5.766-5.768-5.766m0 10.378c-.896 0-1.748-.258-2.482-.741l-.178-.117-1.57.412.42-1.53-.122-.195c-.529-.844-.809-1.764-.808-2.71 0-2.536 2.064-4.6 4.602-4.6 2.537 0 4.601 2.064 4.601 4.6 0 2.536-2.064 4.6-4.601 4.6m2.684-3.447c-.147-.074-.871-.43-1.006-.479-.136-.05-.235-.074-.334.074-.099.148-.382.479-.469.578-.086.099-.173.111-.32.037-.148-.074-.624-.23-1.188-.733-.439-.392-.736-.876-.822-1.024-.087-.148-.009-.228.065-.301.067-.066.148-.173.222-.259.074-.087.099-.148.148-.247.05-.099.025-.185-.012-.259-.037-.074-.334-.804-.457-1.101-.121-.289-.243-.25-.334-.255-.086-.004-.185-.005-.284-.005-.099 0-.259.037-.395.185-.136.148-.518.506-.518 1.234 0 .728.531 1.431.605 1.53.074.099 1.045 1.595 2.532 2.238.354.153.63.244.846.312.355.113.678.097.933.059.285-.043.871-.356.994-.701.123-.345.123-.641.086-.703-.036-.062-.135-.099-.283-.173"/>
+          </svg>
+        </span>
+        <span>Continue on WhatsApp</span>
+      </button>
     </div>
 
-    <!-- Message -->
-    <div class="form-group">
-      <label for="message">How can I help you? <span class="required" aria-hidden="true">*</span></label>
-      <textarea
-        id="message"
-        name="message"
-        rows="4"
-        required
-        aria-required="true"
-        aria-describedby="message-error"
-        placeholder="A brief overview of what brings you to therapy..."
-      ></textarea>
-      <span class="field-error" id="message-error" aria-live="polite"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary submit-btn">
-      Send Consultation Request
-    </button>
-
-    <div id="form-status" class="form-status" aria-live="assertive" tabindex="-1"></div>
+    <!-- Live Status / Result Container -->
+    <div id="form-status" class="form-status" aria-live="polite" tabindex="-1"></div>
   </form>
 </div>
 
 <script src="../scripts/contact-form.ts"></script>
 
 <style>
-  .contact-card {
+  .consultation-form-card {
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: var(--space-4);
-    box-shadow: var(--shadow);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg, 1.75rem);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-card, 0 12px 36px -10px rgba(29, 45, 36, 0.08));
   }
 
-  .privacy-note {
-    background-color: var(--color-bg);
-    border-left: 3px solid var(--color-accent);
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius);
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
+  .form-intro {
     margin-bottom: var(--space-4);
   }
 
-  .honey-field {
-    display: none !important;
+  .whatsapp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(18, 140, 126, 0.12);
+    color: #0b5e54;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-2);
+    border: 1px solid rgba(18, 140, 126, 0.35);
   }
 
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    margin-bottom: var(--space-3);
-    border: none;
-    padding: 0;
+  .wa-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #128c7e;
   }
 
-  label, legend {
-    font-weight: 600;
+  .form-heading {
+    font-size: 1.6rem;
+    margin-bottom: var(--space-1);
+    color: var(--color-text);
+  }
+
+  .form-desc {
     font-size: 0.95rem;
-    color: var(--color-text);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: var(--space-2);
   }
 
-  .required {
-    color: #b3261e;
+  .privacy-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
-  input[type="text"],
-  input[type="email"],
-  input[type="tel"],
-  select,
-  textarea {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-border);
+  /* ── Fieldsets ────────────────────────────────────────────── */
+  .form-fieldset {
+    border: 1.5px solid var(--color-border);
     border-radius: var(--radius);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    color: var(--color-text);
-    background-color: var(--color-surface);
-  }
-
-  .form-row-split {
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    background-color: var(--color-bg);
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
   }
 
-  @media (min-width: 600px) {
-    .form-row-split {
-      flex-direction: row;
-      gap: var(--space-3);
-    }
-    .flex-1 {
-      flex: 1;
-    }
-  }
-    background-color: var(--color-surface);
+  .fieldset-legend {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    padding-inline: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
-  input:focus-visible,
-  textarea:focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 1px;
-    border-color: transparent;
+  .field-grid {
+    display: grid;
+    gap: var(--space-3);
   }
 
-  .radio-options {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-group {
     display: flex;
-    gap: var(--space-4);
-    margin-top: var(--space-1);
+    flex-direction: column;
+    gap: 0.35rem;
   }
 
-  .radio-label {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
+  label, .block-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .label-hint {
     font-weight: normal;
-    cursor: pointer;
-    min-height: 2.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
   }
 
-  .field-error {
-    color: #b3261e;
-    font-size: 0.85rem;
-    min-height: 1.2em;
+  .required {
+    color: #dc2626;
   }
 
-  .submit-btn {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
     width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(44, 110, 73, 0.15);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  /* ── Radio Pill Groups ────────────────────────────────────── */
+  .radio-pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .radio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .radio-pill:has(input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .radio-pill.pill-alert:has(input:checked) {
+    border-color: #dc2626;
+    background-color: rgba(220, 38, 38, 0.08);
+    color: #dc2626;
+  }
+
+  .radio-pill input {
+    margin: 0;
+  }
+
+  /* ── Checkbox ─────────────────────────────────────────────── */
+  .consent-group {
     margin-top: var(--space-2);
   }
 
+  .checkbox-label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.15rem;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .checkbox-text {
+    font-size: 0.875rem;
+    color: var(--color-text);
+    line-height: 1.5;
+  }
+
+  /* ── Crisis Screening Alert ──────────────────────────────── */
+  .crisis-screening-box {
+    margin-top: var(--space-2);
+    padding: var(--space-3);
+    background-color: rgba(220, 38, 38, 0.08);
+    border-left: 4px solid #dc2626;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.875rem;
+    color: var(--color-text);
+  }
+
+  .crisis-screening-box p {
+    margin-top: 0.25rem;
+    line-height: 1.5;
+  }
+
+  .crisis-screening-box ul {
+    margin-top: 0.35rem;
+    padding-left: var(--space-4);
+    line-height: 1.6;
+  }
+
+  .crisis-footnote {
+    font-size: 0.8rem;
+    color: #dc2626;
+    font-style: italic;
+    margin-top: 0.35rem;
+  }
+
+  /* ── Honeypot ─────────────────────────────────────────────── */
+  .honey-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .field-error {
+    font-size: 0.8rem;
+    color: #dc2626;
+    font-weight: 600;
+    min-height: 1rem;
+  }
+
+  /* ── Submission ───────────────────────────────────────────── */
+  .form-submit-row {
+    margin-top: var(--space-4);
+  }
+
+  .btn-whatsapp-submit {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.95rem 1.75rem;
+    background-color: #075e54;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 14px rgba(7, 94, 84, 0.3);
+  }
+
+  .btn-whatsapp-submit:hover {
+    background-color: #05463e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(7, 94, 84, 0.4);
+  }
+
+  .btn-wa-icon {
+    display: flex;
+    align-items: center;
+  }
+
+  /* ── Status State ─────────────────────────────────────────── */
   .form-status {
-    margin-top: var(--space-3);
-    padding: var(--space-2) var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  :global(.wa-redirect-card) {
+    background-color: rgba(18, 140, 126, 0.12);
+    border: 2px solid #128c7e;
     border-radius: var(--radius);
-    display: none;
-    font-weight: 500;
+    padding: var(--space-4);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
   }
 
-  .form-status.success {
-    display: block;
-    background-color: #e8f5e9;
-    color: #2e7d32;
-    border: 1px solid #c8e6c9;
+  :global(.wa-card-icon) {
+    font-size: 2rem;
   }
 
-  .form-status.error {
-    display: block;
-    background-color: #ffebee;
-    color: #c62828;
-    border: 1px solid #ffcdd2;
+  :global(.wa-redirect-card h3) {
+    font-size: 1.25rem;
+    color: #0b5e54;
   }
 
-  @media (min-width: 640px) {
-    .contact-card {
-      padding: var(--space-5);
+  :global(.wa-redirect-card p) {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    line-height: 1.5;
+  }
+
+  :global(.btn-whatsapp-direct) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.6rem;
+    background-color: #075e54;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radius-full);
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 14px rgba(7, 94, 84, 0.3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  :global(.btn-whatsapp-direct:hover) {
+    background-color: #05463e;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 640px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
     }
-    .submit-btn {
-      width: auto;
+    .consultation-form-card {
+      padding: var(--space-4) var(--space-3);
+    }
+    .form-fieldset {
+      padding: var(--space-3);
     }
   }
 </style>

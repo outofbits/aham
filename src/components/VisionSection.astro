@@ -1,0 +1,189 @@
+---
+/**
+ * VisionSection.astro — Vision and 3 Sequential Growth Steps.
+ * Emphasizes long-term community wellness, destigmatization, and sustainable resilience.
+ */
+---
+
+<section class="section vision-section" id="vision">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Vision</span>
+      <h2 class="section-title">A future where mental well-being is within everyone's reach</h2>
+      <p class="vision-subtitle">
+        To build a community where mental health care is valued, stigma-free and within reach of every individual and family.
+      </p>
+    </div>
+
+    <!-- 3 Sequential Growth Steps -->
+    <div class="growth-steps-container">
+      <div class="steps-progress-line" aria-hidden="true"></div>
+
+      <div class="growth-steps-grid">
+        <!-- Step 1 -->
+        <div class="growth-step-card">
+          <div class="step-badge-wrap">
+            <span class="step-badge">Step 01</span>
+          </div>
+          <div class="step-card-content">
+            <h3 class="step-title">Holistic Care</h3>
+            <p class="step-desc">
+              Integrating psychological, emotional and lifestyle perspectives to support overall well-being rather than isolated symptoms.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="growth-step-card">
+          <div class="step-badge-wrap">
+            <span class="step-badge step-badge-gold">Step 02</span>
+          </div>
+          <div class="step-card-content">
+            <h3 class="step-title">Wider Access</h3>
+            <p class="step-desc">
+              Expanding reach through online services, outreach programmes and community education to break barriers of distance and silence.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="growth-step-card">
+          <div class="step-badge-wrap">
+            <span class="step-badge step-badge-sage">Step 03</span>
+          </div>
+          <div class="step-card-content">
+            <h3 class="step-title">Lasting Resilience</h3>
+            <p class="step-desc">
+              Equipping clients with practical, lifelong skills and self-compassion for long-term growth and enduring emotional strength.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vision-section {
+    padding-block: var(--space-6);
+    background-color: var(--color-bg);
+    position: relative;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 780px;
+    margin-inline: auto;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-tag {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-2);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.02em;
+  }
+
+  .vision-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    line-height: 1.6;
+    font-weight: 500;
+    max-width: 660px;
+    margin-inline: auto;
+  }
+
+  /* ── Growth Steps ────────────────────────────────────────── */
+  .growth-steps-container {
+    position: relative;
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+
+  .growth-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    position: relative;
+    z-index: 2;
+  }
+
+  .growth-step-card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg, 1.5rem);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .growth-step-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+  }
+
+  .step-badge-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.9rem;
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 800;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.04em;
+    border: 1px solid var(--color-accent);
+  }
+
+  .step-badge-gold {
+    background-color: rgba(203, 147, 83, 0.18);
+    color: #7c4f1c;
+    border-color: #cb9353;
+  }
+
+  .step-badge-sage {
+    background-color: rgba(44, 110, 73, 0.12);
+    color: #2c6e49;
+    border-color: #2c6e49;
+  }
+
+  .step-title {
+    font-size: 1.35rem;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .step-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 768px) {
+    .growth-steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
