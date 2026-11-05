@@ -106,6 +106,7 @@ const navLinks = [
 
 <script src="../scripts/mobile-menu.ts"></script>
 <script src="../scripts/theme-toggle.ts"></script>
+<script src="../scripts/header-scroll.ts"></script>
 
 <style>
   .header-outer {
@@ -489,6 +490,42 @@ const navLinks = [
     .nav-menu {
       display: flex;
       align-items: center;
+    }
+  }
+
+  /* ── Dynamic Island Effect for Desktop (> 1120px) ────────── */
+  @media (min-width: 1121px) {
+    .header-container {
+      /* Expansive relaxed width initially (> 1120px) */
+      max-width: 78rem;
+      transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Contracted Dynamic Island state when scrolled past the hero section */
+    .header-outer.header-compact .header-container {
+      max-width: 70rem;
+    }
+
+    .navbar-pill {
+      transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .header-outer.header-compact .navbar-pill {
+      box-shadow:
+        0 14px 34px -6px rgba(29, 45, 36, 0.12),
+        0 4px 12px rgba(29, 45, 36, 0.05);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header-container,
+    .navbar-pill {
+      transition: none !important;
     }
   }
 </style>

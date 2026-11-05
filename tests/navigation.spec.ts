@@ -58,6 +58,44 @@ test("header menu items and CTA button text size match footer menu items text si
   expect(scrolledCtaSize).toBe(footerSize);
 });
 
+test("desktop header behaves like dynamic island contracting from >1120px to 1120px on scroll", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!!isMobile, "Desktop-only test");
+  // Set wide desktop viewport > 1120px
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const headerContainer = page.locator(".header-container");
+  const headerOuter = page.locator(".header-outer");
+
+  // Initial state: expansive width > 1120px (78rem = 1248px)
+  await expect(headerOuter).not.toHaveClass(/header-compact/);
+  const initialMaxWidth = await headerContainer.evaluate((el) => window.getComputedStyle(el).maxWidth);
+  const initialWidth = await headerContainer.evaluate((el) => el.getBoundingClientRect().width);
+  expect(parseFloat(initialMaxWidth)).toBeGreaterThan(1120);
+  expect(initialWidth).toBeGreaterThan(1120);
+
+  // Scroll past hero section (> 800px)
+  await page.evaluate(() => window.scrollTo(0, 1000));
+  await page.waitForTimeout(200);
+
+  // Scrolled state: contracted Dynamic Island (70rem = 1120px)
+  await expect(headerOuter).toHaveClass(/header-compact/);
+  const contractedMaxWidth = await headerContainer.evaluate((el) => window.getComputedStyle(el).maxWidth);
+  const contractedWidth = await headerContainer.evaluate((el) => el.getBoundingClientRect().width);
+  expect(parseFloat(contractedMaxWidth)).toBeCloseTo(1120, 0);
+  expect(contractedWidth).toBeLessThanOrEqual(1120);
+
+  // Scroll back to top: returns to expansive width
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(200);
+  await expect(headerOuter).not.toHaveClass(/header-compact/);
+  const restoredMaxWidth = await headerContainer.evaluate((el) => window.getComputedStyle(el).maxWidth);
+  expect(parseFloat(restoredMaxWidth)).toBeGreaterThan(1120);
+});
+
 test("mobile menu toggle opens navigation", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Mobile-only test");
   await page.goto("/");
