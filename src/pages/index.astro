@@ -319,7 +319,7 @@ const jsonLd = {
     position: relative;
     padding: var(--space-3) var(--space-4);
     background-color: var(--color-surface);
-    border-left: 3.5px solid #cb9353;
+    border-left: 3.5px solid #FFCB56;
     border-radius: 0 var(--radius) var(--radius) 0;
     box-shadow: var(--shadow-sm);
     display: flex;
@@ -335,8 +335,8 @@ const jsonLd = {
     font-family: Georgia, serif;
     font-size: 3.25rem;
     line-height: 1;
-    color: #cb9353;
-    opacity: 0.22;
+    color: #FFCB56;
+    opacity: 0.32;
     pointer-events: none;
     user-select: none;
   }
@@ -359,7 +359,7 @@ const jsonLd = {
     font-size: 0.95rem;
     font-weight: 600;
     font-style: normal;
-    color: var(--color-accent);
+    color: var(--color-blue, #3368A0);
     letter-spacing: 0.02em;
   }
 
@@ -511,7 +511,7 @@ const jsonLd = {
   .therapist-badge-title {
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--color-accent);
+    color: var(--color-blue, #3368A0);
   }
 
   /* ── Right-Side Minimal Design ──────────────────────────── */
@@ -537,7 +537,7 @@ const jsonLd = {
     position: relative;
     padding: var(--space-3) var(--space-4);
     background-color: var(--color-bg);
-    border-left: 3.5px solid #cb9353;
+    border-left: 3.5px solid #FFCB56;
     border-radius: 0 var(--radius-md) var(--radius-md) 0;
     margin-bottom: var(--space-4);
   }
@@ -549,8 +549,8 @@ const jsonLd = {
     font-family: serif;
     font-size: 3rem;
     line-height: 1;
-    color: #cb9353;
-    opacity: 0.25;
+    color: #FFCB56;
+    opacity: 0.3;
     pointer-events: none;
   }
 
@@ -588,7 +588,7 @@ const jsonLd = {
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--color-text);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     padding: 0.35rem 0.8rem;
     border-radius: var(--radius-full);
@@ -598,7 +598,9 @@ const jsonLd = {
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 50%;
-    background-color: #cb9353;
+    background: linear-gradient(135deg, #FFCB56, #FFD166);
+    animation: slowPulse 3.5s ease-in-out infinite;
+    flex-shrink: 0;
   }
 
   /* Action & Reassurance Row */

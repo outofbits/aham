@@ -79,8 +79,8 @@ const initialWord = words[0] ?? "";
   }
 
   .tw-dynamic {
-    display: inline;
-    color: var(--color-accent);
+    display: inline-block;
+    color: var(--color-blue, #3368A0);
     white-space: nowrap;
   }
 
@@ -88,7 +88,7 @@ const initialWord = words[0] ?? "";
     display: inline-block;
     width: 2.5px;
     height: 0.9em;
-    background-color: #cb9353;
+    background-color: var(--color-sun, #FFCB56);
     margin-left: 2px;
     vertical-align: -0.05em;
     animation: blink 0.9s infinite;

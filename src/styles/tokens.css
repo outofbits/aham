@@ -6,32 +6,35 @@
 
 :root {
   /* ── Color Palette ───────────────────────────────────────── */
-  /* Warm buttery oatmeal background */
-  --color-bg: #fbf7ee;
-  --color-bg-alt: #f3ede0;
-  --color-surface: #ffffff;
-  --color-surface-translucent: rgba(255, 255, 255, 0.88);
+  /* Calming sanctuary canvas background */
+  --color-bg: #EAEFEB;
+  --color-bg-alt: #DFE7E0;
 
-  /* Friendly forest/sage primary (BetterHelp inspired warm green) */
-  --color-accent: #2c6e49;           /* Welcoming forest green */
-  --color-accent-hover: #1e5235;
-  --color-accent-light: #e8f3ec;     /* Minty/sage soft background */
-  --color-accent-subtle: #d6eadf;
+  /* Serene porcelain surface replacing pure white */
+  --color-surface: #F3F6F4;
+  --color-surface-translucent: rgba(243, 246, 244, 0.90);
 
-  /* Playful warm secondary pops */
-  --color-sun: #f6bd60;              /* Sunny golden yellow */
-  --color-sun-light: #fef6e4;
-  --color-coral: #e07a5f;            /* Warm friendly coral/terracotta */
-  --color-coral-light: #fbeee9;
-  --color-sky: #84a59d;              /* Muted calm teal/sky */
-  --color-sky-light: #edf4f2;
+  /* Deep grounding botanical green replacing former green */
+  --color-accent: #165823;
+  --color-accent-hover: #0f4219;
+  --color-accent-light: #E2EDE4;     /* Light botanical tint */
+  --color-accent-subtle: #D2E4D6;
+  --color-focus: #165823;
 
-  /* High-legibility friendly charcoal typography */
-  --color-text: #1d2d24;             /* Deep earthy charcoal */
-  --color-text-muted: #4f6356;       /* Soft readable pine */
-  --color-border: #e3d9c6;           /* Warm hand-drawn feeling border */
-  --color-border-subtle: rgba(227, 217, 198, 0.6);
-  --color-focus: #2c6e49;
+  /* Warm sunny amber gold & calm ocean blue accents */
+  --color-sun: #FFCB56;              /* Radiant sunny gold */
+  --color-sun-alt: #FFD166;
+  --color-sun-light: #FFF8E7;
+  --color-blue: #3368A0;             /* Serene ocean slate blue (alternate for green text) */
+  --color-blue-light: #EBF2F9;
+  --color-navy: #091540;
+
+  /* High-legibility deep twilight ink typography replacing harsh black */
+  --color-text: #092328;             /* Deep calming ocean-pine charcoal */
+  --color-text-muted: #38565C;       /* Soft readable slate-pine */
+  --color-border: #D5E0D7;           /* Gentle harmonious border */
+  --color-border-subtle: rgba(213, 224, 215, 0.6);
+  --color-border-accent: #FFCB56;
 
   /* ── Typography Scale ────────────────────────────────────── */
   /* Rounded, friendly, high-personality font pairing */
@@ -84,43 +87,33 @@
   --theme-transition-easing: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* ── Sanctuary Night Theme Smooth Transition ──────────────── */
-html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-  transition:
-    background-color var(--theme-transition-duration) var(--theme-transition-easing),
-    color var(--theme-transition-duration) var(--theme-transition-easing),
-    border-color var(--theme-transition-duration) var(--theme-transition-easing),
-    box-shadow var(--theme-transition-duration) var(--theme-transition-easing),
-    fill var(--theme-transition-duration) var(--theme-transition-easing),
-    stroke var(--theme-transition-duration) var(--theme-transition-easing) !important;
-  transition-delay: 0s !important;
+/* ── Slow Pulse & Floating Animations ────────────────────── */
+@keyframes slowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+    box-shadow: 0 0 0 0 rgba(255, 203, 86, 0.45);
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+    box-shadow: 0 0 8px 3px rgba(255, 209, 102, 0.6);
+  }
 }
 
-/* ── Sanctuary Night Theme Tokens ─────────────────────────── */
-:root[data-theme="dark"] {
-  --color-bg: #111a15;
-  --color-bg-alt: #16241e;
-  --color-surface: #1a2a22;
-  --color-surface-translucent: rgba(26, 42, 34, 0.88);
-  --color-text: #e8efe9;
-  --color-text-muted: #a4b9ac;
-  --color-border: #293f33;
-  --color-border-subtle: rgba(41, 63, 51, 0.6);
-  --color-accent: #52a374;
-  --color-accent-hover: #67b889;
-  --color-accent-light: #1e3529;
-  --color-accent-subtle: #243e30;
-  --color-focus: #52a374;
-
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
-  --shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
-  --shadow-float: 0 16px 36px -6px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+@keyframes slowPulseGreen {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+    box-shadow: 0 0 0 0 rgba(22, 88, 35, 0.45);
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+    box-shadow: 0 0 8px 3px rgba(51, 104, 160, 0.55);
+  }
 }
 
-/* ── Subtle Gentle Floating Animations ────────────────────── */
 @keyframes floatGentle {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);

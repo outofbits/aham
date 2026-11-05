@@ -19,9 +19,9 @@ test.describe("Website Light Mode Only Enforcement", () => {
     const html = page.locator("html");
     await expect(html).toHaveAttribute("data-theme", "light");
 
-    // Verify background remains warm buttery cream
+    // Verify background remains warm organic sanctuary canvas (#EAEFEB)
     const bodyBg = await page.evaluate(() => window.getComputedStyle(document.body).backgroundColor);
-    // #fbf7ee translates to rgb(251, 247, 238)
-    expect(bodyBg).toBe("rgb(251, 247, 238)");
+    // #EAEFEB translates to rgb(234, 239, 235)
+    expect(bodyBg).toBe("rgb(234, 239, 235)");
   });
 });
