@@ -28,6 +28,45 @@ test("header navigation links exist on desktop", async ({ page, isMobile }) => {
   await expect(nav.getByRole("link", { name: "Contact" })).toBeVisible();
 });
 
+test("header menu items and CTA shrink on scroll to match footer text size", async ({ page, isMobile }) => {
+  test.skip(!!isMobile, "Desktop-only test");
+  await page.goto("/");
+
+  const navbarPill = page.locator(".navbar-pill");
+  const firstNavLink = page.locator(".nav-link").first();
+  const ctaBtn = page.locator(".header-cta-btn");
+  const footerNavLink = page.locator(".footer-nav-link").first();
+
+  // Initial state (at top of page): comfortably enlarged (~1.05rem = 16.8px)
+  await expect(navbarPill).not.toHaveClass(/scrolled/);
+  const initialNavSize = await firstNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
+  const initialCtaSize = await ctaBtn.evaluate((el) => window.getComputedStyle(el).fontSize);
+  expect(parseFloat(initialNavSize)).toBeGreaterThan(16);
+  expect(parseFloat(initialCtaSize)).toBeGreaterThan(16);
+
+  // Scroll down 250px
+  await page.evaluate(() => window.scrollTo(0, 250));
+  await page.waitForTimeout(400);
+
+  // Scrolled state: navbar-pill has scrolled class and font-size matches footer nav link (0.9rem = 14.4px)
+  await expect(navbarPill).toHaveClass(/scrolled/);
+  const scrolledNavSize = await firstNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
+  const scrolledCtaSize = await ctaBtn.evaluate((el) => window.getComputedStyle(el).fontSize);
+  const footerSize = await footerNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
+
+  expect(scrolledNavSize).toBe(footerSize);
+  expect(scrolledCtaSize).toBe(footerSize);
+
+  // Scroll back to top
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+
+  // Returns back to initial enlarged size
+  await expect(navbarPill).not.toHaveClass(/scrolled/);
+  const returnedNavSize = await firstNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
+  expect(returnedNavSize).toBe(initialNavSize);
+});
+
 test("mobile menu toggle opens navigation", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Mobile-only test");
   await page.goto("/");
