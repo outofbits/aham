@@ -63,9 +63,15 @@ const jsonLd = {
           />
         </h1>
 
-        <p class="hero-subheading">
-          Warm, approachable, and evidence-grounded individual therapy. A safe, unhurried space to untangle stressful thoughts, reclaim your energy, and feel like yourself again.
-        </p>
+        <div class="hero-quote-wrap">
+          <blockquote class="hero-quote">
+            <span class="hero-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="hero-quote-text">
+              Who looks outside, dreams; who looks inside, awakes.
+            </p>
+            <cite class="hero-quote-author">&mdash; Carl Jung</cite>
+          </blockquote>
+        </div>
 
         <div class="hero-actions">
           <a href={site.cta.href} class="btn btn-primary btn-large">
@@ -313,6 +319,58 @@ const jsonLd = {
   .hero-heading {
     margin-bottom: var(--space-3);
     color: var(--color-text);
+  }
+
+  .hero-quote-wrap {
+    margin-bottom: var(--space-4);
+    max-width: 34rem;
+  }
+
+  .hero-quote {
+    position: relative;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-surface);
+    border-left: 3.5px solid #cb9353;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+  }
+
+  .hero-quote-mark {
+    position: absolute;
+    top: -0.85rem;
+    left: var(--space-2);
+    font-family: Georgia, serif;
+    font-size: 3.25rem;
+    line-height: 1;
+    color: #cb9353;
+    opacity: 0.22;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-quote-text {
+    font-family: var(--font-heading);
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--color-text);
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-quote-author {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-style: normal;
+    color: var(--color-accent);
+    letter-spacing: 0.02em;
   }
 
   .hero-subheading {
