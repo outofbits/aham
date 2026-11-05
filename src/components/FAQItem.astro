@@ -35,10 +35,12 @@ const { question } = Astro.props;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
-    font-weight: 600;
-    font-size: 1.125rem;
+    font-weight: 700;
+    font-size: var(--text-md);
+    line-height: 1.35;
     color: var(--color-text);
     padding-block: var(--space-2);
+    text-wrap: pretty;
   }
 
   .faq-question::-webkit-details-marker {
@@ -46,12 +48,13 @@ const { question } = Astro.props;
   }
 
   .faq-icon {
-    font-size: 1.5rem;
-    font-weight: 300;
-    transition: transform 0.2s ease;
+    font-size: 1.4rem;
+    font-weight: 400;
+    transition: transform 0.25s ease;
     line-height: 1;
     margin-left: var(--space-3);
     color: var(--color-accent);
+    flex-shrink: 0;
   }
 
   .faq-item[open] .faq-icon {
@@ -61,6 +64,8 @@ const { question } = Astro.props;
   .faq-answer {
     padding-block: var(--space-2) var(--space-3);
     color: var(--color-text-muted);
-    line-height: 1.6;
+    font-size: var(--text-base);
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 </style>

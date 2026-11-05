@@ -385,7 +385,7 @@ import { site } from "../content/site";
     gap: 0.5rem;
     background-color: rgba(18, 140, 126, 0.12);
     color: #0b5e54;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -403,20 +403,24 @@ import { site } from "../content/site";
   }
 
   .form-heading {
-    font-size: 1.6rem;
+    font-size: var(--text-2xl);
+    font-weight: 750;
+    line-height: 1.2;
     margin-bottom: var(--space-1);
     color: var(--color-text);
+    text-wrap: pretty;
   }
 
   .form-desc {
-    font-size: 0.95rem;
+    font-size: var(--text-base);
     color: var(--color-text-muted);
-    line-height: 1.5;
+    line-height: 1.6;
     margin-bottom: var(--space-2);
+    text-wrap: pretty;
   }
 
   .privacy-note {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--color-text-muted);
     display: flex;
     align-items: center;
@@ -442,12 +446,12 @@ import { site } from "../content/site";
   }
 
   .fieldset-legend {
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: var(--text-xs);
+    font-weight: 800;
     color: var(--color-accent);
     padding-inline: 0.6rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
   }
 
   .field-grid {
@@ -466,7 +470,7 @@ import { site } from "../content/site";
   }
 
   label, .block-label {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--color-text);
   }
@@ -474,7 +478,7 @@ import { site } from "../content/site";
   .label-hint {
     font-weight: normal;
     color: var(--color-text-muted);
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
 
   .required {
