@@ -10,12 +10,12 @@ const initialWord = words[0] ?? "";
 ---
 
 <span class="typewriter-container" data-words={JSON.stringify(words)}>
-  {prefix && <span class="tw-prefix">{prefix} </span>}
+  {prefix && <span class="tw-prefix">{prefix}&nbsp;</span>}
   <span class="tw-dynamic">
     <span class="tw-text">{initialWord}</span>
     <span class="tw-cursor" aria-hidden="true"></span>
   </span>
-  {suffix && <span class="tw-suffix"> {suffix}</span>}
+  {suffix && <span class="tw-suffix">&nbsp;{suffix}</span>}
 </span>
 
 <script is:inline>
@@ -71,7 +71,9 @@ const initialWord = words[0] ?? "";
 
 <style>
   .typewriter-container {
-    display: inline;
+    display: inline-block;
+    white-space: nowrap;
+    vertical-align: baseline;
   }
 
   .tw-prefix {

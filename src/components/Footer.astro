@@ -13,11 +13,11 @@ import CurvyDivider from "./CurvyDivider.astro";
 const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "";
 
 const navLinks = [
-  { label: "About", href: isHome ? "#about" : "/#about" },
-  { label: "Mission", href: isHome ? "#mission" : "/#mission" },
-  { label: "Vision", href: isHome ? "#vision" : "/#vision" },
-  { label: "Consultation", href: isHome ? "#contact" : "/#contact" },
-  { label: "FAQ", href: isHome ? "#faq" : "/#faq" },
+  { label: "About", href: isHome ? "#about" : "/#about", section: "about" },
+  { label: "Mission", href: isHome ? "#mission" : "/#mission", section: "mission" },
+  { label: "Vision", href: isHome ? "#vision" : "/#vision", section: "vision" },
+  { label: "Consultation", href: isHome ? "#contact" : "/#contact", section: "contact" },
+  { label: "FAQ", href: isHome ? "#faq" : "/#faq", section: "faq" },
 ];
 ---
 
@@ -28,7 +28,7 @@ const navLinks = [
   <div class="container footer-container">
     <!-- Row 1: Brand Lockup & Section Navigation -->
     <div class="footer-row footer-top-row">
-      <a href={isHome ? "#top" : "/"} class="brand footer-brand">
+      <a href={isHome ? "#top" : "/"} class="brand footer-brand" data-scroll-to="top">
         <div class="brand-logo-frame">
           <Image
             src={logoImg}
@@ -51,14 +51,14 @@ const navLinks = [
           {
             navLinks.map((link) => (
               <li>
-                <a href={link.href} class="footer-nav-link">
+                <a href={link.href} class="footer-nav-link" data-scroll-to={link.section}>
                   {link.label}
                 </a>
               </li>
             ))
           }
           <li>
-            <a href={isHome ? "#crisis" : "/#crisis"} class="crisis-link">
+            <a href={isHome ? "#crisis" : "/#crisis"} class="crisis-link" data-scroll-to="crisis">
               In crisis? Get help now&nbsp;→
             </a>
           </li>
@@ -67,7 +67,7 @@ const navLinks = [
     </div>
 
     <!-- Crisis Resource Callout (Migrated from Contact Section) -->
-    <div class="footer-crisis-strip" id="crisis" role="note" aria-label="Crisis information">
+    <div class="footer-crisis-strip" id="crisis" data-section="crisis" role="note" aria-label="Crisis information">
       <div class="crisis-strip-inner">
         <span class="crisis-badge" aria-hidden="true">Emergency Notice</span>
         <p class="crisis-text">
@@ -160,7 +160,7 @@ const navLinks = [
 
   .footer-brand:hover .brand-logo-frame {
     transform: scale(1.05);
-    border-color: #FFCB56;
+    border-color: #cb9353;
   }
 
   .brand-logo-img {
@@ -194,9 +194,9 @@ const navLinks = [
     display: block;
     width: 100%;
     height: 1.5px;
-    background: linear-gradient(90deg, #FFCB56, #FFD166);
+    background-color: #cb9353;
     border-radius: 1px;
-    opacity: 0.95;
+    opacity: 0.9;
   }
 
   .brand-tagline {

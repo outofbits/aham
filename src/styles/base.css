@@ -30,6 +30,9 @@ body {
   line-height: var(--leading-normal);
   color: var(--color-text);
   background-color: var(--color-bg);
+  background-image: url("/psychology-watermark.svg");
+  background-repeat: repeat;
+  background-size: 280px 280px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;

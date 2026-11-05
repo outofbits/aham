@@ -105,6 +105,9 @@ const canonicalURL = new URL(Astro.url.pathname, site.url);
 
     <Footer />
 
+    <!-- In-page smooth scroll with clean URLs & route-aware logo visibility -->
+    <script src="../scripts/smooth-scroll.ts"></script>
+
     <!-- Offline Crisis Safety Service Worker -->
     <script is:inline>
       if ("serviceWorker" in navigator && window.location.protocol === "https:") {

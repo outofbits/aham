@@ -235,3 +235,20 @@ test("butterfly rests atop hero therapy art and takes flight into header logo do
   await expect(flightButterfly).toBeHidden();
   await expect(headerLogo).toBeVisible();
 });
+
+test("header logo is immediately visible on non-landing pages", async ({ page }) => {
+  await page.goto("/privacy");
+  const headerLogo = page.locator("#header-logo-dock .brand-logo-img");
+  await expect(headerLogo).toBeVisible();
+  await expect(headerLogo).toHaveCSS("opacity", "1");
+});
+
+test("in-page smooth scrolling does not append #id to the browser URL", async ({ page, isMobile }) => {
+  test.skip(!!isMobile, "Desktop link click verification");
+  await page.goto("/");
+  const aboutLink = page.locator('nav[aria-label="Main"]').getByRole("link", { name: "About" });
+  await aboutLink.click();
+  await page.waitForTimeout(400);
+  expect(page.url()).not.toContain("#");
+  expect(page.url()).toMatch(/\/$/);
+});

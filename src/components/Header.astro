@@ -14,11 +14,11 @@ import logoImg from "../assets/aaham-logo-main.svg";
 const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "";
 
 const navLinks = [
-  { label: "About", href: isHome ? "#about" : "/#about" },
-  { label: "Mission", href: isHome ? "#mission" : "/#mission" },
-  { label: "Vision", href: isHome ? "#vision" : "/#vision" },
-  { label: "Consultation", href: isHome ? "#contact" : "/#contact" },
-  { label: "FAQ", href: isHome ? "#faq" : "/#faq" },
+  { label: "About", href: isHome ? "#about" : "/#about", section: "about" },
+  { label: "Mission", href: isHome ? "#mission" : "/#mission", section: "mission" },
+  { label: "Vision", href: isHome ? "#vision" : "/#vision", section: "vision" },
+  { label: "Consultation", href: isHome ? "#contact" : "/#contact", section: "contact" },
+  { label: "FAQ", href: isHome ? "#faq" : "/#faq", section: "faq" },
 ];
 ---
 
@@ -26,12 +26,12 @@ const navLinks = [
   <div class="container header-container">
     <div class="navbar-pill">
       <!-- Brand Logo with Clean Trimmed SVG -->
-      <a href={isHome ? "#top" : "/"} class="brand">
-        <div class="brand-logo-frame" id="header-logo-dock">
+      <a href={isHome ? "#top" : "/"} class="brand" data-scroll-to="top">
+        <div class:list={["brand-logo-frame", { "always-visible": !isHome }]} id="header-logo-dock">
           <Image
             src={logoImg}
             alt=""
-            class="brand-logo-img"
+            class:list={["brand-logo-img", { "always-visible": !isHome }]}
             width={44}
             height={36}
             loading="eager"
@@ -50,7 +50,7 @@ const navLinks = [
           {
             navLinks.map((link) => (
               <li>
-                <a href={link.href} class="nav-link">
+                <a href={link.href} class="nav-link" data-scroll-to={link.section}>
                   {link.label}
                 </a>
               </li>
@@ -60,7 +60,7 @@ const navLinks = [
 
         <!-- Mobile Drawer CTA -->
         <div class="mobile-cta-box">
-          <a href={site.cta.href} class="btn btn-primary w-full">
+          <a href={site.cta.href} class="btn btn-primary w-full" data-scroll-to="contact">
             {site.cta.label}
           </a>
         </div>
@@ -68,7 +68,7 @@ const navLinks = [
 
       <!-- CTA & Mobile Menu Toggle -->
       <div class="header-right">
-        <a href={site.cta.href} class="btn btn-primary header-cta-btn">
+        <a href={site.cta.href} class="btn btn-primary header-cta-btn" data-scroll-to="contact">
           <span>{site.cta.label}</span>
           <span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </a>
@@ -144,30 +144,34 @@ const navLinks = [
   }
 
   .brand-logo-frame.merged {
-    border-color: #FFCB56;
-    box-shadow: 0 0 16px rgba(255, 203, 86, 0.45);
+    border-color: #cb9353;
+    box-shadow: 0 0 16px rgba(203, 147, 83, 0.45);
     animation: dockBloom 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  .brand-logo-frame.always-visible {
+    border-color: #cb9353;
   }
 
   @keyframes dockBloom {
     0% {
       transform: scale(0.92);
-      box-shadow: 0 0 24px rgba(255, 203, 86, 0.7);
+      box-shadow: 0 0 24px rgba(203, 147, 83, 0.7);
     }
     50% {
       transform: scale(1.08);
-      box-shadow: 0 0 20px rgba(255, 203, 86, 0.55);
+      box-shadow: 0 0 20px rgba(203, 147, 83, 0.55);
     }
     100% {
       transform: scale(1);
-      box-shadow: 0 0 16px rgba(255, 203, 86, 0.45);
+      box-shadow: 0 0 16px rgba(203, 147, 83, 0.45);
     }
   }
 
   .brand:hover .brand-logo-frame {
     transform: scale(1.06) rotate(-3deg);
-    box-shadow: 0 4px 12px rgba(255, 203, 86, 0.3);
-    border-color: #FFCB56;
+    box-shadow: 0 4px 12px rgba(203, 147, 83, 0.25);
+    border-color: #cb9353;
   }
 
   .brand-logo-img {
@@ -177,6 +181,10 @@ const navLinks = [
     display: block;
     opacity: 0;
     transition: opacity 0.35s ease;
+  }
+
+  .brand-logo-img.always-visible {
+    opacity: 1 !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -203,14 +211,14 @@ const navLinks = [
     white-space: nowrap;
   }
 
-  /* Gold Hairline Divider */
+  /* Warm Ochre Hairline Divider matching Logo */
   .brand-divider-line {
     display: block;
     width: 100%;
     height: 1.5px;
-    background: linear-gradient(90deg, #FFCB56, #FFD166);
+    background-color: #cb9353;
     border-radius: 1px;
-    opacity: 0.95;
+    opacity: 0.9;
   }
 
   .brand-tagline {
