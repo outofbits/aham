@@ -24,7 +24,7 @@ const navLinks = [
   <div class="container footer-container">
     <!-- Row 1: Brand Lockup & Section Navigation -->
     <div class="footer-row footer-top-row">
-      <a href={isHome ? "#top" : "/"} class="brand footer-brand" aria-label={`${site.name} — ${site.tagline}`}>
+      <a href={isHome ? "#top" : "/"} class="brand footer-brand">
         <div class="brand-logo-frame">
           <Image
             src={logoImg}
@@ -202,14 +202,14 @@ const navLinks = [
   .crisis-link {
     font-size: 0.9rem;
     font-weight: 700;
-    color: #cb9353;
+    color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 0.15em;
     transition: color 0.2s ease;
   }
 
   .crisis-link:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-hover);
   }
 
   /* ── Divider ─────────────────────────────────────────────── */
