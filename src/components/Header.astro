@@ -38,7 +38,12 @@ const navLinks = [
           />
         </div>
         <div class="brand-text-stacked">
-          <span class="brand-name">{site.name}</span>
+          <span class="brand-name" aria-label={`${site.name} — അഹം`}>
+            <span class="brand-name-flipper" aria-hidden="true">
+              <span class="brand-name-card card-en">{site.name}</span>
+              <span class="brand-name-card card-ml" lang="ml">അഹം</span>
+            </span>
+          </span>
           <span class="brand-divider-line" aria-hidden="true"></span>
           <span class="brand-tagline">{site.tagline}</span>
         </div>
@@ -198,6 +203,7 @@ const navLinks = [
     flex-direction: column;
     justify-content: center;
     gap: 0.25rem;
+    min-width: 4.8rem;
   }
 
   .brand-name {
@@ -206,9 +212,12 @@ const navLinks = [
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    line-height: 1;
+    line-height: 1.25rem;
+    height: 1.25rem;
     color: var(--color-text);
     white-space: nowrap;
+    position: relative;
+    display: block;
   }
 
   /* Warm Ochre Hairline Divider matching Logo */
