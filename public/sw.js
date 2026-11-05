@@ -7,8 +7,8 @@
 const CACHE_NAME = "aham-sanctuary-v1";
 const OFFLINE_URLS = [
   "/",
-  "/crisis-help",
-  "/assessment",
+  "/privacy",
+  "/terms",
   "/favicon.svg",
   "/manifest.webmanifest",
 ];
@@ -55,7 +55,7 @@ self.addEventListener("fetch", (event) => {
         .catch(() => {
           return caches.match(request).then((cachedResponse) => {
             if (cachedResponse) return cachedResponse;
-            return caches.match("/crisis-help");
+            return caches.match("/");
           });
         })
     );
