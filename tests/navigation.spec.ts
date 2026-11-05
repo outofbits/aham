@@ -58,6 +58,35 @@ test("header menu items and CTA button text size match footer menu items text si
   expect(scrolledCtaSize).toBe(footerSize);
 });
 
+test("brand name and tagline capitalization style is switched on header and footer", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const headerName = page.locator("header .brand-name");
+  const headerTagline = page.locator("header .brand-tagline");
+  const footerName = page.locator("footer .brand-name");
+  const footerTagline = page.locator("footer .brand-tagline");
+
+  const headerNameTransform = await headerName.evaluate(
+    (el) => window.getComputedStyle(el).textTransform
+  );
+  const headerTaglineTransform = await headerTagline.evaluate(
+    (el) => window.getComputedStyle(el).textTransform
+  );
+  const footerNameTransform = await footerName.evaluate(
+    (el) => window.getComputedStyle(el).textTransform
+  );
+  const footerTaglineTransform = await footerTagline.evaluate(
+    (el) => window.getComputedStyle(el).textTransform
+  );
+
+  expect(headerNameTransform).toBe("uppercase");
+  expect(headerTaglineTransform).toBe("capitalize");
+  expect(footerNameTransform).toBe("uppercase");
+  expect(footerTaglineTransform).toBe("capitalize");
+});
+
 test("CTA buttons maintain pure white text color on hover", async ({ page, isMobile }) => {
   test.skip(!!isMobile, "Desktop-only test");
   await page.goto("/");

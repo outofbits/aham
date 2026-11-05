@@ -1,8 +1,22 @@
 /**
  * contact-form.ts — Accessible consultation form controller with instant
- * formatted WhatsApp redirection.
+ * formatted WhatsApp redirection, rich validation, sanitization, and limits.
  */
-import { isValidName, isValidEmail, isValidPhone, isValidMessage } from "../lib/validation";
+import {
+  sanitizeInput,
+  isValidName,
+  isValidAge,
+  isValidEmail,
+  isValidPhone,
+  isValidCity,
+  isValidMessage,
+  ALLOWED_GENDERS,
+  ALLOWED_DURATIONS,
+  ALLOWED_IMPACTS,
+  ALLOWED_COUNSELLING_TYPES,
+  ALLOWED_MODES,
+  ALLOWED_LANGUAGES,
+} from "../lib/validation";
 
 function initContactForm(): void {
   const form = document.querySelector<HTMLFormElement>("#consultation-form");
@@ -12,8 +26,19 @@ function initContactForm(): void {
   const harmAlert = document.getElementById("harm-crisis-alert");
   const ageInput = document.querySelector<HTMLInputElement>("#age");
   const guardianGroup = document.getElementById("parent-guardian-group");
+  const concernTextarea = document.querySelector<HTMLTextAreaElement>("#concern");
+  const charCountSpan = document.getElementById("concern-char-count");
 
   if (!form) return;
+
+  // Real-time character counter for Concern textarea
+  if (concernTextarea && charCountSpan) {
+    const updateCharCount = () => {
+      charCountSpan.textContent = String(concernTextarea.value.length);
+    };
+    concernTextarea.addEventListener("input", updateCharCount);
+    updateCharCount();
+  }
 
   // Toggle crisis notice if user selects "Yes" to thoughts of self-harm
   function updateHarmAlert() {
@@ -43,6 +68,14 @@ function initContactForm(): void {
     }
   });
 
+  // Clear field error on direct input
+  form.querySelectorAll("input, select, textarea").forEach((field) => {
+    field.addEventListener("input", () => {
+      const errEl = document.getElementById(`${field.id}-error`);
+      if (errEl) errEl.textContent = "";
+    });
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -59,7 +92,7 @@ function initContactForm(): void {
       return "";
     };
 
-    // Honeypot check
+    // Honeypot check for bots
     const honey = getVal("_gotcha");
     if (honey !== "") {
       if (statusDiv) {
@@ -70,50 +103,86 @@ function initContactForm(): void {
       return;
     }
 
-    const name = getVal("name");
+    // Sanitize and read text fields
+    const rawName = getVal("name");
+    const name = sanitizeInput(rawName);
     const age = getVal("age");
-    const gender = getVal("gender");
+    const rawGender = getVal("gender");
+    const gender = ALLOWED_GENDERS.includes(rawGender as any) ? rawGender : "Prefer not to say";
+
     const phone = getVal("phone");
     const email = getVal("email");
-    const city = getVal("city");
+    const rawCity = getVal("city");
+    const city = sanitizeInput(rawCity);
 
-    const concern = getVal("concern");
-    const duration = getVal("duration");
-    const dailyImpact = getVal("dailyImpact");
-    const priorTherapy = getVal("priorTherapy");
+    const rawConcern = getVal("concern");
+    const concern = sanitizeInput(rawConcern);
 
-    const counsellingType = getVal("counsellingType");
-    const mode = getVal("mode");
-    const preferredSchedule = getVal("preferredSchedule");
-    const preferredLanguage = getVal("preferredLanguage");
+    const rawDuration = getVal("duration");
+    const duration = ALLOWED_DURATIONS.includes(rawDuration as any) ? rawDuration : "1–6 months";
 
-    const harmThoughts = getVal("harmThoughts");
-    const parentGuardian = getVal("parentGuardian");
+    const rawDailyImpact = getVal("dailyImpact");
+    const dailyImpact = ALLOWED_IMPACTS.includes(rawDailyImpact as any) ? rawDailyImpact : "Moderately";
+
+    const rawPriorTherapy = getVal("priorTherapy");
+    const priorTherapy = rawPriorTherapy === "Yes" ? "Yes" : "No";
+
+    const rawCounsellingType = getVal("counsellingType");
+    const counsellingType = ALLOWED_COUNSELLING_TYPES.includes(rawCounsellingType as any) ? rawCounsellingType : "Individual";
+
+    const rawMode = getVal("mode");
+    const mode = ALLOWED_MODES.includes(rawMode as any) ? rawMode : "Online";
+
+    const rawPreferredSchedule = getVal("preferredSchedule");
+    const preferredSchedule = sanitizeInput(rawPreferredSchedule);
+
+    const rawPreferredLanguage = getVal("preferredLanguage");
+    const preferredLanguage = ALLOWED_LANGUAGES.includes(rawPreferredLanguage as any) ? rawPreferredLanguage : "English";
+
+    const rawHarmThoughts = getVal("harmThoughts");
+    const harmThoughts = rawHarmThoughts === "Yes" ? "Yes" : "No";
+
+    const rawParentGuardian = getVal("parentGuardian");
+    const parentGuardian = sanitizeInput(rawParentGuardian);
+
     const consentInput = form.querySelector<HTMLInputElement>("#consent");
     const consentChecked = consentInput?.checked ?? false;
 
-    // Validation
+    // Field-by-Field Validation
     if (!isValidName(name)) {
-      errors["name"] = "Please enter your name.";
+      errors["name"] = "Please enter your name (2–70 characters, letters only).";
     }
+
+    if (age && !isValidAge(age)) {
+      errors["age"] = "Please enter a valid age between 10 and 115.";
+    }
+
     if (!phone || !isValidPhone(phone)) {
-      errors["phone"] = "Please enter a valid phone number / WhatsApp.";
+      errors["phone"] = "Please enter a valid phone number / WhatsApp (7–15 digits).";
     }
+
     if (email && !isValidEmail(email)) {
-      errors["email"] = "Please enter a valid email address or leave it blank.";
+      errors["email"] = "Please enter a valid email address (max 100 characters) or leave it blank.";
     }
-    if (!city) {
-      errors["city"] = "Please enter your city / location.";
+
+    if (!city || !isValidCity(city)) {
+      errors["city"] = "Please enter your city / location (2–60 characters).";
     }
-    if (!isValidMessage(concern)) {
-      errors["concern"] = "Please share a brief note about what brings you to counselling.";
+
+    if (!isValidMessage(concern, 10, 600)) {
+      if (!concern || concern.length < 10) {
+        errors["concern"] = "Please share a brief note about what brings you to counselling (min 10 characters).";
+      } else {
+        errors["concern"] = "Your note exceeds the 600 character limit. Please be more concise.";
+      }
     }
+
     if (!consentChecked) {
       errors["consent"] = "Please confirm consent regarding confidentiality to proceed.";
     }
 
     // Display inline field errors
-    ["name", "phone", "email", "city", "concern", "consent"].forEach((fId) => {
+    ["name", "age", "phone", "email", "city", "concern", "consent"].forEach((fId) => {
       const errEl = document.getElementById(`${fId}-error`);
       if (errEl) {
         errEl.textContent = errors[fId] || "";
@@ -140,7 +209,7 @@ function initContactForm(): void {
       "*1. Basic Details*",
       `• *Name:* ${name}`,
       age ? `• *Age:* ${age}` : null,
-      `• *Gender:* ${gender || "Not specified"}`,
+      `• *Gender:* ${gender}`,
       `• *Phone / WhatsApp:* ${phone}`,
       email ? `• *Email:* ${email}` : "• *Email:* Not provided",
       `• *City / Location:* ${city}`,
@@ -148,18 +217,18 @@ function initContactForm(): void {
       "*2. Concern*",
       `• *What brings you in:*`,
       `  "${concern}"`,
-      `• *How long:* ${duration || "Not specified"}`,
-      `• *Daily Life Impact:* ${dailyImpact || "Not specified"}`,
-      `• *Previous Therapy:* ${priorTherapy || "Not specified"}`,
+      `• *How long:* ${duration}`,
+      `• *Daily Life Impact:* ${dailyImpact}`,
+      `• *Previous Therapy:* ${priorTherapy}`,
       "",
       "*3. Session Preferences*",
-      `• *Type:* ${counsellingType || "Not specified"}`,
-      `• *Mode:* ${mode || "Not specified"}`,
+      `• *Type:* ${counsellingType}`,
+      `• *Mode:* ${mode}`,
       preferredSchedule ? `• *Preferred Days/Time:* ${preferredSchedule}` : null,
-      `• *Preferred Language:* ${preferredLanguage || "Not specified"}`,
+      `• *Preferred Language:* ${preferredLanguage}`,
       "",
       "*4. Safety & Consent*",
-      `• *Thoughts of Self-Harm / Harm:* ${harmThoughts || "No"}`,
+      `• *Thoughts of Self-Harm / Harm:* ${harmThoughts}`,
       parentGuardian ? `• *Parent/Guardian Details:* ${parentGuardian}` : null,
       "• *Confidentiality Consent:* Confirmed",
       "────────────────────────────",

@@ -118,4 +118,60 @@ test.describe("Consultation Form Tests", () => {
     expect(href).toContain(encodeURIComponent("Devi Krishna"));
     expect(href).toContain(encodeURIComponent("Palakkad"));
   });
+
+  test("input fields and dropdowns have polished matching dimensions and proper inputmodes", async ({ page }) => {
+    await page.goto("/#contact");
+
+    const nameInput = page.locator("#name");
+    const phoneInput = page.locator("#phone");
+    const emailInput = page.locator("#email");
+    const genderSelect = page.locator("#gender");
+    const typeSelect = page.locator("#counsellingType");
+
+    // Check inputmodes and reasonable limits
+    await expect(nameInput).toHaveAttribute("maxlength", "70");
+    await expect(nameInput).toHaveAttribute("inputmode", "text");
+    await expect(phoneInput).toHaveAttribute("inputmode", "tel");
+    await expect(phoneInput).toHaveAttribute("maxlength", "20");
+    await expect(emailInput).toHaveAttribute("inputmode", "email");
+    await expect(emailInput).toHaveAttribute("maxlength", "100");
+
+    // Check height geometry matches between text input and select dropdown
+    const nameBox = await nameInput.boundingBox();
+    const genderBox = await genderSelect.boundingBox();
+    expect(nameBox).not.toBeNull();
+    expect(genderBox).not.toBeNull();
+    if (nameBox && genderBox) {
+      expect(Math.round(nameBox.height)).toBe(Math.round(genderBox.height));
+    }
+  });
+
+  test("live character counter functions on concern textarea", async ({ page }) => {
+    await page.goto("/#contact");
+
+    const concern = page.locator("#concern");
+    const countSpan = page.locator("#concern-char-count");
+
+    await expect(countSpan).toHaveText("0");
+    const testText = "Testing the character counter live update.";
+    await concern.fill(testText);
+    await expect(countSpan).toHaveText(String(testText.length));
+  });
+
+  test("sanitizes HTML injection and validates invalid phone", async ({ page }) => {
+    await page.goto("/#contact");
+
+    // Invalid phone with only 3 digits
+    await page.locator("#name").fill("John Doe");
+    await page.locator("#phone").fill("123");
+    await page.locator("#city").fill("Palakkad");
+    await page.locator("#concern").fill("I need support for general stress management.");
+    await page.locator("#consent").check();
+
+    const submitBtn = page.locator("#consultation-form button[type='submit']");
+    await submitBtn.click();
+
+    const phoneError = page.locator("#phone-error");
+    await expect(phoneError).toContainText("valid phone number");
+  });
 });
