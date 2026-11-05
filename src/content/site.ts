@@ -8,7 +8,7 @@
 
 export const site = {
   /** Practice name */
-  name: "Aham",
+  name: "Aaham",
 
   /** Site tagline / meta description fallback */
   tagline: "Mind and wellness",
