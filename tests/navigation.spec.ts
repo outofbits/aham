@@ -87,10 +87,10 @@ test("sticky mobile CTA bar is visible on mobile only", async ({ page, isMobile 
   }
 });
 
-test("butterfly takes flight into header and cube rotates to therapy scene", async ({ page }) => {
+test("butterfly rests atop hero therapy art and takes flight into header logo dock", async ({ page }) => {
   test.setTimeout(30000);
   await page.goto("/");
-  // Initial state: original butterfly rests in hero cube
+  // Initial state: original butterfly rests organically atop hero illustration
   const heroBf = page.locator("#hero-butterfly-static");
   await expect(heroBf).toBeVisible();
 
@@ -98,8 +98,8 @@ test("butterfly takes flight into header and cube rotates to therapy scene", asy
   // Starts empty before butterfly arrives
   await expect(headerLogo).toHaveCSS("opacity", "0");
 
-  const cubeTrack = page.locator("#hero-cube-track");
-  await expect(cubeTrack).toBeVisible();
+  const heroArtImg = page.locator(".hero-art-img");
+  await expect(heroArtImg).toBeVisible();
 
   // At 5.5s (mid-flight: 3.0s delay + 2.5s into 5.6s flight): verify flight stage is active and wings are flapping
   await page.waitForTimeout(5500);
@@ -120,8 +120,8 @@ test("butterfly takes flight into header and cube rotates to therapy scene", asy
   const headerDock = page.locator("#header-logo-dock");
   await expect(headerDock).toHaveClass(/merged/, { timeout: 10000 });
 
-  // 2. Cube has rotated to reveal the therapy session scene
-  await expect(cubeTrack).toHaveClass(/rotated/);
+  // 2. Line-art psychotherapy artwork remains continuously visible
+  await expect(heroArtImg).toBeVisible();
 
   // 3. Flight butterfly is cleanly hidden (preventing duplicate logos on viewport resize)
   const flightButterfly = page.locator("#flight-butterfly");

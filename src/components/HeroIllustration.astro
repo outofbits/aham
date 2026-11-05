@@ -1,11 +1,11 @@
 ---
 /**
- * HeroIllustration.astro — Elegant, organic Hero centerpiece derived directly
- * from the authentic Aaham emblem (aaham-logo-main.svg).
+ * HeroIllustration.astro — Elegant, organic Hero centerpiece with authentic
+ * Minimalist Psychotherapy Line Art (Untangling Thoughts).
  *
- * Face 1: Sanctuary Perch with live organic butterfly.
- * Face 2: High-definition Minimalist Psychotherapy Line Art (Untangling Thoughts)
- *         revealed after the butterfly takes flight to dock in the navbar.
+ * The golden butterfly perches naturally atop the illustration before taking
+ * leisurely flight along a gentle S-curve up into the header logo dock.
+ * The therapy artwork remains steadily grounded and visible at all times.
  */
 import { Image } from "astro:assets";
 import heroArt from "../assets/hero-untangle-art.jpg";
@@ -20,27 +20,21 @@ import heroArt from "../assets/hero-untangle-art.jpg";
   <div class="sanctuary-ring ring-outer"></div>
   <div class="sanctuary-ring ring-mid"></div>
 
-  <!-- Central 3D Cube Medallion -->
-  <div class="cube-viewport">
-    <div class="cube-track" id="hero-cube-track">
-      <!-- Face 1 (Front): Aaham Butterfly Sanctuary Perch -->
-      <div class="cube-face face-front">
-        <div class="emblem-inner" id="hero-butterfly-origin">
-          <!-- Sanctuary Perch Anchor: reserves exact space and perspective coordinates for the live butterfly -->
-          <div class="perch-anchor" aria-hidden="true"></div>
-        </div>
-      </div>
+  <!-- Central Sanctuary Art Frame -->
+  <div class="hero-art-viewport">
+    <div class="hero-art-frame">
+      <Image
+        src={heroArt}
+        alt="Minimalist continuous line art of two human profiles connected by a thread untangling from chaotic thoughts into a calm ball of yarn"
+        class="hero-art-img"
+        width={440}
+        height={440}
+        loading="eager"
+      />
 
-      <!-- Face 2 (Right Side): Minimalist Psychotherapy Line Art (Untangling Thoughts) -->
-      <div class="cube-face face-side">
-        <Image
-          src={heroArt}
-          alt="Minimalist continuous line art of two human profiles connected by a thread untangling from chaotic thoughts into a calm ball of yarn"
-          class="hero-art-img"
-          width={480}
-          height={480}
-          loading="eager"
-        />
+      <!-- Perch Anchor: Positioned organically above the illustration -->
+      <div class="perch-anchor-wrap" id="hero-butterfly-origin">
+        <div class="perch-anchor" aria-hidden="true"></div>
       </div>
     </div>
 
@@ -127,61 +121,37 @@ import heroArt from "../assets/hero-untangle-art.jpg";
     border-color: rgba(203, 147, 83, 0.25);
   }
 
-  /* ── 3D Cube Medallion Container ────────────────────────── */
-  .cube-viewport {
-    perspective: 1200px;
+  /* ── Line Art Therapy Artwork Frame ─────────────────────── */
+  .hero-art-viewport {
+    position: relative;
     width: 100%;
-    max-width: 360px;
+    max-width: 380px;
     aspect-ratio: 1 / 1;
-    position: relative;
     z-index: 3;
-    --cube-half: 180px;
-  }
-
-  .cube-track {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 1.25s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  .cube-track.rotated {
-    transform: rotateY(-90deg);
-  }
-
-  .cube-face {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 3rem;
-    background: linear-gradient(145deg, #ffffff, #faf6ee);
-    border: 2.5px solid var(--color-border);
-    box-shadow:
-      0 20px 40px -10px rgba(29, 45, 36, 0.1),
-      0 4px 16px rgba(203, 147, 83, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
   }
 
-  .face-front {
-    transform: rotateY(0deg) translateZ(var(--cube-half));
-  }
-
-  .face-side {
-    transform: rotateY(90deg) translateZ(var(--cube-half));
-    padding: var(--space-2);
-    background: #faf6ee;
+  .hero-art-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 2.75rem;
+    background: linear-gradient(145deg, #ffffff, #faf6ee);
+    border: 2px solid var(--color-border);
+    box-shadow:
+      0 20px 40px -10px rgba(29, 45, 36, 0.08),
+      0 4px 16px rgba(203, 147, 83, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
   }
 
   .hero-art-img {
-    width: 88%;
-    height: 88%;
+    width: 90%;
+    height: 90%;
     object-fit: contain;
     border-radius: 2.2rem;
     mix-blend-mode: multiply;
@@ -191,19 +161,19 @@ import heroArt from "../assets/hero-untangle-art.jpg";
     pointer-events: none;
   }
 
-  .emblem-inner {
-    width: 82%;
-    height: 82%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-3);
+  /* Perch anchor positioned organically atop the illustration (near the untangling thread / upper center) */
+  .perch-anchor-wrap {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 4;
   }
 
   .perch-anchor {
-    width: 260px;
-    height: 211px;
-    max-width: 100%;
+    width: 155px;
+    height: 126px;
     aspect-ratio: 260 / 211;
     pointer-events: none;
     opacity: 0;
@@ -275,12 +245,15 @@ import heroArt from "../assets/hero-untangle-art.jpg";
       width: 270px;
       height: 270px;
     }
-    .cube-viewport {
-      max-width: 280px;
-      --cube-half: 140px;
+    .hero-art-viewport {
+      max-width: 300px;
     }
-    .cube-face {
+    .hero-art-frame {
       border-radius: 2rem;
+    }
+    .perch-anchor {
+      width: 120px;
+      height: 97px;
     }
     .pill-bottom-right {
       display: none;
@@ -288,10 +261,6 @@ import heroArt from "../assets/hero-untangle-art.jpg";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cube-track {
-      transition: none !important;
-      transform: rotateY(-90deg) !important;
-    }
     .glow-gold,
     .glow-sage,
     .ring-outer,

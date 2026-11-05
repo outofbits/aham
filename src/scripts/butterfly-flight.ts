@@ -26,7 +26,6 @@ function initButterflyFlight() {
   const dock = document.getElementById("header-logo-dock");
   const stage = document.getElementById("butterfly-flight-stage");
   const flightButterfly = document.getElementById("flight-butterfly");
-  const cubeTrack = document.getElementById("hero-cube-track");
   const headerImg = dock?.querySelector<HTMLImageElement>(".brand-logo-img");
 
   if (!origin || !dock || !stage || !flightButterfly) {
@@ -37,7 +36,6 @@ function initButterflyFlight() {
 
   // Immediate completion helper (used for reduced motion or user nav clicks)
   function completeFlightImmediately() {
-    if (cubeTrack) cubeTrack.classList.add("rotated");
     if (headerImg) headerImg.style.opacity = "1";
     if (dock) dock.classList.add("merged");
     bf.classList.add("docking");
@@ -60,7 +58,6 @@ function initButterflyFlight() {
   const INITIAL_TILT = -28; // Elegant resting perch tilt towards the flight path
   const IDLE_MS = 3000; // 3.0s idle period: visitor absorbs hero & resting butterfly
   const FLIGHT_MS = 5600; // 5.6s leisurely flight time: slow, peaceful, natural
-  const CUBE_ROTATE_DELAY_MS = 450; // Cube turns 450ms after liftoff
 
   // Header frame starts empty waiting for its docked emblem
   if (headerImg) headerImg.style.opacity = "0";
@@ -112,7 +109,6 @@ function initButterflyFlight() {
   }
 
   let startTime: number | null = null;
-  let cubeRotated = false;
   let scrollAtLiftoff = 0;
 
   // Coordinates locked at liftoff
@@ -150,14 +146,6 @@ function initButterflyFlight() {
     const flightElapsed = elapsed - IDLE_MS;
     const rawProgress = Math.min(flightElapsed / FLIGHT_MS, 1);
     const t = easeInOutCubic(rawProgress);
-
-    // Trigger cube rotation 450ms after liftoff
-    if (!cubeRotated && flightElapsed >= CUBE_ROTATE_DELAY_MS) {
-      if (cubeTrack) {
-        cubeTrack.classList.add("rotated");
-      }
-      cubeRotated = true;
-    }
 
     // Scroll-resilient vector tracking: dynamically track fixed header dock and page scroll
     const scrollDelta = window.scrollY - scrollAtLiftoff;
