@@ -41,15 +41,15 @@
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Cabinet Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* Harmonious Modular Scale (1.25 Major Third base) */
-  --text-xs: 0.8125rem;                                    /* 13px — badges & micro hints */
-  --text-sm: 0.875rem;                                     /* 14px — labels & secondary text */
-  --text-base: 1rem;                                       /* 16px — standard body & inputs */
-  --text-md: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);       /* 16.8px - 18.4px — leads */
-  --text-lg: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem);      /* 18.4px - 20.8px — card titles */
-  --text-xl: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem);       /* 21.6px - 25.6px — h3 titles */
-  --text-2xl: clamp(1.75rem, 1.45rem + 1.1vw, 2.25rem);    /* 28px - 36px — h2 section titles */
-  --text-3xl: clamp(2.15rem, 1.75rem + 1.8vw, 3.25rem);    /* 34.4px - 52px — h1 hero display */
+  /* Harmonious Modular Scale (Mobile-First Fluid Typography) */
+  --text-xs: 0.8125rem;                                      /* 13px — badges & micro hints */
+  --text-sm: 0.875rem;                                       /* 14px — labels & secondary text */
+  --text-base: 1rem;                                         /* 16px — standard body & inputs */
+  --text-md: clamp(0.95rem, 0.9rem + 0.2vw, 1.075rem);       /* 15.2px - 17.2px — leads & subtitles */
+  --text-lg: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem);      /* 16.8px - 20px — card titles */
+  --text-xl: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);     /* 18.4px - 23.2px — h3 titles */
+  --text-2xl: clamp(1.35rem, 1.15rem + 0.9vw, 2rem);        /* 21.6px - 32px — h2 section titles */
+  --text-3xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);     /* 28px - 44px — h1 hero display */
 
   --leading-none: 1;
   --leading-tight: 1.15;

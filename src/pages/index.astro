@@ -344,7 +344,7 @@ const jsonLd = {
 
   .hero-quote-text {
     font-family: var(--font-heading);
-    font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.25rem);
+    font-size: clamp(0.925rem, 0.88rem + 0.25vw, 1.1rem);
     font-weight: 600;
     font-style: italic;
     line-height: 1.5;
@@ -357,7 +357,7 @@ const jsonLd = {
 
   .hero-quote-author {
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     font-style: normal;
     color: var(--color-blue, #3368A0);
@@ -365,8 +365,8 @@ const jsonLd = {
   }
 
   .hero-subheading {
-    font-size: 1.25rem;
-    line-height: 1.6;
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
     color: var(--color-text-muted);
     margin-bottom: var(--space-4);
   }
@@ -379,9 +379,17 @@ const jsonLd = {
   }
 
   .btn-large {
-    min-height: 3.4rem;
-    padding: 0.95rem 1.8rem;
-    font-size: 1.05rem;
+    min-height: 3rem;
+    padding: 0.85rem 1.6rem;
+    font-size: var(--text-base);
+  }
+
+  @media (min-width: 768px) {
+    .btn-large {
+      min-height: 3.25rem;
+      padding: 0.95rem 1.8rem;
+      font-size: 1.025rem;
+    }
   }
 
   .btn-arrow {
@@ -557,7 +565,7 @@ const jsonLd = {
 
   .quote-text {
     font-family: var(--font-heading);
-    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+    font-size: clamp(0.925rem, 0.88rem + 0.25vw, 1.1rem);
     font-weight: 600;
     font-style: italic;
     line-height: 1.5;

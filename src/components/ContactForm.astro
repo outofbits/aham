@@ -695,16 +695,23 @@ import { site } from "../content/site";
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    padding: 0.95rem 1.75rem;
+    padding: 0.85rem 1.6rem;
     background-color: var(--color-accent);
     color: #ffffff;
-    font-size: 1.05rem;
+    font-size: var(--text-base);
     font-weight: 700;
     border: none;
     border-radius: var(--radius-full);
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     box-shadow: 0 4px 14px rgba(22, 88, 35, 0.25);
+  }
+
+  @media (min-width: 768px) {
+    .btn-whatsapp-submit {
+      padding: 0.95rem 1.75rem;
+      font-size: 1.025rem;
+    }
   }
 
   .btn-whatsapp-submit:hover {
