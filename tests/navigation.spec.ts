@@ -58,6 +58,25 @@ test("header menu items and CTA button text size match footer menu items text si
   expect(scrolledCtaSize).toBe(footerSize);
 });
 
+test("CTA buttons maintain pure white text color on hover", async ({ page, isMobile }) => {
+  test.skip(!!isMobile, "Desktop-only test");
+  await page.goto("/");
+
+  const heroBtn = page.locator(".hero-actions a.btn-primary");
+  const headerBtn = page.locator(".header-cta-btn");
+
+  // Initial color
+  await expect(heroBtn).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(headerBtn).toHaveCSS("color", "rgb(255, 255, 255)");
+
+  // Hover states
+  await heroBtn.hover();
+  await expect(heroBtn).toHaveCSS("color", "rgb(255, 255, 255)");
+
+  await headerBtn.hover();
+  await expect(headerBtn).toHaveCSS("color", "rgb(255, 255, 255)");
+});
+
 test("desktop header behaves like dynamic island contracting from >1120px to 1120px on scroll", async ({
   page,
   isMobile,

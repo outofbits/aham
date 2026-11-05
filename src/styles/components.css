@@ -1,7 +1,8 @@
 /*  Component styles — Playful, pillowy buttons with subtle hover bounce.
  */
 
-.btn {
+.btn,
+a.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,7 +28,13 @@
   box-shadow: 0 4px 12px rgba(44, 110, 73, 0.15);
 }
 
-.btn:active {
+.btn:hover,
+a.btn:hover {
+  text-decoration: none;
+}
+
+.btn:active,
+a.btn:active {
   transform: scale(0.98);
 }
 
@@ -53,17 +60,31 @@
 }
 
 /* Primary Button: BetterHelp Green with warm bounce */
-.btn-primary {
+.btn-primary,
+a.btn-primary {
   background-color: var(--color-accent);
   color: #ffffff;
   border-color: var(--color-accent);
+  text-decoration: none;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+a.btn-primary:hover,
+.btn-primary:focus-visible,
+a.btn-primary:focus-visible {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
+  color: #ffffff;
+  text-decoration: none;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(44, 110, 73, 0.25);
+}
+
+.btn-primary:active,
+a.btn-primary:active {
+  background-color: var(--color-accent-hover);
+  color: #ffffff;
+  transform: scale(0.98);
 }
 
 /* Secondary Button: Chunky Outline */
