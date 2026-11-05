@@ -58,7 +58,7 @@ const navLinks = [
             ))
           }
           <li>
-            <a href="#crisis" class="crisis-link">
+            <a href={isHome ? "#crisis" : "/#crisis"} class="crisis-link">
               In crisis? Get help now&nbsp;→
             </a>
           </li>
@@ -69,7 +69,7 @@ const navLinks = [
     <!-- Divider Line -->
     <hr class="footer-divider" aria-hidden="true" />
 
-    <!-- Row 2: Address, Contact Info & Copyright -->
+    <!-- Row 2: Address, Contact Info, Legal Links & Copyright -->
     <div class="footer-row footer-bottom-row">
       <address class="footer-address">
         <span class="footer-info-line">
@@ -89,9 +89,16 @@ const navLinks = [
           <span class="info-value">Vishnu Clinical Lab, near Children's Park, Manalmantha, Ambikapuram, Palakkad, Kerala 678011</span>
         </span>
       </address>
-      <p class="footer-copyright">
-        &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
-      </p>
+      <div class="footer-bottom-right">
+        <div class="footer-legal-links">
+          <a href="/privacy" class="footer-legal-link">Privacy Policy</a>
+          <span class="footer-dot-divider" aria-hidden="true">&bull;</span>
+          <a href="/terms" class="footer-legal-link">Terms &amp; Conditions</a>
+        </div>
+        <p class="footer-copyright">
+          &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+        </p>
+      </div>
     </div>
   </div>
 </footer>
@@ -283,6 +290,36 @@ const navLinks = [
     color: var(--color-accent);
   }
 
+  .footer-bottom-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  .footer-legal-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.825rem;
+  }
+
+  .footer-legal-link {
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: color 0.2s ease;
+  }
+
+  .footer-legal-link:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-dot-divider {
+    color: var(--color-border);
+    user-select: none;
+  }
+
   .footer-copyright {
     margin: 0;
     white-space: nowrap;
@@ -305,6 +342,9 @@ const navLinks = [
       align-items: flex-start;
       gap: var(--space-3);
     }
-  }
+
+    .footer-bottom-right {
+      align-items: flex-start;
+    }
   }
 </style>

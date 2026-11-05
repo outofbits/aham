@@ -1,150 +1,89 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Breadcrumb from "../components/Breadcrumb.astro";
+/**
+ * privacy.astro — Privacy & Confidentiality Policy.
+ * Provides transparent, accessible information on medical privacy, data handling,
+ * consultation records, and zero-tracker commitment.
+ */
+import LegalPageLayout from "../components/LegalPageLayout.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout
-  title={`Privacy & Safety Commitment | ${site.name}`}
-  description={`How ${site.name} safeguards your personal information, communications, and confidentiality.`}
+<LegalPageLayout
+  title="Privacy Policy"
+  description={`How ${site.name} safeguards your personal information, communications, and psychological confidentiality.`}
+  tag="Privacy & Safety"
+  headline="Your privacy is sacred to our practice."
+  lastUpdated="Last updated: November 2026"
+  lead={`At ${site.name}, confidentiality is the foundation of effective therapy. This policy explains how we collect, protect, and handle your information when visiting our website or reaching out for consultation.`}
+  breadcrumbLabel="Privacy Policy"
 >
-  <article class="section privacy-page">
-    <div class="container max-measure">
-      <Breadcrumb items={[{ label: "Privacy Commitment" }]} />
-
-      <header class="privacy-header">
-        <span class="section-tag">Privacy &amp; Safety</span>
-        <h1 class="page-title">Your privacy is sacred to our practice.</h1>
-        <p class="page-lead">
-          Last updated: November 2026. This policy outlines how {site.name} collects, protects, and handles your information when visiting this website or requesting a consultation.
-        </p>
-      </header>
-
-      <div class="privacy-body">
-        <section class="privacy-section">
-          <h2>1. Outpatient Confidentiality &amp; Medical Privacy</h2>
-          <p>
-            As a licensed clinical psychology practice, our client relationships are governed by strict legal, ethical, and statutory confidentiality requirements. Once care begins, your health records and session communications are strictly protected under clinical privacy standards.
-          </p>
-          <p>
-            Please note: Initial website contact inquiries and contact forms are not encrypted health record portals. We ask that you do not include sensitive medical history, psychiatric records, or diagnostic details in website forms.
-          </p>
-        </section>
-
-        <section class="privacy-section">
-          <h2>2. No Advertising Pixels or Behavioral Tracking</h2>
-          <p>
-            We believe mental healthcare websites have no business tracking you across the internet. {site.name} intentionally does <strong>not</strong> use:
-          </p>
-          <ul>
-            <li>Facebook / Meta Pixel or advertising tracking tags</li>
-            <li>Google Ads retargeting or cross-site tracking cookies</li>
-            <li>Third-party data broker analytics</li>
-          </ul>
-          <p>
-            We use only lightweight, privacy-respecting website mechanics to ensure fast loading and responsive layout.
-          </p>
-        </section>
-
-        <section class="privacy-section">
-          <h2>3. Consultation Inquiries</h2>
-          <p>
-            When you complete our consultation request form or email us directly, we collect your name, email address, phone number (if provided), and preferred contact method. This information is used solely to schedule your initial phone conversation. We will never sell, rent, or share your contact information with third parties.
-          </p>
-        </section>
-
-        <section class="privacy-section">
-          <h2>4. Data Retention and Rights</h2>
-          <p>
-            If you reach out for an initial consultation and choose not to pursue ongoing sessions, your website inquiry details are permanently deleted from our communication logs. You may request the deletion of your consultation contact information at any time by emailing <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
-          </p>
-        </section>
-
-        <section class="privacy-section">
-          <h2>5. Contacting the Practice</h2>
-          <p>
-            If you have questions regarding this privacy policy or your information, please contact:
-          </p>
-          <div class="contact-box">
-            <strong>{site.name}</strong><br />
-            Attn: {site.practitioner.name}, {site.practitioner.credentials}<br />
-            Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
-            Address: {site.location.address}, {site.location.city}
-          </div>
-        </section>
-      </div>
+  <section class="legal-section">
+    <h2>1. Outpatient Confidentiality &amp; Psychological Care</h2>
+    <p>
+      As a clinical psychology practice led by {site.practitioner.name} ({site.practitioner.credentials}), all client relationships are governed by strict ethical, legal, and clinical confidentiality standards. Once care begins, your session discussions, clinical notes, and treatment records are kept strictly confidential.
+    </p>
+    <div class="legal-callout">
+      <strong>Confidentiality Boundaries:</strong> Your story stays between us. The only exceptions are those mandated by law or ethical practice: when there is an immediate, serious risk of harm to yourself or someone else, or when compelled by a valid court order. Nothing is shared with family, employers, or third parties without your explicit, written consent.
     </div>
-  </article>
-</BaseLayout>
+  </section>
 
-<style>
-  .privacy-page {
-    padding-block: var(--space-6);
-  }
+  <section class="legal-section">
+    <h2>2. Zero Advertising Pixels &amp; No Cross-Site Tracking</h2>
+    <p>
+      We strongly believe that mental health websites must not participate in surveillance advertising. {site.name} has a firm, uncompromising privacy policy regarding commercial tracking:
+    </p>
+    <ul>
+      <li><strong>No Meta (Facebook) Pixel:</strong> We do not track your website visits or transmit your browsing actions to social media platforms.</li>
+      <li><strong>No Google Retargeting / Ad Words:</strong> You will never be followed across the web with targeted advertisements because you visited our practice.</li>
+      <li><strong>No Third-Party Data Brokers:</strong> We do not sell, rent, monetize, or disclose your contact information to data brokers or marketing lists.</li>
+    </ul>
+    <p>
+      Our website uses only lightweight, essential mechanics to provide fast loading, responsive layouts, and accessible theme switching (light/dark mode stored locally on your device).
+    </p>
+  </section>
 
-  .privacy-header {
-    text-align: center;
-    margin-bottom: var(--space-6);
-  }
+  <section class="legal-section">
+    <h2>3. Information We Collect</h2>
+    <p>
+      We collect only the minimum necessary information to communicate with you and coordinate your psychological care:
+    </p>
+    <ul>
+      <li><strong>Consultation Inquiries:</strong> When you complete our consultation form, we receive your name, email address, optional phone number, preferred session format (individual, couples, or teen), preferred timing, and a brief message.</li>
+      <li><strong>Direct Inquiries:</strong> If you contact us via email or phone, we keep a record of your communication to respond to your inquiry and coordinate scheduling.</li>
+    </ul>
+    <div class="legal-callout">
+      <strong>Important Reminder:</strong> Standard website inquiry forms and unencrypted emails are intended for scheduling and general questions. Please do not include in-depth medical history, psychiatric records, or acute crisis details in initial website submissions.
+    </div>
+  </section>
 
-  .page-title {
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    margin-bottom: var(--space-3);
-  }
+  <section class="legal-section">
+    <h2>4. Tele-Mental Health &amp; Secure Video Sessions</h2>
+    <p>
+      For clients attending online counselling, sessions are conducted using encrypted, secure video platforms. Sessions are never recorded by the practice. We recommend that you join video consultations from a private, comfortable, and confidential space where you feel secure speaking freely.
+    </p>
+  </section>
 
-  .page-lead {
-    font-size: 1.15rem;
-    color: var(--color-text-muted);
-    line-height: 1.6;
-  }
+  <section class="legal-section">
+    <h2>5. Data Retention &amp; Your Rights</h2>
+    <p>
+      If you reach out for an initial consultation and decide not to proceed with therapy, your inquiry data is purged from our contact logs. If you begin clinical care, your clinical records are maintained securely in accordance with professional clinical guidelines.
+    </p>
+    <p>
+      You have the right to request access to the personal contact information we hold for you, request corrections, or request deletion of website inquiry submissions by contacting us directly.
+    </p>
+  </section>
 
-  .privacy-body {
-    background-color: var(--color-surface);
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: var(--space-5);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .privacy-section {
-    margin-bottom: var(--space-5);
-  }
-
-  .privacy-section:last-child {
-    margin-bottom: 0;
-  }
-
-  .privacy-section h2 {
-    font-size: 1.35rem;
-    color: var(--color-text);
-    margin-bottom: var(--space-2);
-  }
-
-  .privacy-section p {
-    font-size: 1rem;
-    color: var(--color-text-muted);
-    line-height: 1.7;
-    margin-bottom: var(--space-3);
-  }
-
-  .privacy-section ul {
-    margin-bottom: var(--space-3);
-    padding-left: var(--space-4);
-  }
-
-  .privacy-section li {
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-    line-height: 1.6;
-    margin-bottom: var(--space-1);
-  }
-
-  .contact-box {
-    background-color: var(--color-bg);
-    border: 1.5px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    padding: var(--space-3);
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-</style>
+  <section class="legal-section">
+    <h2>6. Contacting the Practice</h2>
+    <p>
+      If you have questions, concerns, or requests regarding this Privacy Policy or how your information is handled, please contact:
+    </p>
+    <div class="legal-contact-box">
+      <strong>{site.name}</strong><br />
+      Attn: {site.practitioner.name}, {site.practitioner.credentials}<br />
+      Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+      Phone: <a href={`tel:${site.contact.phone.replace(/\s+/g, "")}`}>{site.contact.phone}</a><br />
+      Location: {site.location.address}, {site.location.city}, {site.location.state} {site.location.postalCode}
+    </div>
+  </section>
+</LegalPageLayout>

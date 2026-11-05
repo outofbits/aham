@@ -3,14 +3,8 @@ import { site } from "../data/site";
 
 const ROUTES = [
   { path: "", priority: "1.0", changefreq: "weekly" },
-  { path: "services", priority: "0.9", changefreq: "monthly" },
-  { path: "about", priority: "0.8", changefreq: "monthly" },
-  { path: "contact", priority: "0.8", changefreq: "monthly" },
-  { path: "faq", priority: "0.7", changefreq: "monthly" },
-  { path: "assessment", priority: "0.7", changefreq: "monthly" },
-  { path: "crisis-help", priority: "0.6", changefreq: "monthly" },
-  { path: "privacy", priority: "0.3", changefreq: "yearly" },
-  { path: "accessibility", priority: "0.3", changefreq: "yearly" },
+  { path: "privacy", priority: "0.5", changefreq: "monthly" },
+  { path: "terms", priority: "0.5", changefreq: "monthly" },
 ];
 
 export const GET: APIRoute = () => {

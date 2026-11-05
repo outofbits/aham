@@ -4,14 +4,8 @@
 import { test, expect } from "@playwright/test";
 
 const SUBPAGES = [
-  { path: "/about", name: "About" },
-  { path: "/services", name: "Services & Fees" },
-  { path: "/faq", name: "FAQ" },
-  { path: "/contact", name: "Contact & Booking" },
-  { path: "/assessment", name: "Self-Reflection Check-In" },
-  { path: "/crisis-help", name: "Immediate Crisis Support" },
-  { path: "/privacy", name: "Privacy Commitment" },
-  { path: "/accessibility", name: "Accessibility Statement" },
+  { path: "/privacy", name: "Privacy Policy" },
+  { path: "/terms", name: "Terms & Conditions" },
 ];
 
 test.describe("Breadcrumb Navigation & Schema", () => {
@@ -51,7 +45,7 @@ test.describe("Breadcrumb Navigation & Schema", () => {
   }
 
   test("clicking Home breadcrumb navigates to homepage", async ({ page }) => {
-    await page.goto("/about");
+    await page.goto("/privacy");
     const homeLink = page.locator('nav[aria-label="Breadcrumb"]').getByRole("link", { name: "Home" });
     await homeLink.click();
     await expect(page).toHaveURL(/\/$/);

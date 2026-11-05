@@ -1,0 +1,104 @@
+---
+/**
+ * terms.astro — Terms & Conditions of Practice.
+ * Outlines the therapeutic agreement, scheduling and cancellation policies,
+ * fee transparency, emergency boundaries, and tele-mental health expectations.
+ */
+import LegalPageLayout from "../components/LegalPageLayout.astro";
+import { site } from "../data/site";
+---
+
+<LegalPageLayout
+  title="Terms & Conditions"
+  description={`Terms and conditions of service for ${site.name}, covering clinical boundaries, scheduling, cancellations, and tele-counselling.`}
+  tag="Agreement of Care"
+  headline="Terms of service & practice guidelines."
+  lastUpdated="Last updated: November 2026"
+  lead={`Welcome to ${site.name}. These terms outline our mutual expectations, scheduling guidelines, fee policies, and practice boundaries so we can maintain a safe, professional, and respectful therapeutic space.`}
+  breadcrumbLabel="Terms & Conditions"
+>
+  <section class="legal-section">
+    <h2>1. Scope of Service &amp; Clinical Practice</h2>
+    <p>
+      {site.name} provides professional outpatient psychological counselling and mental health consultations conducted by {site.practitioner.name} ({site.practitioner.credentials}). Services include individual counselling, couples counselling, teen support, and evidence-based approaches (such as Cognitive Behavioural Therapy, Rational Emotive Behaviour Therapy, and Motivational Interviewing).
+    </p>
+    <p>
+      Therapy is a collaborative process. While counselling helps untangle difficult emotions, build resilience, and discover clarity, outcomes depend on active mutual participation.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>2. Immediate Crisis &amp; Emergency Disclaimer</h2>
+    <div class="legal-callout-crisis">
+      <strong>Not for Emergencies:</strong> {site.name} is an outpatient counselling practice operating by pre-scheduled appointment during standard hours ({site.hours}). We do not provide 24/7 crisis response, immediate suicide prevention triage, or emergency psychiatric admission.
+    </div>
+    <p>
+      If you, a loved one, or someone you know is in immediate danger of self-harm, medical emergency, or harm to others, please immediately contact emergency services or reach out to accessible 24/7 mental health helplines:
+    </p>
+    <ul>
+      <li><strong>Tele-MANAS (Govt. of India):</strong> Call toll-free <code>14416</code> or <code>1800-891-4416</code> (24/7 multi-lingual support)</li>
+      <li><strong>KIRAN Mental Health Helpline:</strong> Call <code>1800-599-0019</code></li>
+      <li><strong>Emergency Services:</strong> Dial <code>112</code> or visit the nearest hospital casualty department</li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>3. Appointments, Scheduling &amp; Punctuality</h2>
+    <p>
+      Consultations are scheduled in advance via our website form, direct email, or phone. Standard individual therapy sessions are 50 minutes in duration.
+    </p>
+    <ul>
+      <li><strong>Punctuality:</strong> Because subsequent sessions are booked back-to-back, arriving late will shorten your session time to ensure the next client is seen promptly.</li>
+      <li><strong>Online Video Etiquette:</strong> For video sessions, please ensure a stable internet connection and choose a private room where you will not be overheard or interrupted.</li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>4. Cancellation &amp; Rescheduling Policy</h2>
+    <p>
+      Your appointment time is reserved exclusively for you. If you need to reschedule or cancel a session, we kindly request a minimum of <strong>24 hours' advance notice</strong>.
+    </p>
+    <p>
+      This advance notice allows us to offer the open time slot to other individuals awaiting care. In cases of unforeseen medical emergencies or acute illness, exceptions are handled with compassion on an individual basis.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>5. Transparent Fees &amp; Payment Terms</h2>
+    <p>
+      We believe therapy pricing should be simple and transparent.
+    </p>
+    <ul>
+      <li><strong>Pay-per-Session:</strong> Payment is collected on a per-session basis, with exact pricing shared upfront prior to your first appointment with zero hidden surprises or lock-in contracts.</li>
+      <li><strong>Payment Methods:</strong> We accept standard direct bank transfers, UPI, and digital payments as confirmed during booking.</li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>6. Confidentiality &amp; Ethical Boundaries</h2>
+    <p>
+      All therapeutic interactions, session contents, and consultation records are strictly protected under clinical privacy standards. Information is not disclosed without your informed written consent, except in legal and clinical situations involving imminent danger of serious physical harm or statutory mandatory reporting requirements.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>7. Website Content &amp; Intellectual Property</h2>
+    <p>
+      All content on this website — including text, brand graphics, line art illustrations, interactive elements, and logos — is the intellectual property of {site.name} or used with permission. Website content is provided for informational and educational purposes only and does not substitute for individualized medical or clinical diagnosis.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>8. Practice Contact &amp; Questions</h2>
+    <p>
+      For any questions about these terms or our clinical agreement, please reach out to us:
+    </p>
+    <div class="legal-contact-box">
+      <strong>{site.name}</strong><br />
+      Attn: {site.practitioner.name}, {site.practitioner.credentials}<br />
+      Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+      Phone: <a href={`tel:${site.contact.phone.replace(/\s+/g, "")}`}>{site.contact.phone}</a><br />
+      Address: {site.location.address}, {site.location.city}, {site.location.state} {site.location.postalCode}
+    </div>
+  </section>
+</LegalPageLayout>

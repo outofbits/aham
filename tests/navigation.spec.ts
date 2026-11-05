@@ -77,6 +77,14 @@ test("footer has crisis help link", async ({ page }) => {
   await expect(crisisLink).toBeVisible();
 });
 
+test("footer has privacy policy and terms links", async ({ page }) => {
+  await page.goto("/");
+  const privacyLink = page.locator('footer a[href="/privacy"]');
+  const termsLink = page.locator('footer a[href="/terms"]');
+  await expect(privacyLink).toBeVisible();
+  await expect(termsLink).toBeVisible();
+});
+
 test("sticky mobile CTA bar is visible on mobile only", async ({ page, isMobile }) => {
   await page.goto("/");
   const stickyBar = page.locator(".sticky-mobile-bar");

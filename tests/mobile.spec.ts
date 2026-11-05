@@ -41,12 +41,12 @@ test.describe("Mobile viewport tests (360px)", () => {
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("hero sanctuary cube scales down responsively on 360px screen", async ({ page }) => {
+  test("hero art frame scales down responsively on 360px screen", async ({ page }) => {
     await page.goto("/");
-    const cubeViewport = page.locator(".cube-viewport");
-    await expect(cubeViewport).toBeVisible();
+    const artViewport = page.locator(".hero-art-viewport");
+    await expect(artViewport).toBeVisible();
 
-    const box = await cubeViewport.boundingBox();
+    const box = await artViewport.boundingBox();
     expect(box).not.toBeNull();
     if (box) {
       // Must not exceed screen width with padding
@@ -61,7 +61,7 @@ test.describe("Mobile viewport tests (360px)", () => {
     const headerLogo = page.locator("#header-logo-dock .brand-logo-img");
     await expect(headerLogo).toHaveCSS("opacity", "1");
 
-    const cubeTrack = page.locator("#hero-cube-track");
-    await expect(cubeTrack).toHaveClass(/rotated/);
+    const heroArtImg = page.locator(".hero-art-img");
+    await expect(heroArtImg).toBeVisible();
   });
 });

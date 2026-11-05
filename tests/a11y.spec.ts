@@ -6,14 +6,8 @@ import AxeBuilder from "@axe-core/playwright";
 
 const PAGES = [
   { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Services", path: "/services" },
-  { name: "Contact", path: "/contact" },
-  { name: "FAQ", path: "/faq" },
-  { name: "Assessment", path: "/assessment" },
-  { name: "Crisis Help", path: "/crisis-help" },
-  { name: "Privacy", path: "/privacy" },
-  { name: "Accessibility", path: "/accessibility" },
+  { name: "Privacy Policy", path: "/privacy" },
+  { name: "Terms & Conditions", path: "/terms" },
   { name: "404", path: "/404" },
 ];
 

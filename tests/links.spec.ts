@@ -5,14 +5,8 @@ import { test, expect } from "@playwright/test";
 
 const ROUTES = [
   "/",
-  "/about",
-  "/services",
-  "/contact",
-  "/faq",
-  "/assessment",
-  "/crisis-help",
   "/privacy",
-  "/accessibility",
+  "/terms",
   "/404",
 ];
 
