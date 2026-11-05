@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { site } from "../data/site";
+import { site } from "../content/site";
 
 export const GET: APIRoute = () => {
   const baseURL = site.url.replace(/\/$/, "");

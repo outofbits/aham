@@ -11,8 +11,7 @@ export const site = {
   name: "Aaham",
 
   /** Site tagline / meta description fallback */
-  tagline:
-    "Mind and wellness",
+  tagline: "Mind and wellness",
 
   /** Practitioner */
   practitioner: {
@@ -74,5 +73,29 @@ export const site = {
 
   /** Booking method */
   bookingMethod: "Email contact form (no scheduler yet)",
+
+  /** Frequently asked questions */
+  faqs: [
+    {
+      question: "How does online counselling work?",
+      answer:
+        "Easy! Fill in a quick form, pick a time that suits you, and join a secure video call from your favourite cozy corner.",
+    },
+    {
+      question: "What are the payment options?",
+      answer:
+        "Simple and transparent. Pay per session, with pricing shared upfront and zero surprises. Just ask us when you book.",
+    },
+    {
+      question: "Individual, Couples or Teen counselling: which one is for me?",
+      answer:
+        "Individual counselling is all about you and your growth. Couples counselling is for partners who want to understand each other better. Teen counselling is a supportive space just for young people, with parents involved when it helps.",
+    },
+    {
+      question: "Is what I share kept private?",
+      answer:
+        "Absolutely. Your story stays between us, except when safety is at risk or the law requires otherwise. Nothing is shared without your consent.",
+    },
+  ],
 } as const;
 

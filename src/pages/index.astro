@@ -5,8 +5,7 @@
  * organic curves, warm colors, and friendly micro-interactions.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site } from "../data/site";
-import { getCollection, render } from "astro:content";
+import { site } from "../content/site";
 import FAQItem from "../components/FAQItem.astro";
 import ContactForm from "../components/ContactForm.astro";
 import StickyMobileCTA from "../components/StickyMobileCTA.astro";
@@ -18,9 +17,6 @@ import MissionSection from "../components/MissionSection.astro";
 import VisionSection from "../components/VisionSection.astro";
 import { Image } from "astro:assets";
 import sakthiImg from "../assets/sakthi-sundaram-main.svg";
-
-const faqList = await getCollection("faq");
-faqList.sort((a, b) => a.data.order - b.data.order);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -220,14 +216,11 @@ const jsonLd = {
       </div>
 
       <div class="faq-accordion-box">
-        {faqList.map(async (item) => {
-          const { Content } = await render(item);
-          return (
-            <FAQItem question={item.data.question}>
-              <Content />
-            </FAQItem>
-          );
-        })}
+        {site.faqs.map((item) => (
+          <FAQItem question={item.question}>
+            <p>{item.answer}</p>
+          </FAQItem>
+        ))}
       </div>
     </div>
   </section>

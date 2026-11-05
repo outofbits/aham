@@ -55,7 +55,7 @@
 
 All practice information (practitioner name, license number, clinic address, email, phone, session fees, and booking links) is centralized in a single source of truth:
 
-👉 **[`src/data/site.ts`](src/data/site.ts)**
+👉 **[`src/content/site.ts`](src/content/site.ts)**
 
 Editing this file automatically updates the Header, Footer, Hero, Contact card, Meta tags, and Schema.org JSON-LD across every page on the site.
 

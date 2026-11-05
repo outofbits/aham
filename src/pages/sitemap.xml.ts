@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { site } from "../data/site";
+import { site } from "../content/site";
 
 const ROUTES = [
   { path: "", priority: "1.0", changefreq: "weekly" },
