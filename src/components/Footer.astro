@@ -215,12 +215,16 @@ const navLinks = [
     font-weight: 600;
     color: var(--color-text-muted);
     text-decoration: none;
-    transition: color 0.2s ease;
+    display: inline-block;
+    transition:
+      color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .footer-nav-link:hover {
-    color: var(--color-text);
-    text-decoration: underline;
+    color: var(--color-accent);
+    transform: translateY(-1px);
+    text-decoration: none;
   }
 
   .crisis-link {
@@ -229,11 +233,16 @@ const navLinks = [
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 0.15em;
-    transition: color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    transition:
+      color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .crisis-link:hover {
     color: var(--color-accent-hover);
+    transform: translateX(2px);
   }
 
   /* ── Divider ─────────────────────────────────────────────── */
@@ -283,11 +292,14 @@ const navLinks = [
     color: var(--color-text);
     text-decoration: underline;
     text-underline-offset: 0.15em;
-    transition: color 0.2s ease;
+    transition:
+      color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      text-underline-offset 0.2s ease;
   }
 
   .footer-contact-link:hover {
     color: var(--color-accent);
+    text-underline-offset: 0.25em;
   }
 
   .footer-bottom-right {
@@ -308,11 +320,14 @@ const navLinks = [
     color: var(--color-text-muted);
     text-decoration: underline;
     text-underline-offset: 0.15em;
-    transition: color 0.2s ease;
+    transition:
+      color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      text-underline-offset 0.2s ease;
   }
 
   .footer-legal-link:hover {
     color: var(--color-accent);
+    text-underline-offset: 0.25em;
   }
 
   .footer-dot-divider {

@@ -17,8 +17,12 @@ import { site } from "../data/site";
       Fill out the fields below to help us understand your needs. Submitting prepares a structured message sent directly to <strong>{site.practitioner.name}</strong> on WhatsApp.
     </p>
     <p class="privacy-note">
-      <span class="lock-icon" aria-hidden="true">🔒</span>
-      <span>Your responses are confidential and handled directly by the practitioner.</span>
+      <span class="privacy-shield-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </span>
+      <span>Confidential intake handled directly by the practitioner.</span>
     </p>
   </div>
 
@@ -322,6 +326,7 @@ import { site } from "../data/site";
           </svg>
         </span>
         <span>Continue on WhatsApp</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
       </button>
     </div>
 
@@ -387,6 +392,12 @@ import { site } from "../data/site";
     display: flex;
     align-items: center;
     gap: 0.4rem;
+  }
+
+  .privacy-shield-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-accent);
   }
 
   /* ── Fieldsets ────────────────────────────────────────────── */
@@ -609,6 +620,18 @@ import { site } from "../data/site";
     background-color: #05463e;
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(7, 94, 84, 0.4);
+  }
+
+  .btn-whatsapp-submit:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-whatsapp-submit:active {
+    transform: translateY(0);
+  }
+
+  .btn-whatsapp-submit:active .btn-arrow {
+    transform: translateX(2px);
   }
 
   .btn-wa-icon {

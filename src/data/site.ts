@@ -50,7 +50,7 @@ export const site = {
 
   /** Primary call to action */
   cta: {
-    label: "Book a free consultation",
+    label: "Get Help",
     href: "#contact",
   },
 
