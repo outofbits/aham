@@ -65,7 +65,7 @@ if (form && statusDiv) {
 
       if (response.ok) {
         statusDiv.className = "form-status success";
-        statusDiv.textContent = "Thank you! Your message has been sent. Dr. Morgan will get back to you within 1-2 business days.";
+        statusDiv.textContent = "Thank you! Your message has been sent. Sakthi Sundaram will get back to you within 1-2 business days.";
         form.reset();
       } else {
         statusDiv.className = "form-status error";

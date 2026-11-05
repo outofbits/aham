@@ -1,0 +1,112 @@
+---
+/**
+ * CurvyDivider.astro — Smooth, organic wave section divider.
+ *
+ * Replaces harsh straight border lines with calming, gentle sanctuary curves
+ * between sections. Blends seamlessly between fromColor and toColor with a
+ * subtle tactile border hairline.
+ */
+interface Props {
+  fromColor?: string;
+  toColor?: string;
+  variant?: "wave-1" | "wave-2";
+  flipX?: boolean;
+  height?: string;
+  class?: string;
+}
+
+const {
+  fromColor = "var(--color-bg)",
+  toColor = "var(--color-bg-alt)",
+  variant = "wave-1",
+  flipX = false,
+  height = "52px",
+  class: className = "",
+} = Astro.props;
+---
+
+<div
+  class:list={["curvy-divider", { "flip-x": flipX }, className]}
+  style={`--divider-height: ${height};`}
+  aria-hidden="true"
+>
+  {variant === "wave-1" ? (
+    <svg
+      class="curvy-divider-svg"
+      viewBox="0 0 1440 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+    >
+      <!-- Upper Section Fill -->
+      <path
+        d="M0,0 L1440,0 L1440,32 C1360,20 1240,60 1080,44 C720,6 360,56 0,26 Z"
+        fill={fromColor}
+      />
+      <!-- Lower Section Fill -->
+      <path
+        d="M0,26 C360,56 720,6 1080,44 C1240,60 1360,20 1440,32 L1440,64 L0,64 Z"
+        fill={toColor}
+      />
+      <!-- Gentle Hairline Boundary -->
+      <path
+        d="M0,26 C360,56 720,6 1080,44 C1240,60 1360,20 1440,32"
+        stroke="var(--color-border)"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        opacity="0.85"
+      />
+    </svg>
+  ) : (
+    <svg
+      class="curvy-divider-svg"
+      viewBox="0 0 1440 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+    >
+      <!-- Upper Section Fill -->
+      <path
+        d="M0,0 L1440,0 L1440,28 C1320,48 1140,0 840,22 C540,58 280,12 0,38 Z"
+        fill={fromColor}
+      />
+      <!-- Lower Section Fill -->
+      <path
+        d="M0,38 C280,12 540,58 840,22 C1140,0 1320,48 1440,28 L1440,64 L0,64 Z"
+        fill={toColor}
+      />
+      <!-- Gentle Hairline Boundary -->
+      <path
+        d="M0,38 C280,12 540,58 840,22 C1140,0 1320,48 1440,28"
+        stroke="var(--color-border)"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        opacity="0.85"
+      />
+    </svg>
+  )}
+</div>
+
+<style>
+  .curvy-divider {
+    width: 100%;
+    height: var(--divider-height, 52px);
+    overflow: hidden;
+    line-height: 0;
+    display: block;
+    pointer-events: none;
+    position: relative;
+    z-index: 2;
+    margin: 0;
+  }
+
+  .curvy-divider-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .curvy-divider.flip-x .curvy-divider-svg {
+    transform: scaleX(-1);
+  }
+</style>

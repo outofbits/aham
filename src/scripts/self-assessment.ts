@@ -39,7 +39,7 @@ const TIERS: Record<"mild" | "moderate" | "significant", FeedbackTier> = {
     description:
       "You don't have to white-knuckle your way through this alone. Reaching out for professional, compassionate support can help take the weight off your shoulders and give your nervous system permission to rest.",
     actions: [
-      "Book a free 15-minute consultation call with Dr. Alex Morgan to discuss personalized care.",
+      "Book a free 15-minute consultation call with Sakthi Sundaram S to discuss personalized care.",
       "Use our sensory box-breathing tool right now to help slow racing thoughts.",
       "Remember: Asking for help is not a failure of willpower; it is an act of self-preservation.",
     ],

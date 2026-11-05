@@ -8,6 +8,7 @@
 import { site } from "../data/site";
 import { Image } from "astro:assets";
 import logoImg from "../assets/aaham-logo-main.svg";
+import CurvyDivider from "./CurvyDivider.astro";
 
 const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "";
 
@@ -21,6 +22,9 @@ const navLinks = [
 ---
 
 <footer class="site-footer">
+  <!-- Curvy Wave Partition into Footer -->
+  <CurvyDivider fromColor="var(--color-bg)" toColor="var(--color-surface)" variant="wave-2" height="48px" />
+
   <div class="container footer-container">
     <!-- Row 1: Brand Lockup & Section Navigation -->
     <div class="footer-row footer-top-row">
@@ -96,9 +100,7 @@ const navLinks = [
   .site-footer {
     background-color: var(--color-surface);
     color: var(--color-text);
-    border-top: 1.5px solid var(--color-border);
-    padding-block: var(--space-5);
-    margin-top: var(--space-6);
+    padding-bottom: var(--space-5);
   }
 
   .footer-container {

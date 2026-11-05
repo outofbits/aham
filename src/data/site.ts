@@ -16,10 +16,12 @@ export const site = {
 
   /** Practitioner */
   practitioner: {
-    name: "Dr. Alex Morgan",
+    name: "Sakthi Sundaram S",
     credentials:
-      "Licensed Clinical Psychologist, LIC-000000, Placeholder State Board of Psychology",
-    title: "Licensed Clinical Psychologist",
+      "Psychologist | MSc Clinical Psychology (Amity University)",
+    title: "Psychologist",
+    quote: "You don't have to carry it all alone. Come as you are, I'll listen.",
+    bio: "Sakthi Sundaram S is a psychologist with an MSc in Clinical Psychology and over 2 years of experience at Nandhavanam Hospital, Ottapalam. From one-on-one counselling and group CBT to teen support, she uses CBT, REBT and Motivational Interviewing techniques. Her approach is warm, practical and personal.",
   },
 
   /** Location */
