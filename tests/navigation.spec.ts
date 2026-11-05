@@ -28,71 +28,34 @@ test("header navigation links exist on desktop", async ({ page, isMobile }) => {
   await expect(nav.getByRole("link", { name: "Contact" })).toBeVisible();
 });
 
-test("desktop header takes 70% width initially with justify-between layout and shrinks past hero section", async ({
+test("header menu items and CTA button text size match footer menu items text size", async ({
   page,
   isMobile,
 }) => {
   test.skip(!!isMobile, "Desktop-only test");
   await page.goto("/");
 
-  const container = page.locator(".header-container");
-  const navbarPill = page.locator(".navbar-pill");
   const firstNavLink = page.locator(".nav-link").first();
   const ctaBtn = page.locator(".header-cta-btn");
   const footerNavLink = page.locator(".footer-nav-link").first();
 
-  // Initial state (at top of page / over hero):
-  // 1. Not scrolled
-  await expect(navbarPill).not.toHaveClass(/scrolled/);
-  await expect(container).not.toHaveClass(/scrolled/);
-
-  // 2. Initial expanded text size (~1.05rem = 16.8px)
-  const initialNavSize = await firstNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
-  const initialCtaSize = await ctaBtn.evaluate((el) => window.getComputedStyle(el).fontSize);
-  expect(parseFloat(initialNavSize)).toBeGreaterThan(16);
-  expect(parseFloat(initialCtaSize)).toBeGreaterThan(16);
-
-  // 3. Initial width: header container takes 70% width on desktop
-  const initialContainerWidth = await container.evaluate((el) => el.getBoundingClientRect().width);
-  const viewportWidth = await page.evaluate(() => window.innerWidth);
-  const widthRatio = initialContainerWidth / viewportWidth;
-  expect(widthRatio).toBeGreaterThanOrEqual(0.65);
-  expect(widthRatio).toBeLessThanOrEqual(0.75);
-
-  // 4. Still unscrolled while reading inside the hero section (e.g. 250px)
-  await page.evaluate(() => window.scrollTo(0, 250));
-  await page.waitForTimeout(200);
-  await expect(navbarPill).not.toHaveClass(/scrolled/);
-
-  // 5. Scroll past the hero section (e.g. 1100px)
-  await page.evaluate(() => window.scrollTo(0, 1100));
-  await page.waitForTimeout(400);
-
-  // Scrolled state: navbar-pill and container have scrolled class
-  await expect(navbarPill).toHaveClass(/scrolled/);
-  await expect(container).toHaveClass(/scrolled/);
-
-  // Container width contracts back to compact island size
-  const scrolledContainerWidth = await container.evaluate((el) => el.getBoundingClientRect().width);
-  expect(scrolledContainerWidth).toBeLessThan(initialContainerWidth);
-
-  // Font size matches footer nav link (0.9rem = 14.4px)
-  const scrolledNavSize = await firstNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
-  const scrolledCtaSize = await ctaBtn.evaluate((el) => window.getComputedStyle(el).fontSize);
+  const navSize = await firstNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
+  const ctaSize = await ctaBtn.evaluate((el) => window.getComputedStyle(el).fontSize);
   const footerSize = await footerNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
 
+  // Both header nav links and CTA button match the footer nav links (0.9rem = 14.4px)
+  expect(navSize).toBe(footerSize);
+  expect(ctaSize).toBe(footerSize);
+  expect(parseFloat(navSize)).toBeCloseTo(14.4, 0);
+
+  // Verify size remains constant regardless of scroll
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await page.waitForTimeout(100);
+
+  const scrolledNavSize = await firstNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
+  const scrolledCtaSize = await ctaBtn.evaluate((el) => window.getComputedStyle(el).fontSize);
   expect(scrolledNavSize).toBe(footerSize);
   expect(scrolledCtaSize).toBe(footerSize);
-
-  // Scroll back to top
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(400);
-
-  // Returns back to initial enlarged size and width
-  await expect(navbarPill).not.toHaveClass(/scrolled/);
-  await expect(container).not.toHaveClass(/scrolled/);
-  const returnedNavSize = await firstNavLink.evaluate((el) => window.getComputedStyle(el).fontSize);
-  expect(returnedNavSize).toBe(initialNavSize);
 });
 
 test("mobile menu toggle opens navigation", async ({ page, isMobile }) => {

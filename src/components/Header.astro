@@ -106,7 +106,6 @@ const navLinks = [
 
 <script src="../scripts/mobile-menu.ts"></script>
 <script src="../scripts/theme-toggle.ts"></script>
-<script src="../scripts/header-scroll.ts"></script>
 
 <style>
   .header-outer {
@@ -114,17 +113,11 @@ const navLinks = [
     top: var(--space-3);
     z-index: 1000;
     pointer-events: none;
-    transition: top 0.35s cubic-bezier(0.25, 1, 0.5, 1);
   }
 
   .header-container {
-    width: 100%;
     max-width: 70rem;
     padding-inline: var(--space-3);
-    margin-inline: auto;
-    transition:
-      width 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-      max-width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   }
 
   .navbar-pill {
@@ -139,16 +132,7 @@ const navLinks = [
     border-radius: var(--radius-full);
     padding: 0.45rem 0.65rem 0.45rem 1rem;
     box-shadow: var(--shadow-card);
-    transition:
-      padding 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-      background-color 0.35s ease,
-      border-color 0.35s ease,
-      box-shadow 0.35s ease;
-  }
-
-  .navbar-pill.scrolled {
-    padding: 0.35rem 0.65rem 0.35rem 1rem;
-    box-shadow: 0 8px 24px -4px rgba(29, 45, 36, 0.12), 0 2px 8px rgba(29, 45, 36, 0.06);
+    transition: all 0.25s ease;
   }
 
   /* ── Brand Logo & Stacked Name / Tagline Lockup ────────── */
@@ -271,35 +255,22 @@ const navLinks = [
   }
 
   .nav-link {
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--color-text-muted);
     text-decoration: none;
-    padding: 0.5rem 1.05rem;
+    padding: 0.45rem 0.95rem;
     border-radius: var(--radius-full);
     display: inline-flex;
     align-items: center;
-    min-height: 2.65rem;
-    transition:
-      font-size 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      padding 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      min-height 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      color 0.2s ease,
-      background-color 0.2s ease,
-      transform 0.2s ease;
+    min-height: 2.35rem;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .nav-link:hover {
     color: var(--color-accent);
     background-color: var(--color-accent-light);
     transform: translateY(-1px);
-  }
-
-  /* Scrolled State: Smoothly shrinks to exact footer nav text size (0.9rem) */
-  .navbar-pill.scrolled .nav-link {
-    font-size: 0.9rem;
-    padding: 0.38rem 0.85rem;
-    min-height: 2.35rem;
   }
 
   /* ── Header Right & CTA ─────────────────────────────────── */
@@ -327,22 +298,13 @@ const navLinks = [
   }
 
   .desktop-theme-btn {
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    font-size: 1.15rem;
-    transition:
-      width 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      height 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      font-size 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      background-color 0.25s ease,
-      border-color 0.25s ease;
-  }
-
-  .navbar-pill.scrolled .desktop-theme-btn {
     width: 2.35rem;
     height: 2.35rem;
+    padding: 0;
     font-size: 1.05rem;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
   }
 
   .desktop-theme-btn:hover {
@@ -373,49 +335,29 @@ const navLinks = [
   }
 
   .header-cta-btn {
-    padding: 0.65rem 1.35rem;
-    font-size: 1.05rem;
-    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    font-size: 0.9rem;
+    min-height: 2.35rem;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     transition:
-      font-size 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      padding 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      min-height 0.35s cubic-bezier(0.25, 1, 0.5, 1),
       background-color 0.2s ease,
       transform 0.2s ease;
-  }
-
-  /* Scrolled State: Smoothly shrinks CTA button text to exact footer nav text size (0.9rem) */
-  .navbar-pill.scrolled .header-cta-btn {
-    font-size: 0.9rem;
-    padding: 0.45rem 1.1rem;
-    min-height: 2.35rem;
   }
 
   .arrow-circle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.4rem;
-    height: 1.4rem;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.25);
-    font-size: 0.85rem;
-    line-height: 1;
-    transition:
-      width 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      height 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      font-size 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-      transform 0.2s ease;
-  }
-
-  .navbar-pill.scrolled .arrow-circle {
     width: 1.25rem;
     height: 1.25rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.25);
     font-size: 0.75rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
   }
 
   .header-cta-btn:hover .arrow-circle {
@@ -543,128 +485,9 @@ const navLinks = [
       display: none;
     }
 
-    /* Initial state: Takes ~70% width over the hero section */
-    .header-container {
-      width: 70%;
-      max-width: 76rem;
-      min-width: 54rem;
-    }
-
-    /* Scrolled past hero section: Returns to compact island size */
-    .header-container.scrolled,
-    .header-outer.scrolled .header-container {
-      width: fit-content;
-      max-width: 52rem;
-      min-width: 0;
-    }
-
-    .navbar-pill {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.6rem 1.35rem;
-    }
-
-    .navbar-pill.scrolled {
-      padding: 0.35rem 0.65rem 0.35rem 1rem;
-      gap: 1.25rem;
-      box-shadow: 0 8px 24px -4px rgba(29, 45, 36, 0.12), 0 2px 8px rgba(29, 45, 36, 0.06);
-    }
-
-    /* 3 Items Justify-Between:
-       1. Logo (Brand Lockup on left)
-       2. Menu Items (Centered in middle)
-       3. Darkmode toggle + CTA button (on right)
-    */
-    .brand {
-      flex-shrink: 0;
-    }
-
     .nav-menu {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex: 1 1 auto;
-      margin-inline: var(--space-4);
-      transition: margin 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    .navbar-pill.scrolled .nav-menu {
-      flex: 0 1 auto;
-      margin-inline: var(--space-2);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      transition: gap 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    .navbar-pill.scrolled .nav-links {
-      gap: 0.25rem;
-    }
-
-    .header-right {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      transition: gap 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    .navbar-pill.scrolled .header-right {
-      gap: 0.5rem;
-    }
-
-    /* Enlarged at rest, smoothly shrinks to exact footer size (0.9rem) on scroll */
-    .nav-link {
-      font-size: 1.05rem;
-      padding: 0.5rem 1.05rem;
-      min-height: 2.65rem;
-    }
-
-    .navbar-pill.scrolled .nav-link {
-      font-size: 0.9rem;
-      padding: 0.38rem 0.8rem;
-      min-height: 2.35rem;
-    }
-
-    .header-cta-btn {
-      font-size: 1.05rem;
-      padding: 0.65rem 1.35rem;
-      min-height: 2.75rem;
-    }
-
-    .navbar-pill.scrolled .header-cta-btn {
-      font-size: 0.9rem;
-      padding: 0.45rem 1.1rem;
-      min-height: 2.35rem;
-    }
-
-    .desktop-theme-btn {
-      width: 2.65rem;
-      height: 2.65rem;
-      font-size: 1.15rem;
-    }
-
-    .navbar-pill.scrolled .desktop-theme-btn {
-      width: 2.35rem;
-      height: 2.35rem;
-      font-size: 1.05rem;
-    }
-
-    .arrow-circle {
-      width: 1.4rem;
-      height: 1.4rem;
-      font-size: 0.85rem;
-    }
-
-    .navbar-pill.scrolled .arrow-circle {
-      width: 1.25rem;
-      height: 1.25rem;
-      font-size: 0.75rem;
     }
   }
 </style>
