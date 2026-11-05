@@ -9,7 +9,6 @@ import { site } from "../data/site";
 import { getCollection, render } from "astro:content";
 import FAQItem from "../components/FAQItem.astro";
 import ContactForm from "../components/ContactForm.astro";
-import CrisisNote from "../components/CrisisNote.astro";
 import StickyMobileCTA from "../components/StickyMobileCTA.astro";
 import HeroIllustration from "../components/HeroIllustration.astro";
 import Typewriter from "../components/Typewriter.astro";
@@ -190,37 +189,18 @@ const jsonLd = {
 
   <!-- 5. CONSULTATION & WHATSAPP SCHEDULING -->
   <section class="section contact-section" id="contact">
-    <div class="container">
-      <div class="contact-layout">
-        <!-- Reassuring Side Copy -->
-        <div class="contact-sidebar">
-          <span class="section-tag">Begin Today</span>
-          <h2 class="section-title">Let's talk about what's going on.</h2>
-          <p class="contact-lead">
-            Booking a consultation doesn't obligate you to start therapy. It's simply a supportive, low-pressure conversation to see if this feels right for you.
-          </p>
+    <div class="container contact-container">
+      <div class="section-header contact-header">
+        <span class="section-tag">Begin Today</span>
+        <h2 class="section-title">Let's talk about what's going on.</h2>
+        <p class="section-lead">
+          Booking a consultation doesn't obligate you to start therapy. It's simply a supportive, low-pressure conversation to see if this feels right for you.
+        </p>
+      </div>
 
-          <div class="practice-direct-card">
-            <h3>{site.name}</h3>
-            <p>
-              <strong>Direct Email:</strong> <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
-              <strong>Phone:</strong> <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
-            </p>
-            <p class="subtle-text">
-              Hours: {site.hours}<br />
-              Location: {site.location.address}, {site.location.city}
-            </p>
-          </div>
-
-          <div id="crisis">
-            <CrisisNote />
-          </div>
-        </div>
-
-        <!-- 17-Field WhatsApp Consultation Form -->
-        <div class="contact-form-column">
-          <ContactForm />
-        </div>
+      <!-- 17-Field WhatsApp Consultation Form fills major portion -->
+      <div class="contact-form-wrapper">
+        <ContactForm />
       </div>
     </div>
   </section>
@@ -630,50 +610,17 @@ const jsonLd = {
     background-color: var(--color-surface);
   }
 
-  .contact-layout {
-    display: grid;
-    gap: var(--space-5);
-    grid-template-columns: 1fr;
+  .contact-container {
+    max-width: 58rem;
+    margin-inline: auto;
   }
 
-  @media (min-width: 960px) {
-    .contact-layout {
-      grid-template-columns: 360px 1fr;
-      align-items: start;
-    }
-
-    .contact-sidebar {
-      position: sticky;
-      top: 100px;
-    }
+  .contact-header {
+    margin-bottom: var(--space-5);
   }
 
-  .contact-lead {
-    font-size: 1.15rem;
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-4);
-  }
-
-  .practice-direct-card {
-    background-color: var(--color-bg);
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: var(--space-4);
-    box-shadow: var(--shadow-sm);
-    margin-bottom: var(--space-4);
-  }
-
-  .practice-direct-card h3 {
-    margin-bottom: var(--space-2);
-  }
-
-  .practice-direct-card p {
-    font-size: 0.95rem;
-    margin-bottom: var(--space-2);
-  }
-
-  .subtle-text {
-    color: var(--color-text-muted);
+  .contact-form-wrapper {
+    width: 100%;
   }
 
   /* ── FAQ Section ────────────────────────────────────────── */

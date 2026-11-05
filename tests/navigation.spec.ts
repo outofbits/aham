@@ -128,10 +128,13 @@ test("mobile menu toggle opens navigation", async ({ page, isMobile }) => {
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
 });
 
-test("footer has crisis help link", async ({ page }) => {
+test("footer has crisis help link and crisis notice strip", async ({ page }) => {
   await page.goto("/");
   const crisisLink = page.locator('footer a[href="#crisis"]');
   await expect(crisisLink).toBeVisible();
+  const crisisStrip = page.locator("footer #crisis");
+  await expect(crisisStrip).toBeVisible();
+  await expect(crisisStrip).toContainText("This website is not a crisis service");
 });
 
 test("footer has privacy policy and terms links", async ({ page }) => {
