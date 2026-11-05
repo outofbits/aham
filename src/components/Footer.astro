@@ -65,10 +65,25 @@ const navLinks = [
     <!-- Divider Line -->
     <hr class="footer-divider" aria-hidden="true" />
 
-    <!-- Row 2: Address & Copyright -->
+    <!-- Row 2: Address, Contact Info & Copyright -->
     <div class="footer-row footer-bottom-row">
       <address class="footer-address">
-        Vishnu Clinical Lab, near Children's Park, Manalmantha, Ambikapuram, Palakkad, Kerala 678011
+        <span class="footer-info-line">
+          <span class="info-label">Direct Email:</span>
+          <a href={`mailto:${site.contact.email}`} class="footer-contact-link">{site.contact.email}</a>
+        </span>
+        <span class="footer-info-line">
+          <span class="info-label">Phone:</span>
+          <a href={`tel:${site.contact.phone.replace(/\s+/g, "")}`} class="footer-contact-link">{site.contact.phone}</a>
+        </span>
+        <span class="footer-info-line">
+          <span class="info-label">Hours:</span>
+          <span class="info-value">{site.hours}</span>
+        </span>
+        <span class="footer-info-line">
+          <span class="info-label">Location:</span>
+          <span class="info-value">Vishnu Clinical Lab, near Children's Park, Manalmantha, Ambikapuram, Palakkad, Kerala 678011</span>
+        </span>
       </address>
       <p class="footer-copyright">
         &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
@@ -220,20 +235,50 @@ const navLinks = [
     opacity: 0.75;
   }
 
-  /* ── Row 2: Address & Copyright ──────────────────────────── */
+  /* ── Row 2: Address, Contact Info & Copyright ───────────── */
   .footer-bottom-row {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-3);
     font-size: 0.825rem;
     color: var(--color-text-muted);
   }
 
   .footer-address {
     font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
     line-height: 1.5;
+  }
+
+  .footer-info-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .info-label {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .info-value {
+    color: var(--color-text-muted);
+  }
+
+  .footer-contact-link {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: color 0.2s ease;
+  }
+
+  .footer-contact-link:hover {
+    color: var(--color-accent);
   }
 
   .footer-copyright {
@@ -256,7 +301,8 @@ const navLinks = [
     .footer-bottom-row {
       flex-direction: column;
       align-items: flex-start;
-      gap: var(--space-2);
+      gap: var(--space-3);
     }
+  }
   }
 </style>
