@@ -134,7 +134,7 @@ function initContactForm(): void {
 
     // Compose formatted WhatsApp Markdown message
     const lines = [
-      "*New Counselling Inquiry — Sattva Mind & Wellness*",
+      "*New Counselling Inquiry — Aaham Mind & Wellness*",
       "────────────────────────────",
       "",
       "👤 *1. Basic Details*",

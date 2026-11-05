@@ -114,6 +114,7 @@ test.describe("Consultation Form Tests", () => {
     await expect(waBtn).toBeVisible();
     const href = await waBtn.getAttribute("href");
     expect(href).toContain("https://wa.me/");
+    expect(href).toContain(encodeURIComponent("Aaham Mind & Wellness"));
     expect(href).toContain(encodeURIComponent("Devi Krishna"));
     expect(href).toContain(encodeURIComponent("Palakkad"));
   });
