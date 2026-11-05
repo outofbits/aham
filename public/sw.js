@@ -4,7 +4,7 @@
  * remain accessible even when clients have intermittent or zero network connectivity.
  */
 
-const CACHE_NAME = "aaham-sanctuary-v1";
+const CACHE_NAME = "aham-sanctuary-v1";
 const OFFLINE_URLS = [
   "/",
   "/crisis-help",

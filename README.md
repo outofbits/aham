@@ -1,6 +1,6 @@
-# Aaham — Mind & Wellness Sanctuary
+# Aham — Mind & Wellness Sanctuary
 
-> A calm, restorative online sanctuary for **Aaham**, an outpatient psychology practice founded by **Dr. Alex Morgan** specializing in adult anxiety, burnout, and emotional restoration.
+> A calm, restorative online sanctuary for **Aham**, a psychology practice founded by **Sakthi Sundaram S** specializing in adult anxiety, burnout, and emotional restoration.
 
 ---
 
