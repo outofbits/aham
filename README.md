@@ -1,13 +1,13 @@
-# Aaham — Mind & Wellness
+# Aham — Mind & Wellness
 
-A calm, restorative website for **Aaham** (അഹം), a modern psychology and counselling practice. Built with Astro and TypeScript, focused on soothing aesthetics, client privacy, accessibility, and high performance.
+A calm, restorative website for **Aham** (അഹം), a modern psychology and counselling practice. Built with Astro and TypeScript, focused on soothing aesthetics, client privacy, accessibility, and high performance.
 
 ---
 
 ## 🌿 Highlights
 
 - **Sanctuary Aesthetic:** Light-mode-only palette (`#F3F6F4` porcelain, `#165823` botanical green, `#cb9353` warm ochre) with a subtle psychology ($\Psi$) watermark background.
-- **Bilingual Brand Identity:** 3D falling card animation alternating between English **AAHAM** and Malayalam **അഹം** in header and footer.
+- **Bilingual Brand Identity:** 3D falling card animation alternating between English **AHAM** and Malayalam **അഹം** in header and footer.
 - **Interactive Butterfly Flight:** Smooth single-flight transition from the hero therapy perch directly into the sticky header logo dock.
 - **WhatsApp Direct Booking:** Validated, sanitized intake form preparing pre-formatted WhatsApp consultations without tracking cookies or third-party bloat.
 - **Accessible & Resilient:** WCAG 2.2 AA compliant, zero layout shift (CLS), reduced-motion friendly, and offline safety caching via Service Worker.

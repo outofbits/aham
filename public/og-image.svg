@@ -27,7 +27,7 @@
   <rect x="36" y="36" width="1128" height="558" rx="24" fill="none" stroke="#e3d9c6" stroke-width="2.5" stroke-dasharray="8 8"/>
   <rect x="48" y="48" width="1104" height="534" rx="18" fill="none" stroke="#cb9353" stroke-width="1.5" stroke-opacity="0.4"/>
 
-  <!-- Left: Aaham Butterfly Sanctuary Medallion -->
+  <!-- Left: Aham Butterfly Sanctuary Medallion -->
   <g transform="translate(100, 155)">
     <!-- Medallion Circle -->
     <circle cx="160" cy="160" r="140" fill="#ffffff" stroke="#e3d9c6" stroke-width="3"/>
@@ -52,7 +52,7 @@
     <text x="36" y="24" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#2c6e49" letter-spacing="0.5">Mind &amp; Wellness Sanctuary</text>
 
     <!-- Main Title -->
-    <text x="0" y="90" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="52" font-weight="800" fill="#1d2d24" letter-spacing="-1.5">Aaham Mind &amp; Wellness</text>
+    <text x="0" y="90" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="52" font-weight="800" fill="#1d2d24" letter-spacing="-1.5">Aham Mind &amp; Wellness</text>
 
     <!-- Subtitle -->
     <text x="0" y="145" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="500" fill="#526359">Dr. Maya Raman, Clinical Psychologist</text>
