@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <!-- Background Arch Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8EFE9"/>
+      <stop offset="60%" stop-color="#DFE8E0"/>
+      <stop offset="100%" stop-color="#D4E0D6"/>
+    </linearGradient>
+
+    <!-- Warm Sanctuary Halo -->
+    <radialGradient id="sunGlow" cx="50%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#FFF5DE" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#FFECD0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#DFE8E0" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Plant Shading -->
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D7A3E"/>
+      <stop offset="100%" stop-color="#165823"/>
+    </linearGradient>
+
+    <!-- Ochre Accent -->
+    <linearGradient id="ochreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5AD6F"/>
+      <stop offset="100%" stop-color="#CB9353"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="600" height="800" fill="url(#bgGrad)"/>
+
+  <!-- Architectural Sanctuary Arch -->
+  <path d="M 90,800 V 270 A 210,210 0 0 1 510,270 V 800 Z" fill="#F4F7F4" opacity="0.85"/>
+  <circle cx="300" cy="270" r="195" fill="url(#sunGlow)"/>
+
+  <!-- Subtle Wall Art / Abstract Frame in Background -->
+  <g opacity="0.4" transform="translate(115, 130)">
+    <rect x="0" y="0" width="70" height="90" rx="8" fill="none" stroke="#CB9353" stroke-width="2"/>
+    <path d="M 15,65 Q 35,25 55,55" fill="none" stroke="#CB9353" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="45" cy="30" r="6" fill="#CB9353"/>
+  </g>
+
+  <!-- Left Botanical Plant -->
+  <g class="botanical-left">
+    <!-- Stem 1 -->
+    <path d="M 40,800 Q 80,620 120,530" fill="none" stroke="#165823" stroke-width="5" stroke-linecap="round"/>
+    <!-- Leaf 1 -->
+    <path d="M 120,530 Q 155,505 150,465 Q 115,485 120,530 Z" fill="url(#leafGrad)"/>
+    <!-- Leaf 2 -->
+    <path d="M 98,590 Q 50,560 45,515 Q 85,535 98,590 Z" fill="url(#leafGrad)" opacity="0.9"/>
+    <!-- Leaf 3 -->
+    <path d="M 80,660 Q 125,640 135,600 Q 95,610 80,660 Z" fill="url(#leafGrad)"/>
+    <!-- Leaf 4 (large bottom) -->
+    <path d="M 60,730 Q 15,690 10,630 Q 60,650 60,730 Z" fill="url(#leafGrad)" opacity="0.85"/>
+  </g>
+
+  <!-- Right Botanical Plant -->
+  <g class="botanical-right">
+    <path d="M 550,800 Q 510,640 475,560" fill="none" stroke="#165823" stroke-width="5" stroke-linecap="round"/>
+    <!-- Leaf R1 -->
+    <path d="M 475,560 Q 440,530 445,490 Q 480,515 475,560 Z" fill="url(#leafGrad)"/>
+    <!-- Leaf R2 -->
+    <path d="M 495,620 Q 545,595 555,550 Q 510,570 495,620 Z" fill="url(#leafGrad)" opacity="0.9"/>
+    <!-- Leaf R3 -->
+    <path d="M 515,690 Q 465,665 460,625 Q 505,635 515,690 Z" fill="url(#leafGrad)"/>
+  </g>
+
+  <!-- Cozy Armchair (Backrest & Wings) -->
+  <g id="armchair">
+    <!-- Main backrest cushion -->
+    <path d="M 160,540 C 160,370 200,340 300,340 C 400,340 440,370 440,540 C 440,680 435,760 435,800 L 165,800 C 165,760 160,680 160,540 Z" fill="#D5E0D7"/>
+    <!-- Inner warm shadow -->
+    <path d="M 180,540 C 180,390 215,365 300,365 C 385,365 420,390 420,540 C 420,680 415,760 415,800 L 185,800 Z" fill="#E2EBE3"/>
+    <!-- Chair piping / seam accent -->
+    <path d="M 200,380 C 200,375 220,360 300,360 C 380,360 400,375 400,380" fill="none" stroke="#CB9353" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- Therapist Character -->
+  <g id="therapist">
+    <!-- Hair (Back volume) -->
+    <path d="M 230,240 C 210,160 390,160 370,240 C 390,290 390,360 380,410 C 360,420 340,380 340,380 C 340,380 330,420 300,420 C 270,420 260,380 260,380 C 260,380 240,420 220,410 C 210,360 210,290 230,240 Z" fill="#2E231C"/>
+
+    <!-- Neck & Collarbone -->
+    <path d="M 276,320 L 324,320 L 332,380 C 332,395 320,405 300,405 C 280,405 268,395 268,380 Z" fill="#F2D2BE"/>
+    <!-- Neck shadow -->
+    <path d="M 276,320 C 285,335 315,335 324,320 C 324,332 312,342 300,342 C 288,342 276,332 276,320 Z" fill="#E4BAA2"/>
+
+    <!-- Head / Face -->
+    <path d="M 250,250 C 250,195 270,180 300,180 C 330,180 350,195 350,250 C 350,305 330,332 300,332 C 270,332 250,305 250,250 Z" fill="#F8DFCE"/>
+
+    <!-- Ears -->
+    <circle cx="249" cy="255" r="9" fill="#F2D2BE"/>
+    <circle cx="351" cy="255" r="9" fill="#F2D2BE"/>
+    <circle cx="249" cy="256" r="3.5" fill="#CB9353" opacity="0.8"/> <!-- Small gold stud earring -->
+    <circle cx="351" cy="256" r="3.5" fill="#CB9353" opacity="0.8"/>
+
+    <!-- Hair (Front styled volume & soft waves) -->
+    <path d="M 245,235 C 245,175 270,165 300,165 C 335,165 355,175 355,230 C 345,200 325,190 295,190 C 265,190 250,210 245,235 Z" fill="#3D3027"/>
+    <path d="M 245,235 C 248,220 265,200 285,205 C 265,215 255,235 252,260 C 248,250 245,242 245,235 Z" fill="#3D3027"/>
+    <path d="M 355,230 C 352,215 335,200 315,205 C 335,215 345,235 348,260 C 352,250 355,240 355,230 Z" fill="#3D3027"/>
+
+    <!-- Eyebrows (Gentle, friendly arch) -->
+    <path d="M 268,236 Q 278,231 288,235" fill="none" stroke="#4A3B32" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 312,235 Q 322,231 332,236" fill="none" stroke="#4A3B32" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Eyes (Warm, listening, smiling eyes) -->
+    <g id="eyes">
+      <!-- Left Eye -->
+      <path d="M 268,248 Q 278,242 288,248" fill="none" stroke="#2E231C" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="278" cy="250" r="3" fill="#2E231C"/>
+      <circle cx="279" cy="249" r="1" fill="#FFFFFF"/>
+      <path d="M 288,248 Q 290,250 291,252" fill="none" stroke="#2E231C" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Right Eye -->
+      <path d="M 312,248 Q 322,242 332,248" fill="none" stroke="#2E231C" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="322" cy="250" r="3" fill="#2E231C"/>
+      <circle cx="323" cy="249" r="1" fill="#FFFFFF"/>
+      <path d="M 332,248 Q 334,250 335,252" fill="none" stroke="#2E231C" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Glasses (Modern minimalist round wireframe in warm ochre) -->
+    <g id="glasses">
+      <circle cx="278" cy="249" r="16" fill="none" stroke="#CB9353" stroke-width="2.2"/>
+      <circle cx="322" cy="249" r="16" fill="none" stroke="#CB9353" stroke-width="2.2"/>
+      <!-- Bridge -->
+      <path d="M 294,248 Q 300,244 306,248" fill="none" stroke="#CB9353" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Temples -->
+      <path d="M 262,248 L 250,246" fill="none" stroke="#CB9353" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 338,248 L 350,246" fill="none" stroke="#CB9353" stroke-width="2" stroke-linecap="round"/>
+      <!-- Subtle reflection -->
+      <path d="M 284,240 Q 288,244 286,249" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+      <path d="M 328,240 Q 332,244 330,249" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+    </g>
+
+    <!-- Nose (Soft, gentle) -->
+    <path d="M 298,256 Q 301,268 296,274 Q 301,276 305,274" fill="none" stroke="#DEAA91" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cheeks (Warm, comforting blush) -->
+    <ellipse cx="266" cy="265" rx="9" ry="5" fill="#E89B84" opacity="0.35"/>
+    <ellipse cx="334" cy="265" rx="9" ry="5" fill="#E89B84" opacity="0.35"/>
+
+    <!-- Smile (Warm, welcoming, compassionate) -->
+    <path d="M 286,292 Q 300,305 314,292" fill="none" stroke="#A84C38" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 284,291 Q 286,293 288,293" fill="none" stroke="#A84C38" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M 316,291 Q 314,293 312,293" fill="none" stroke="#A84C38" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Comfortable Botanical Knit Sweater -->
+    <g id="clothing">
+      <!-- Main Sweater Body -->
+      <path d="M 220,385 C 240,365 270,360 300,360 C 330,360 360,365 380,385 C 410,415 440,460 450,550 C 450,650 445,740 440,800 L 160,800 C 155,740 150,650 150,550 C 160,460 190,415 220,385 Z" fill="#165823"/>
+
+      <!-- Ribbed Crewneck Collar -->
+      <path d="M 265,372 C 275,384 325,384 335,372 C 328,394 272,394 265,372 Z" fill="#0F4219"/>
+      <path d="M 268,375 C 278,386 322,386 332,375" fill="none" stroke="#CB9353" stroke-width="2" opacity="0.75"/>
+
+      <!-- Knit Texture Lines (Subtle vertical warmth) -->
+      <g opacity="0.18" stroke="#FFFFFF" stroke-width="1.5">
+        <path d="M 255,420 V 620"/>
+        <path d="M 275,410 V 640"/>
+        <path d="M 295,410 V 650"/>
+        <path d="M 315,410 V 640"/>
+        <path d="M 335,420 V 620"/>
+      </g>
+
+      <!-- Soft Warm Mustard/Ochre Scarf Drapery -->
+      <path d="M 250,385 C 265,400 275,445 270,510 C 270,540 285,555 295,550 C 305,545 305,490 300,430 C 295,385 270,380 250,385 Z" fill="url(#ochreGrad)"/>
+      <path d="M 265,510 L 275,510" stroke="#FFFFFF" stroke-width="2" opacity="0.4"/>
+
+      <!-- Arms & Comfortable Hands Position -->
+      <!-- Left Arm & Sleeve -->
+      <path d="M 160,530 C 170,460 210,430 230,470 L 265,560 C 260,575 240,580 220,560 Z" fill="#144F1F"/>
+      <!-- Right Arm & Sleeve -->
+      <path d="M 440,530 C 430,460 390,430 370,470 L 335,560 C 340,575 360,580 380,560 Z" fill="#144F1F"/>
+
+      <!-- Hands holding a Warm Ceramic Tea Mug -->
+      <!-- Left Hand -->
+      <path d="M 255,560 C 255,545 270,540 282,550 C 285,560 280,575 270,578 Z" fill="#F2D2BE"/>
+      <!-- Right Hand -->
+      <path d="M 345,560 C 345,545 330,540 318,550 C 315,560 320,575 330,578 Z" fill="#F2D2BE"/>
+
+      <!-- Ceramic Warm Mug in Ochre & Cream -->
+      <g id="mug" transform="translate(280, 535)">
+        <!-- Mug body -->
+        <rect x="0" y="5" width="40" height="42" rx="7" fill="#F4EADB" stroke="#CB9353" stroke-width="2.5"/>
+        <path d="M 0,22 H 40" stroke="#CB9353" stroke-width="1.8" opacity="0.6"/>
+        <!-- Mug Handle -->
+        <path d="M 40,12 C 50,12 50,32 40,32" fill="none" stroke="#CB9353" stroke-width="3" stroke-linecap="round"/>
+        <!-- Gentle Warm Steam Whorls -->
+        <path d="M 12,-4 Q 16,-12 10,-20 Q 15,-26 12,-32" fill="none" stroke="#CB9353" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+        <path d="M 26,-2 Q 30,-10 24,-18 Q 28,-24 26,-30" fill="none" stroke="#CB9353" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Foreground Atmospheric Vignette / Bottom Arch Frame -->
+  <rect x="0" y="785" width="600" height="15" fill="#D4E0D6"/>
+</svg>
+

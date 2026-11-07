@@ -1,6 +1,6 @@
 # Aaham — Mind & Wellness
 
-A calm, restorative website for **Aaham** (അഹം), a psychology and counselling practice founded by **Sakthi Sundaram S** in Palakkad, Kerala. Built with Astro and modern TypeScript, focused on soothing aesthetics, client privacy, accessibility, and high performance.
+A calm, restorative website for **Aaham** (അഹം), a psychology and counselling practice in Palakkad, Kerala. Built with Astro and modern TypeScript, focused on soothing aesthetics, client privacy, accessibility, and high performance.
 
 ---
 

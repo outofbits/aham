@@ -16,7 +16,7 @@ import CurvyDivider from "../components/CurvyDivider.astro";
 import MissionSection from "../components/MissionSection.astro";
 import VisionSection from "../components/VisionSection.astro";
 import { Image } from "astro:assets";
-import sakthiImg from "../assets/sakthi-sundaram-main.svg";
+import therapistImg from "../assets/therapist-illustration.svg";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -93,16 +93,16 @@ const jsonLd = {
 
   <script src="../scripts/butterfly-flight.ts"></script>
 
-  <!-- 2. MEET YOUR THERAPIST: SAKTHI SUNDARAM S -->
+  <!-- 2. MEET YOUR THERAPIST -->
   <section class="section about-section" id="about" data-section="about">
     <div class="container">
       <div class="about-card">
         <div class="about-grid">
-          <!-- Left: Therapist Portrait Frame -->
+          <!-- Left: Therapist Illustration Frame -->
           <div class="about-illustration-box">
             <div class="therapist-portrait-frame">
               <Image
-                src={sakthiImg}
+                src={therapistImg}
                 alt={`${site.practitioner.name} — ${site.practitioner.title}`}
                 class="therapist-portrait-img"
                 width={360}
@@ -149,7 +149,7 @@ const jsonLd = {
               </div>
               <div class="highlight-chip">
                 <span class="chip-dot" aria-hidden="true"></span>
-                <span>Nandhavanam Hospital Alum</span>
+                <span>Mindfulness &amp; Stress Reduction</span>
               </div>
             </div>
 

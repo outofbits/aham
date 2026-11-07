@@ -15,12 +15,12 @@ export const site = {
 
   /** Practitioner */
   practitioner: {
-    name: "Sakthi Sundaram S",
+    name: "Dr. Maya Raman",
     credentials:
-      "Psychologist | MSc Clinical Psychology (Amity University)",
-    title: "Psychologist",
+      "Licensed Clinical Psychologist | M.Phil in Clinical Psychology",
+    title: "Lead Clinical Psychologist",
     quote: "You don't have to carry it all alone. Come as you are, I'll listen.",
-    bio: "Sakthi Sundaram S is a psychologist with an MSc in Clinical Psychology and over 2 years of experience at Nandhavanam Hospital, Ottapalam. From one-on-one counselling and group CBT to teen support, she uses CBT, REBT and Motivational Interviewing techniques. Her approach is warm, practical and personal.",
+    bio: "Dr. Maya Raman is a licensed clinical psychologist with over 8 years of clinical experience specializing in adult anxiety, relational stress, and nervous system regulation. She integrates compassionate cognitive-behavioral therapies, mindfulness-based stress reduction, and client-centered dialogue to help individuals rediscover emotional clarity and resilience.",
   },
 
   /** Location */
