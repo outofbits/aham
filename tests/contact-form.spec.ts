@@ -93,7 +93,7 @@ test.describe("Consultation Form Tests", () => {
     await page.locator("#age").fill("28");
     await page.locator("#gender").selectOption("Female");
     await page.locator("#phone").fill("+919876543210");
-    await page.locator("#city").fill("Palakkad");
+    await page.locator("#city").fill("Greenview");
     await page.locator("#concern").fill("Feeling overwhelmed by workplace stress and anxiety.");
     await page.locator("#counsellingType").selectOption("Individual");
     await page.locator("#mode").selectOption("Online (Secure Video)");
@@ -116,7 +116,7 @@ test.describe("Consultation Form Tests", () => {
     expect(href).toContain("https://wa.me/");
     expect(href).toContain(encodeURIComponent("Aaham Mind & Wellness"));
     expect(href).toContain(encodeURIComponent("Devi Krishna"));
-    expect(href).toContain(encodeURIComponent("Palakkad"));
+    expect(href).toContain(encodeURIComponent("Greenview"));
   });
 
   test("input fields and dropdowns have polished matching dimensions and proper inputmodes", async ({ page }) => {
@@ -164,7 +164,7 @@ test.describe("Consultation Form Tests", () => {
     // Invalid phone with only 3 digits
     await page.locator("#name").fill("John Doe");
     await page.locator("#phone").fill("123");
-    await page.locator("#city").fill("Palakkad");
+    await page.locator("#city").fill("Greenview");
     await page.locator("#concern").fill("I need support for general stress management.");
     await page.locator("#consent").check();
 

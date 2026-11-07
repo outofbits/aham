@@ -208,14 +208,11 @@ test("butterfly rests atop hero therapy art and takes flight into header logo do
   const animationName = await leftWing.evaluate((el) => window.getComputedStyle(el).animationName);
   expect(animationName).toContain("flapLeftSmooth");
 
-  // Wait for the flight to complete (4.2s more = 9.7s total > 3.0s delay + 5.6s flight duration = 8.6s)
-  await page.waitForTimeout(4200);
-
   // After flight finishes:
   // 1. Header logo is revealed and docked
-  await expect(headerLogo).toHaveCSS("opacity", "1", { timeout: 10000 });
+  await expect(headerLogo).toHaveCSS("opacity", "1", { timeout: 15000 });
   const headerDock = page.locator("#header-logo-dock");
-  await expect(headerDock).toHaveClass(/merged/, { timeout: 10000 });
+  await expect(headerDock).toHaveClass(/merged/, { timeout: 15000 });
 
   // 2. Line-art psychotherapy artwork remains continuously visible
   await expect(heroArtImg).toBeVisible();

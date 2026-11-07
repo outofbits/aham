@@ -25,11 +25,11 @@ export const site = {
 
   /** Location */
   location: {
-    address: "Vishnu Clinical Lab, near Children's Park, Manalmantha, Ambikapuram",
-    city: "Palakkad",
-    state: "Kerala",
-    postalCode: "678011",
-    country: "India",
+    address: "Suite 104, Serenity Garden Pavilion, Peace Avenue",
+    city: "Greenview",
+    state: "Central District",
+    postalCode: "000000",
+    country: "Haven",
   },
 
   /** Specialties */
