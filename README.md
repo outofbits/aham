@@ -1,73 +1,51 @@
 # Aham — Mind & Wellness
 
-A calm, restorative website for **Aham** (അഹം), a modern psychology and counselling practice. Built with Astro and TypeScript, focused on soothing aesthetics, client privacy, accessibility, and high performance.
+**Aham** (അഹം) is a static website for a psychology and counselling practice. It is built with Astro and TypeScript, with a focus on clarity, accessibility, privacy, and performance.
 
----
+## Tech stack
 
-## 🌿 Highlights
+- Astro
+- TypeScript
+- Vanilla CSS
+- Playwright
+- axe-core
 
-- **Sanctuary Aesthetic:** Light-mode-only palette (`#F3F6F4` porcelain, `#165823` botanical green, `#cb9353` warm ochre) with a subtle psychology ($\Psi$) watermark background.
-- **Bilingual Brand Identity:** 3D falling card animation alternating between English **AHAM** and Malayalam **അഹം** in header and footer.
-- **Interactive Butterfly Flight:** Smooth single-flight transition from the hero therapy perch directly into the sticky header logo dock.
-- **WhatsApp Direct Booking:** Validated, sanitized intake form preparing pre-formatted WhatsApp consultations without tracking cookies or third-party bloat.
-- **Accessible & Resilient:** WCAG 2.2 AA compliant, zero layout shift (CLS), reduced-motion friendly, and offline safety caching via Service Worker.
-
----
-
-## 🛠️ Tech Stack
-
-- **Framework:** [Astro](https://astro.build) (Static SSG)
-- **Language:** TypeScript (Strict mode)
-- **Styling:** Modern Vanilla CSS & CSS Custom Properties (`src/styles/`)
-- **Typography:** Plus Jakarta Sans & Cabinet Grotesk
-- **Testing:** [Playwright](https://playwright.dev) & [axe-core](https://www.deque.com/axe/)
-
----
-
-## 🚀 Quick Start
+## Quick start
 
 ```bash
 # Install dependencies
 npm install
 
-# Start local dev server in background (http://localhost:4321)
+# Start the dev server
 astro dev --background
 
-# Run strict Astro diagnostics and production build
+# Run the production build
 npm run build
 
-# Run automated Playwright and accessibility test suite
+# Run tests
 npm test
 ```
 
----
+## Content
 
-## ✏️ Content Management
+Most site content lives in [`src/content/site.ts`](src/content/site.ts).
 
-All practice details, practitioner bio, contact info, session fees, and FAQs are centralized in a single configuration file:
-
-👉 **[`src/content/site.ts`](src/content/site.ts)**
-
-Editing this file automatically updates the Header, Footer, Hero, Meta tags, and Schema.org JSON-LD across the entire site.
-
----
-
-## 📁 Project Structure
+## Project structure
 
 ```text
 aham/
 ├── public/                 # Static assets, favicon, manifest, service worker
 ├── src/
-│   ├── assets/             # Brand logos, therapist artwork, hero illustration
-│   ├── components/         # Modular Astro components (Header, Footer, Form, etc.)
+│   ├── assets/             # Brand logos and artwork
+│   ├── components/         # Reusable Astro components
 │   ├── content/
-│   │   └── site.ts         # Single source of truth for practice content
+│   │   └── site.ts         # Site content
 │   ├── layouts/
-│   │   └── BaseLayout.astro # Base HTML shell, metadata, and JSON-LD schema
+│   │   └── BaseLayout.astro # Base HTML shell and metadata
 │   ├── lib/
-│   │   └── validation.ts   # Form input validation and sanitization utilities
-│   ├── pages/              # Astro routes (/, /privacy, /terms, /404, sitemap, robots)
-│   ├── scripts/            # Lightweight vanilla TS modules (flight, scroll, form)
-│   └── styles/             # Global tokens, resets, and component styles
-└── tests/                  # Playwright end-to-end and WCAG accessibility tests
+│   │   └── validation.ts   # Validation helpers
+│   ├── pages/              # Astro routes
+│   ├── scripts/            # Vanilla TypeScript modules
+│   └── styles/             # Global styles
+└── tests/                  # End-to-end and accessibility tests
 ```
