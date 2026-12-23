@@ -55,7 +55,7 @@ Editing this file automatically updates the Header, Footer, Hero, Meta tags, and
 ## 📁 Project Structure
 
 ```text
-aaham/
+aham/
 ├── public/                 # Static assets, favicon, manifest, service worker
 ├── src/
 │   ├── assets/             # Brand logos, therapist artwork, hero illustration
